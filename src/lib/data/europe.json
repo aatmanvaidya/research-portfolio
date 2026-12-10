@@ -1,0 +1,1143 @@
+{
+ "corpus": {
+  "eu_ads": 127004,
+  "uk_ads": 34555,
+  "exposures_b": 1.43,
+  "eu_exposures_m": 978,
+  "uk_exposures_m": 454,
+  "networks": 7925,
+  "window": "April 2025 to March 2026",
+  "men_eu": 0.73,
+  "men_uk": 0.67
+ },
+ "hist": {
+  "EU": {
+   "ads": 19242,
+   "bins": [
+    0.0001,
+    0.0001,
+    0.0002,
+    0.0006,
+    0.0006,
+    0.0016,
+    0.0049,
+    0.0088,
+    0.015,
+    0.0276,
+    0.0473,
+    0.077,
+    0.1165,
+    0.1357,
+    0.1386,
+    0.1171,
+    0.0909,
+    0.0691,
+    0.0767,
+    0.0716
+   ],
+   "majority_men": 0.941,
+   "users_men": 0.473,
+   "median_men": 0.73
+  },
+  "UK": {
+   "ads": 6499,
+   "bins": [
+    0.0,
+    0.0009,
+    0.0028,
+    0.0031,
+    0.0065,
+    0.0066,
+    0.0092,
+    0.0183,
+    0.0262,
+    0.0362,
+    0.0595,
+    0.0788,
+    0.1114,
+    0.1108,
+    0.1262,
+    0.1062,
+    0.0891,
+    0.0605,
+    0.0557,
+    0.0922
+   ],
+   "majority_men": 0.89,
+   "users_men": 0.463,
+   "median_men": 0.71
+  }
+ },
+ "exposure": [
+  {
+   "region": "EU",
+   "ads": "all ads",
+   "sex": "male",
+   "age": "18-24",
+   "ratio": 1.481,
+   "lo": 1.013,
+   "hi": 1.844
+  },
+  {
+   "region": "EU",
+   "ads": "all ads",
+   "sex": "male",
+   "age": "25-34",
+   "ratio": 1.783,
+   "lo": 1.577,
+   "hi": 1.932
+  },
+  {
+   "region": "EU",
+   "ads": "all ads",
+   "sex": "male",
+   "age": "35-44",
+   "ratio": 1.701,
+   "lo": 1.593,
+   "hi": 1.848
+  },
+  {
+   "region": "EU",
+   "ads": "all ads",
+   "sex": "male",
+   "age": "45-54",
+   "ratio": 1.417,
+   "lo": 1.317,
+   "hi": 1.549
+  },
+  {
+   "region": "EU",
+   "ads": "all ads",
+   "sex": "male",
+   "age": "55-64",
+   "ratio": 1.327,
+   "lo": 1.191,
+   "hi": 1.505
+  },
+  {
+   "region": "EU",
+   "ads": "all ads",
+   "sex": "male",
+   "age": "65+",
+   "ratio": 1.076,
+   "lo": 0.915,
+   "hi": 1.285
+  },
+  {
+   "region": "EU",
+   "ads": "all ads",
+   "sex": "female",
+   "age": "18-24",
+   "ratio": 0.406,
+   "lo": 0.274,
+   "hi": 0.504
+  },
+  {
+   "region": "EU",
+   "ads": "all ads",
+   "sex": "female",
+   "age": "25-34",
+   "ratio": 0.505,
+   "lo": 0.44,
+   "hi": 0.557
+  },
+  {
+   "region": "EU",
+   "ads": "all ads",
+   "sex": "female",
+   "age": "35-44",
+   "ratio": 0.524,
+   "lo": 0.466,
+   "hi": 0.596
+  },
+  {
+   "region": "EU",
+   "ads": "all ads",
+   "sex": "female",
+   "age": "45-54",
+   "ratio": 0.49,
+   "lo": 0.435,
+   "hi": 0.558
+  },
+  {
+   "region": "EU",
+   "ads": "all ads",
+   "sex": "female",
+   "age": "55-64",
+   "ratio": 0.571,
+   "lo": 0.491,
+   "hi": 0.668
+  },
+  {
+   "region": "EU",
+   "ads": "all ads",
+   "sex": "female",
+   "age": "65+",
+   "ratio": 0.578,
+   "lo": 0.479,
+   "hi": 0.665
+  },
+  {
+   "region": "UK",
+   "ads": "all ads",
+   "sex": "male",
+   "age": "18-24",
+   "ratio": 0.426,
+   "lo": 0.286,
+   "hi": 0.706
+  },
+  {
+   "region": "UK",
+   "ads": "all ads",
+   "sex": "male",
+   "age": "25-34",
+   "ratio": 1.714,
+   "lo": 1.501,
+   "hi": 1.842
+  },
+  {
+   "region": "UK",
+   "ads": "all ads",
+   "sex": "male",
+   "age": "35-44",
+   "ratio": 1.779,
+   "lo": 1.675,
+   "hi": 1.989
+  },
+  {
+   "region": "UK",
+   "ads": "all ads",
+   "sex": "male",
+   "age": "45-54",
+   "ratio": 1.667,
+   "lo": 1.578,
+   "hi": 1.8
+  },
+  {
+   "region": "UK",
+   "ads": "all ads",
+   "sex": "male",
+   "age": "55-64",
+   "ratio": 1.61,
+   "lo": 1.385,
+   "hi": 1.707
+  },
+  {
+   "region": "UK",
+   "ads": "all ads",
+   "sex": "male",
+   "age": "65+",
+   "ratio": 1.164,
+   "lo": 0.806,
+   "hi": 1.295
+  },
+  {
+   "region": "UK",
+   "ads": "all ads",
+   "sex": "female",
+   "age": "18-24",
+   "ratio": 0.106,
+   "lo": 0.067,
+   "hi": 0.177
+  },
+  {
+   "region": "UK",
+   "ads": "all ads",
+   "sex": "female",
+   "age": "25-34",
+   "ratio": 0.673,
+   "lo": 0.558,
+   "hi": 0.739
+  },
+  {
+   "region": "UK",
+   "ads": "all ads",
+   "sex": "female",
+   "age": "35-44",
+   "ratio": 0.767,
+   "lo": 0.674,
+   "hi": 0.914
+  },
+  {
+   "region": "UK",
+   "ads": "all ads",
+   "sex": "female",
+   "age": "45-54",
+   "ratio": 0.719,
+   "lo": 0.641,
+   "hi": 0.824
+  },
+  {
+   "region": "UK",
+   "ads": "all ads",
+   "sex": "female",
+   "age": "55-64",
+   "ratio": 0.735,
+   "lo": 0.636,
+   "hi": 0.834
+  },
+  {
+   "region": "UK",
+   "ads": "all ads",
+   "sex": "female",
+   "age": "65+",
+   "ratio": 0.633,
+   "lo": 0.433,
+   "hi": 0.752
+  },
+  {
+   "region": "EU",
+   "ads": "broadly targeted ads",
+   "sex": "male",
+   "age": "18-24",
+   "ratio": 1.867,
+   "lo": 1.545,
+   "hi": 2.151
+  },
+  {
+   "region": "EU",
+   "ads": "broadly targeted ads",
+   "sex": "male",
+   "age": "25-34",
+   "ratio": 1.475,
+   "lo": 1.37,
+   "hi": 1.608
+  },
+  {
+   "region": "EU",
+   "ads": "broadly targeted ads",
+   "sex": "male",
+   "age": "35-44",
+   "ratio": 1.45,
+   "lo": 1.372,
+   "hi": 1.602
+  },
+  {
+   "region": "EU",
+   "ads": "broadly targeted ads",
+   "sex": "male",
+   "age": "45-54",
+   "ratio": 1.285,
+   "lo": 1.215,
+   "hi": 1.419
+  },
+  {
+   "region": "EU",
+   "ads": "broadly targeted ads",
+   "sex": "male",
+   "age": "55-64",
+   "ratio": 1.379,
+   "lo": 1.161,
+   "hi": 1.515
+  },
+  {
+   "region": "EU",
+   "ads": "broadly targeted ads",
+   "sex": "male",
+   "age": "65+",
+   "ratio": 1.105,
+   "lo": 0.834,
+   "hi": 1.302
+  },
+  {
+   "region": "EU",
+   "ads": "broadly targeted ads",
+   "sex": "female",
+   "age": "18-24",
+   "ratio": 0.621,
+   "lo": 0.497,
+   "hi": 0.678
+  },
+  {
+   "region": "EU",
+   "ads": "broadly targeted ads",
+   "sex": "female",
+   "age": "25-34",
+   "ratio": 0.512,
+   "lo": 0.456,
+   "hi": 0.565
+  },
+  {
+   "region": "EU",
+   "ads": "broadly targeted ads",
+   "sex": "female",
+   "age": "35-44",
+   "ratio": 0.53,
+   "lo": 0.475,
+   "hi": 0.62
+  },
+  {
+   "region": "EU",
+   "ads": "broadly targeted ads",
+   "sex": "female",
+   "age": "45-54",
+   "ratio": 0.533,
+   "lo": 0.48,
+   "hi": 0.62
+  },
+  {
+   "region": "EU",
+   "ads": "broadly targeted ads",
+   "sex": "female",
+   "age": "55-64",
+   "ratio": 0.729,
+   "lo": 0.597,
+   "hi": 0.857
+  },
+  {
+   "region": "EU",
+   "ads": "broadly targeted ads",
+   "sex": "female",
+   "age": "65+",
+   "ratio": 0.763,
+   "lo": 0.562,
+   "hi": 0.92
+  },
+  {
+   "region": "UK",
+   "ads": "broadly targeted ads",
+   "sex": "male",
+   "age": "18-24",
+   "ratio": 1.512,
+   "lo": 1.006,
+   "hi": 2.115
+  },
+  {
+   "region": "UK",
+   "ads": "broadly targeted ads",
+   "sex": "male",
+   "age": "25-34",
+   "ratio": 1.306,
+   "lo": 1.119,
+   "hi": 1.514
+  },
+  {
+   "region": "UK",
+   "ads": "broadly targeted ads",
+   "sex": "male",
+   "age": "35-44",
+   "ratio": 1.621,
+   "lo": 1.493,
+   "hi": 1.766
+  },
+  {
+   "region": "UK",
+   "ads": "broadly targeted ads",
+   "sex": "male",
+   "age": "45-54",
+   "ratio": 1.548,
+   "lo": 1.343,
+   "hi": 1.74
+  },
+  {
+   "region": "UK",
+   "ads": "broadly targeted ads",
+   "sex": "male",
+   "age": "55-64",
+   "ratio": 1.535,
+   "lo": 1.205,
+   "hi": 1.857
+  },
+  {
+   "region": "UK",
+   "ads": "broadly targeted ads",
+   "sex": "male",
+   "age": "65+",
+   "ratio": 0.971,
+   "lo": 0.644,
+   "hi": 1.299
+  },
+  {
+   "region": "UK",
+   "ads": "broadly targeted ads",
+   "sex": "female",
+   "age": "18-24",
+   "ratio": 0.441,
+   "lo": 0.305,
+   "hi": 0.586
+  },
+  {
+   "region": "UK",
+   "ads": "broadly targeted ads",
+   "sex": "female",
+   "age": "25-34",
+   "ratio": 0.528,
+   "lo": 0.44,
+   "hi": 0.621
+  },
+  {
+   "region": "UK",
+   "ads": "broadly targeted ads",
+   "sex": "female",
+   "age": "35-44",
+   "ratio": 0.728,
+   "lo": 0.612,
+   "hi": 0.848
+  },
+  {
+   "region": "UK",
+   "ads": "broadly targeted ads",
+   "sex": "female",
+   "age": "45-54",
+   "ratio": 0.754,
+   "lo": 0.59,
+   "hi": 0.909
+  },
+  {
+   "region": "UK",
+   "ads": "broadly targeted ads",
+   "sex": "female",
+   "age": "55-64",
+   "ratio": 0.809,
+   "lo": 0.581,
+   "hi": 1.038
+  },
+  {
+   "region": "UK",
+   "ads": "broadly targeted ads",
+   "sex": "female",
+   "age": "65+",
+   "ratio": 0.59,
+   "lo": 0.339,
+   "hi": 0.828
+  }
+ ],
+ "decomposition": {
+  "eu": {
+   "excess": 25.6,
+   "targeting": 3.6,
+   "open": 22.0,
+   "users": 47.7
+  },
+  "uk": {
+   "excess": 20.5,
+   "targeting": 1.5,
+   "open": 18.9
+  }
+ },
+ "ladder": {
+  "noise": 1.5,
+  "rows": [
+   {
+    "label": "Same advertiser, same creative",
+    "eu": 4.3,
+    "uk": 4.7
+   },
+   {
+    "label": "Same advertiser, other creative",
+    "eu": 7.1,
+    "uk": 9.0
+   },
+   {
+    "label": "Other advertiser, same creative",
+    "eu": 7.3,
+    "uk": 6.6
+   },
+   {
+    "label": "Other advertiser, other creative",
+    "eu": 14.3,
+    "uk": 17.6
+   }
+  ]
+ },
+ "r2": {
+  "steps": [
+   "Targeting & context",
+   "+ who the advertiser is",
+   "+ 28 content labels",
+   "+ 42 content scores",
+   "+ the creative itself"
+  ],
+  "eu": [
+   0.14,
+   0.43,
+   0.44,
+   0.49,
+   0.54
+  ],
+  "uk": [
+   0.1,
+   0.45,
+   0.47,
+   0.52,
+   0.55
+  ],
+  "within_eu": [
+   0.03,
+   0.04,
+   0.14,
+   0.21
+  ],
+  "within_uk": [
+   0.03,
+   0.06,
+   0.14,
+   0.2
+  ]
+ },
+ "age_curves": {
+  "ages": [
+   "18-24",
+   "25-34",
+   "35-44",
+   "45-54",
+   "55-64",
+   "65+"
+  ],
+  "curves": {
+   "AT": [
+    0.976,
+    1.123,
+    1.116,
+    1.021,
+    0.759,
+    0.546
+   ],
+   "BE": [
+    0.356,
+    0.979,
+    1.565,
+    1.39,
+    0.976,
+    0.509
+   ],
+   "BG": [
+    0.386,
+    1.075,
+    1.142,
+    1.093,
+    1.13,
+    1.06
+   ],
+   "CY": [
+    0.746,
+    1.011,
+    1.143,
+    1.085,
+    1.048,
+    0.916
+   ],
+   "CZ": [
+    0.809,
+    1.097,
+    1.271,
+    0.983,
+    0.822,
+    0.621
+   ],
+   "DE": [
+    0.833,
+    1.108,
+    1.093,
+    1.062,
+    0.875,
+    0.709
+   ],
+   "DK": [
+    1.329,
+    1.29,
+    1.075,
+    0.876,
+    0.703,
+    0.454
+   ],
+   "EE": [
+    0.916,
+    1.319,
+    1.203,
+    0.883,
+    0.596,
+    0.394
+   ],
+   "ES": [
+    1.169,
+    1.355,
+    0.959,
+    0.709,
+    0.748,
+    0.759
+   ],
+   "FI": [
+    0.611,
+    0.805,
+    1.172,
+    1.356,
+    1.501,
+    0.685
+   ],
+   "FR": [
+    0.534,
+    0.787,
+    1.248,
+    1.209,
+    1.315,
+    1.212
+   ],
+   "GB": [
+    0.262,
+    1.195,
+    1.247,
+    1.145,
+    1.091,
+    0.821
+   ],
+   "GR": [
+    0.788,
+    1.4,
+    1.09,
+    0.868,
+    0.712,
+    0.609
+   ],
+   "HR": [
+    0.686,
+    1.119,
+    1.26,
+    0.997,
+    0.856,
+    0.623
+   ],
+   "HU": [
+    0.597,
+    0.963,
+    1.168,
+    1.18,
+    1.163,
+    0.864
+   ],
+   "IE": [
+    0.572,
+    1.182,
+    1.244,
+    0.987,
+    0.888,
+    0.716
+   ],
+   "IT": [
+    0.924,
+    0.895,
+    1.035,
+    1.019,
+    1.091,
+    1.104
+   ],
+   "LT": [
+    0.951,
+    1.34,
+    1.404,
+    1.071,
+    0.152,
+    0.09
+   ],
+   "LV": [
+    1.081,
+    1.111,
+    1.21,
+    1.009,
+    0.683,
+    0.441
+   ],
+   "MT": [
+    0.647,
+    1.006,
+    1.221,
+    1.112,
+    1.012,
+    0.81
+   ],
+   "NL": [
+    0.191,
+    1.278,
+    1.383,
+    1.189,
+    0.927,
+    0.608
+   ],
+   "PL": [
+    1.112,
+    1.172,
+    1.268,
+    0.744,
+    0.45,
+    0.342
+   ],
+   "PT": [
+    1.249,
+    1.206,
+    1.231,
+    0.866,
+    0.618,
+    0.445
+   ],
+   "RO": [
+    1.099,
+    1.007,
+    1.04,
+    0.925,
+    1.041,
+    0.818
+   ],
+   "SE": [
+    1.177,
+    1.247,
+    1.137,
+    0.999,
+    0.815,
+    0.458
+   ],
+   "SI": [
+    0.516,
+    1.081,
+    1.402,
+    1.086,
+    0.881,
+    0.551
+   ],
+   "SK": [
+    0.816,
+    1.024,
+    1.097,
+    0.983,
+    1.028,
+    0.99
+   ],
+   "pooled": [
+    0.969,
+    1.149,
+    1.075,
+    0.928,
+    0.882,
+    0.749
+   ]
+  }
+ },
+ "countries": [
+  {
+   "country": "GB",
+   "region": "UK",
+   "ads": 34555,
+   "networks": 1855,
+   "exposures": 454445309,
+   "floor_24": 0.725,
+   "young_ratio": 0.255,
+   "online_casino": 0.401,
+   "exposures_per_user": 7.768
+  },
+  {
+   "country": "ES",
+   "region": "EU",
+   "ads": 26562,
+   "networks": 1586,
+   "exposures": 276941475,
+   "floor_24": 0.336,
+   "young_ratio": 1.153,
+   "online_casino": 0.332,
+   "exposures_per_user": 7.083
+  },
+  {
+   "country": "RO",
+   "region": "EU",
+   "ads": 9450,
+   "networks": 809,
+   "exposures": 164942428,
+   "floor_24": 0.034,
+   "young_ratio": 1.012,
+   "online_casino": 0.728,
+   "exposures_per_user": 12.513
+  },
+  {
+   "country": "DE",
+   "region": "EU",
+   "ads": 34284,
+   "networks": 2168,
+   "exposures": 95042975,
+   "floor_24": 0.199,
+   "young_ratio": 0.822,
+   "online_casino": 0.076,
+   "exposures_per_user": 2.136
+  },
+  {
+   "country": "IT",
+   "region": "EU",
+   "ads": 27958,
+   "networks": 1857,
+   "exposures": 79369014,
+   "floor_24": 0.094,
+   "young_ratio": 0.904,
+   "online_casino": 0.225,
+   "exposures_per_user": 1.764
+  },
+  {
+   "country": "GR",
+   "region": "EU",
+   "ads": 14527,
+   "networks": 1108,
+   "exposures": 71033570,
+   "floor_24": 0.363,
+   "young_ratio": 0.775,
+   "online_casino": 0.264,
+   "exposures_per_user": 8.375
+  },
+  {
+   "country": "NL",
+   "region": "EU",
+   "ads": 24604,
+   "networks": 1547,
+   "exposures": 42410458,
+   "floor_24": 0.803,
+   "young_ratio": 0.187,
+   "online_casino": 0.612,
+   "exposures_per_user": 3.199
+  },
+  {
+   "country": "SE",
+   "region": "EU",
+   "ads": 7604,
+   "networks": 727,
+   "exposures": 36816778,
+   "floor_24": 0.14,
+   "young_ratio": 1.171,
+   "online_casino": 0.459,
+   "exposures_per_user": 4.437
+  },
+  {
+   "country": "FR",
+   "region": "EU",
+   "ads": 20146,
+   "networks": 1240,
+   "exposures": 32159573,
+   "floor_24": 0.163,
+   "young_ratio": 0.506,
+   "online_casino": 0.225,
+   "exposures_per_user": 0.66
+  },
+  {
+   "country": "AT",
+   "region": "EU",
+   "ads": 18620,
+   "networks": 1114,
+   "exposures": 31653380,
+   "floor_24": 0.053,
+   "young_ratio": 0.933,
+   "online_casino": 0.524,
+   "exposures_per_user": 5.785
+  },
+  {
+   "country": "PL",
+   "region": "EU",
+   "ads": 20212,
+   "networks": 1355,
+   "exposures": 30624202,
+   "floor_24": 0.144,
+   "young_ratio": 1.056,
+   "online_casino": 0.253,
+   "exposures_per_user": 1.234
+  },
+  {
+   "country": "IE",
+   "region": "EU",
+   "ads": 17954,
+   "networks": 1006,
+   "exposures": 27008909,
+   "floor_24": 0.506,
+   "young_ratio": 0.565,
+   "online_casino": 0.453,
+   "exposures_per_user": 6.389
+  },
+  {
+   "country": "PT",
+   "region": "EU",
+   "ads": 11524,
+   "networks": 944,
+   "exposures": 21326335,
+   "floor_24": 0.07,
+   "young_ratio": 1.232,
+   "online_casino": 0.428,
+   "exposures_per_user": 2.15
+  },
+  {
+   "country": "DK",
+   "region": "EU",
+   "ads": 15238,
+   "networks": 916,
+   "exposures": 12153378,
+   "floor_24": 0.323,
+   "young_ratio": 1.304,
+   "online_casino": 0.546,
+   "exposures_per_user": 2.552
+  },
+  {
+   "country": "SK",
+   "region": "EU",
+   "ads": 7664,
+   "networks": 766,
+   "exposures": 8765701,
+   "floor_24": 0.152,
+   "young_ratio": 0.784,
+   "online_casino": 0.615,
+   "exposures_per_user": 2.517
+  },
+  {
+   "country": "BE",
+   "region": "EU",
+   "ads": 25370,
+   "networks": 1379,
+   "exposures": 8625638,
+   "floor_24": 0.458,
+   "young_ratio": 0.347,
+   "online_casino": 0.662,
+   "exposures_per_user": 0.97
+  },
+  {
+   "country": "CZ",
+   "region": "EU",
+   "ads": 14647,
+   "networks": 859,
+   "exposures": 7283441,
+   "floor_24": 0.11,
+   "young_ratio": 0.777,
+   "online_casino": 0.679,
+   "exposures_per_user": 1.029
+  },
+  {
+   "country": "BG",
+   "region": "EU",
+   "ads": 4107,
+   "networks": 535,
+   "exposures": 7256792,
+   "floor_24": 0.568,
+   "young_ratio": 0.357,
+   "online_casino": 0.239,
+   "exposures_per_user": 1.534
+  },
+  {
+   "country": "HU",
+   "region": "EU",
+   "ads": 9381,
+   "networks": 888,
+   "exposures": 5299879,
+   "floor_24": 0.201,
+   "young_ratio": 0.545,
+   "online_casino": 0.31,
+   "exposures_per_user": 0.746
+  },
+  {
+   "country": "CY",
+   "region": "EU",
+   "ads": 4201,
+   "networks": 510,
+   "exposures": 3946440,
+   "floor_24": 0.183,
+   "young_ratio": 0.741,
+   "online_casino": 0.291,
+   "exposures_per_user": 2.497
+  },
+  {
+   "country": "FI",
+   "region": "EU",
+   "ads": 13773,
+   "networks": 756,
+   "exposures": 2886358,
+   "floor_24": 0.168,
+   "young_ratio": 0.6,
+   "online_casino": 0.821,
+   "exposures_per_user": 0.789
+  },
+  {
+   "country": "LT",
+   "region": "EU",
+   "ads": 3762,
+   "networks": 403,
+   "exposures": 2761250,
+   "floor_24": 0.074,
+   "young_ratio": 0.911,
+   "online_casino": 0.845,
+   "exposures_per_user": 1.274
+  },
+  {
+   "country": "HR",
+   "region": "EU",
+   "ads": 5449,
+   "networks": 636,
+   "exposures": 2123349,
+   "floor_24": 0.274,
+   "young_ratio": 0.669,
+   "online_casino": 0.621,
+   "exposures_per_user": 0.645
+  },
+  {
+   "country": "EE",
+   "region": "EU",
+   "ads": 2832,
+   "networks": 326,
+   "exposures": 2109367,
+   "floor_24": 0.048,
+   "young_ratio": 0.888,
+   "online_casino": 0.161,
+   "exposures_per_user": 2.237
+  },
+  {
+   "country": "MT",
+   "region": "EU",
+   "ads": 2987,
+   "networks": 366,
+   "exposures": 1587460,
+   "floor_24": 0.04,
+   "young_ratio": 0.633,
+   "online_casino": 0.251,
+   "exposures_per_user": 2.697
+  },
+  {
+   "country": "LV",
+   "region": "EU",
+   "ads": 3297,
+   "networks": 349,
+   "exposures": 1574078,
+   "floor_24": 0.093,
+   "young_ratio": 1.039,
+   "online_casino": 0.351,
+   "exposures_per_user": 1.259
+  },
+  {
+   "country": "SI",
+   "region": "EU",
+   "ads": 5658,
+   "networks": 568,
+   "exposures": 1188825,
+   "floor_24": 0.376,
+   "young_ratio": 0.497,
+   "online_casino": 0.636,
+   "exposures_per_user": 0.848
+  }
+ ],
+ "banned": {
+  "markets": [
+   "Italy",
+   "Belgium",
+   "Bulgaria",
+   "Latvia",
+   "Finland"
+  ],
+  "ads": 62583,
+  "networks": 2578,
+  "exposures_m": 94.3,
+  "italy_m": 76.2,
+  "explicit": 0.98,
+  "blocklist_it": 0.0045,
+  "blocklist_be": 0.0019,
+  "new_ads_march_it": 4353,
+  "new_ads_march_be": 2217
+ },
+ "harm": {
+  "baseline": 1.43,
+  "floor25_registered": 1.41,
+  "floor25_all": 1.38,
+  "floor35": 0.91,
+  "men_18_24": 6.1,
+  "men_25_34": 6.3
+ },
+ "unverified": {
+  "uk": 0.149,
+  "es": 0.294
+ }
+}

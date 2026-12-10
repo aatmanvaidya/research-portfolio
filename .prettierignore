@@ -1,0 +1,16 @@
+# Package Managers
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lock
+bun.lockb
+
+# Miscellaneous
+/static/
+
+# Generated: chart data from scripts/build_data.py, and the India blog port (see AGENTS.md)
+/src/lib/data/
+/src/routes/betting/india/story.*
+/build/
+/.svelte-kit/
+/docs/

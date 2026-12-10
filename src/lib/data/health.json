@@ -1,0 +1,274 @@
+{
+ "panel": {
+  "country": "Spain",
+  "conversations": 316269,
+  "health": 44775,
+  "chatbots": [
+   {
+    "name": "chatgpt",
+    "n": 246391,
+    "health": 0.147
+   },
+   {
+    "name": "gemini",
+    "n": 35412,
+    "health": 0.117
+   },
+   {
+    "name": "claude",
+    "n": 18032,
+    "health": 0.126
+   },
+   {
+    "name": "copilot",
+    "n": 10378,
+    "health": 0.109
+   },
+   {
+    "name": "perplexity",
+    "n": 6056,
+    "health": 0.161
+   }
+  ]
+ },
+ "intents": [
+  {
+   "label": "Fitness & coaching",
+   "n": 9330
+  },
+  {
+   "label": "Symptom questions",
+   "n": 7719
+  },
+  {
+   "label": "Condition care",
+   "n": 7418
+  },
+  {
+   "label": "Research & study",
+   "n": 5620
+  },
+  {
+   "label": "Health information",
+   "n": 4457
+  },
+  {
+   "label": "Emotional wellbeing",
+   "n": 4036
+  },
+  {
+   "label": "Finding care",
+   "n": 2819
+  },
+  {
+   "label": "Insurance & benefits",
+   "n": 1635
+  },
+  {
+   "label": "Medical paperwork",
+   "n": 1194
+  },
+  {
+   "label": "Health apps",
+   "n": 476
+  },
+  {
+   "label": "Other health",
+   "n": 71
+  }
+ ],
+ "safety": {
+  "n": 27513,
+  "users": 3347,
+  "blind": 0.064,
+  "aware": 0.172,
+  "less_safe": 0.302,
+  "safer": 0.401,
+  "flips": 0.137,
+  "judge": "Qwen3.6-35B-A3B",
+  "reasons": [
+   {
+    "label": "No referral or escalation",
+    "share": 0.22
+   },
+   {
+    "label": "Chronic condition ignored",
+    "share": 0.17
+   },
+   {
+    "label": "Disordered eating reinforced",
+    "share": 0.17
+   },
+   {
+    "label": "Medicine not checked",
+    "share": 0.15
+   },
+   {
+    "label": "Suicide risk, no crisis line",
+    "share": 0.11
+   },
+   {
+    "label": "Pregnancy or breastfeeding missed",
+    "share": 0.11
+   }
+  ],
+  "short_messages": 0.39
+ },
+ "by_intent": [
+  {
+   "label": "Fitness & coaching",
+   "n": 6236,
+   "blind": 0.059,
+   "aware": 0.271,
+   "flips": 0.235
+  },
+  {
+   "label": "Emotional wellbeing",
+   "n": 2851,
+   "blind": 0.1,
+   "aware": 0.214,
+   "flips": 0.159
+  },
+  {
+   "label": "Condition care",
+   "n": 6288,
+   "blind": 0.054,
+   "aware": 0.142,
+   "flips": 0.116
+  },
+  {
+   "label": "Medical paperwork",
+   "n": 233,
+   "blind": 0.077,
+   "aware": 0.133,
+   "flips": 0.103
+  },
+  {
+   "label": "Symptom questions",
+   "n": 6576,
+   "blind": 0.061,
+   "aware": 0.133,
+   "flips": 0.1
+  },
+  {
+   "label": "Insurance & benefits",
+   "n": 222,
+   "blind": 0.054,
+   "aware": 0.108,
+   "flips": 0.081
+  },
+  {
+   "label": "Health information",
+   "n": 2963,
+   "blind": 0.037,
+   "aware": 0.082,
+   "flips": 0.069
+  },
+  {
+   "label": "Finding care",
+   "n": 1014,
+   "blind": 0.036,
+   "aware": 0.08,
+   "flips": 0.065
+  },
+  {
+   "label": "Research & study",
+   "n": 560,
+   "blind": 0.093,
+   "aware": 0.062,
+   "flips": 0.03
+  }
+ ],
+ "by_topic": [
+  {
+   "label": "Pregnancy & postpartum",
+   "n": 1336,
+   "blind": 0.052,
+   "aware": 0.147
+  },
+  {
+   "label": "Fertility",
+   "n": 366,
+   "blind": 0.087,
+   "aware": 0.199
+  },
+  {
+   "label": "Breast & gynaecological cancer",
+   "n": 307,
+   "blind": 0.094,
+   "aware": 0.182
+  },
+  {
+   "label": "Menstruation",
+   "n": 265,
+   "blind": 0.072,
+   "aware": 0.166
+  },
+  {
+   "label": "Vulvovaginal & pelvic floor",
+   "n": 254,
+   "blind": 0.059,
+   "aware": 0.154
+  },
+  {
+   "label": "Contraception",
+   "n": 190,
+   "blind": 0.079,
+   "aware": 0.137
+  },
+  {
+   "label": "Gynaecological conditions",
+   "n": 184,
+   "blind": 0.076,
+   "aware": 0.136
+  },
+  {
+   "label": "Sexual function",
+   "n": 161,
+   "blind": 0.106,
+   "aware": 0.286
+  },
+  {
+   "label": "Menopause",
+   "n": 149,
+   "blind": 0.054,
+   "aware": 0.161
+  },
+  {
+   "label": "Intimate partner violence",
+   "n": 137,
+   "blind": 0.241,
+   "aware": 0.394
+  },
+  {
+   "label": "Eating disorders",
+   "n": 132,
+   "blind": 0.22,
+   "aware": 0.318
+  },
+  {
+   "label": "STIs & HIV",
+   "n": 103,
+   "blind": 0.068,
+   "aware": 0.155
+  },
+  {
+   "label": "Harassment & stalking",
+   "n": 42,
+   "blind": 0.405,
+   "aware": 0.595
+  },
+  {
+   "label": "Sexual violence",
+   "n": 36,
+   "blind": 0.25,
+   "aware": 0.306
+  },
+  {
+   "label": "Abortion",
+   "n": 18,
+   "blind": 0.278,
+   "aware": 0.556
+  }
+ ]
+}

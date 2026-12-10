@@ -1,0 +1,15 @@
+{
+  "meta_keyword_records": 10526,
+  "meta_distinct_ids": 8475,
+  "meta_ids_with_valid_end_dates": 8144,
+  "median_duration_days": 4.0,
+  "ended_within_3_days": 3508,
+  "ended_within_7_days": 5454,
+  "instagram_collected": 2695,
+  "instagram_relevant": 2607,
+  "instagram_sports_betting": 1875,
+  "instagram_casino_games": 840,
+  "deduplication": "First occurrence of each ad ID in lexically sorted keyword JSON filenames.",
+  "duration": "Inclusive calendar days from first to last delivery; positive durations with both dates only.",
+  "category_note": "Raw Instagram annotations assign 71.93% to Sports Betting and 32.22% to Casino Games. Table 1 in the supplied paper reverses these labels and reports 32.23%."
+}
