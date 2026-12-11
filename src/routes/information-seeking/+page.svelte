@@ -1,6 +1,5 @@
 <script lang="ts">
 	import '@fontsource-variable/source-sans-3/wght.css';
-	import Bot from '@lucide/svelte/icons/bot';
 	import LayoutGrid from '@lucide/svelte/icons/layout-grid';
 	import Puzzle from '@lucide/svelte/icons/puzzle';
 	import Repeat from '@lucide/svelte/icons/repeat';
@@ -12,6 +11,7 @@
 	import Handoff from '#lib/charts/info/Handoff.svelte';
 	import RoutingDots from '#lib/charts/info/RoutingDots.svelte';
 	import ShareGrid from '#lib/charts/info/ShareGrid.svelte';
+	import BrandIcon from '#lib/components/BrandIcon.svelte';
 	import PaperBox from '#lib/components/PaperBox.svelte';
 	import StoryEnd from '#lib/components/StoryEnd.svelte';
 	import StoryHead from '#lib/components/StoryHead.svelte';
@@ -21,6 +21,38 @@
 	const pub = publications.find((p) => p.story === 'information-seeking/')!;
 	const C = info.cohort;
 	const n = (v: number) => v.toLocaleString('en-GB');
+
+	// The four donated histories, with units and spans from Table 1 of the paper.
+	const sources = [
+		{
+			brand: 'chatgpt',
+			name: 'ChatGPT',
+			n: C.records.chatgpt,
+			unit: 'conversations',
+			span: 'Dec 2022 – Feb 2026'
+		},
+		{
+			brand: 'gemini',
+			name: 'Gemini',
+			n: C.records.gemini,
+			unit: 'conversations',
+			span: 'Jul 2024 – Feb 2026'
+		},
+		{
+			brand: 'google',
+			name: 'Google Search',
+			n: C.records.google_search,
+			unit: 'search queries',
+			span: 'Sep 2007 – Feb 2026'
+		},
+		{
+			brand: 'youtube',
+			name: 'YouTube',
+			n: C.records.youtube_search,
+			unit: 'search queries',
+			span: 'Dec 2010 – Feb 2026'
+		}
+	] as const;
 </script>
 
 <svelte:head>
@@ -42,7 +74,7 @@
 		{#snippet art()}
 			<div class="desk" aria-hidden="true">
 				<div class="pane search">
-					<span class="cap ui"><Search class="icon" />Google Search</span>
+					<span class="cap ui"><BrandIcon name="google" tint />Google Search</span>
 					<p class="pill"><Search class="icon" />gold rate today</p>
 					<p class="pill"><Search class="icon" />disney plus hotstar</p>
 					<p class="pill"><Search class="icon" />infosys</p>
@@ -50,7 +82,7 @@
 					<p class="len ui">2–3 words</p>
 				</div>
 				<div class="pane chat">
-					<span class="cap ui"><Bot class="icon" />ChatGPT</span>
+					<span class="cap ui"><BrandIcon name="chatgpt" tint />ChatGPT</span>
 					<p class="b">can you make this resume professional for me</p>
 					<p class="b">
 						what if i do cfa level 1 and mba. how much salary i can get and does collage matter in
@@ -84,6 +116,25 @@
 			<span class="highlight hot">functional intent</span> (eight categories), so that routing can be
 			compared across systems and within individual users.
 		</p>
+		<figure class="fig wide">
+			<p class="fig-title">Four donated histories from the same people</p>
+			<ul class="sources">
+				{#each sources as s (s.brand)}
+					<li>
+						<span class="logo"><BrandIcon name={s.brand} tint /></span>
+						<b class="ui">{s.name}</b>
+						<span class="num big">{n(s.n)}</span>
+						<span class="ui unit">{s.unit}</span>
+						<span class="ui span">{s.span}</span>
+					</li>
+				{/each}
+			</ul>
+			<p class="fig-note">
+				Records across all {C.donors} donors and years, from Table 1 of the paper. YouTube also includes
+				{n(C.records.youtube_watched)} watched video titles. Cross-platform comparisons use the {C.paired}
+				people who donated both ChatGPT and Google, from January 2023 to February 2026.
+			</p>
+		</figure>
 	</article>
 
 	<section class="flow">
@@ -330,6 +381,51 @@
 	}
 	.search {
 		align-self: start;
+	}
+	.sources {
+		list-style: none;
+		margin: 0.4rem 0 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0.75rem;
+	}
+	@media (max-width: 44rem) {
+		.sources {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	.sources li {
+		display: flex;
+		flex-direction: column;
+		gap: 0.1rem;
+		padding: 1rem 1.1rem;
+		background: var(--card);
+		border: 1px solid var(--rule);
+		border-radius: 12px;
+	}
+	.sources .logo {
+		font-size: 1.9rem;
+		line-height: 1;
+		margin-bottom: 0.5rem;
+	}
+	.sources b {
+		font-size: 0.95rem;
+	}
+	.sources .big {
+		font-family: var(--f-head);
+		font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+		font-weight: 750;
+		line-height: 1.15;
+	}
+	.sources .unit {
+		font-size: 0.85rem;
+		color: var(--ink-2);
+	}
+	.sources .span {
+		font-size: 0.78rem;
+		color: var(--ink-3);
+		margin-top: 0.3rem;
 	}
 	.cap {
 		display: flex;

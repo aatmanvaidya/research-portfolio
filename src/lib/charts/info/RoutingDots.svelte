@@ -1,6 +1,7 @@
 <!-- Within-person routing between ChatGPT and Google: median and middle half of people, per intent,
      with the median within-person lift beside it. -->
 <script lang="ts">
+	import BrandIcon from '#lib/components/BrandIcon.svelte';
 	import info from '#lib/data/info.json';
 	import { intentIcon, intents } from './intents.ts';
 
@@ -29,7 +30,9 @@
 	<div class="head ui">
 		<span></span>
 		<span class="scale">
-			<span>all to Google</span><span>half and half</span><span>all to ChatGPT</span>
+			<span><BrandIcon name="google" tint /> all to Google</span><span>half and half</span><span>
+				all to ChatGPT <BrandIcon name="chatgpt" tint />
+			</span>
 		</span>
 		<span class="lh">weight on ChatGPT vs Google</span>
 	</div>

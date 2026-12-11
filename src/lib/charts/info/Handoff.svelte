@@ -1,5 +1,7 @@
 <!-- One task, two tools: cases from the paper's close reading of full histories, drawn as two lanes. -->
 <script lang="ts">
+	import BrandIcon from '#lib/components/BrandIcon.svelte';
+
 	type Step = { on: 'chat' | 'search'; text: string; quoted?: boolean };
 	const cases: { k: string; label: string; steps: Step[]; moral: string }[] = [
 		{
@@ -67,8 +69,8 @@
 </div>
 
 <div class="lanes" style="--n:{c.steps.length}">
-	<span class="lane-l ui chat-l">ChatGPT</span>
-	<span class="lane-l ui search-l">Google Search</span>
+	<span class="lane-l ui chat-l"><BrandIcon name="chatgpt" tint />ChatGPT</span>
+	<span class="lane-l ui search-l"><BrandIcon name="google" tint />Google Search</span>
 	{#each c.steps as s, i (current + i)}
 		<div class="step {s.on}" style="grid-column:{i + 2};grid-row:{s.on === 'chat' ? 1 : 2}">
 			<span class="n num">{i + 1}</span>
@@ -105,6 +107,9 @@
 	.lane-l {
 		grid-column: 1;
 		align-self: center;
+		display: flex;
+		align-items: center;
+		gap: 0.4em;
 		font-weight: 700;
 		font-size: 0.95rem;
 	}

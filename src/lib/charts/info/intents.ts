@@ -94,8 +94,8 @@ export const intentIcon = (k: string): Component | undefined =>
 	intents.find((i) => i.k === k)?.icon;
 
 export const platforms = [
-	{ k: 'chatgpt', label: 'ChatGPT', ai: true },
-	{ k: 'gemini', label: 'Gemini', ai: true },
-	{ k: 'google_search', label: 'Google Search', ai: false },
-	{ k: 'youtube_search', label: 'YouTube Search', ai: false }
+	{ k: 'chatgpt', label: 'ChatGPT', ai: true, brand: 'chatgpt' },
+	{ k: 'gemini', label: 'Gemini', ai: true, brand: 'gemini' },
+	{ k: 'google_search', label: 'Google Search', ai: false, brand: 'google' },
+	{ k: 'youtube_search', label: 'YouTube Search', ai: false, brand: 'youtube' }
 ] as const;

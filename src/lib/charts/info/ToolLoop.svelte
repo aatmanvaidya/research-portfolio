@@ -8,6 +8,7 @@
 	import Search from '@lucide/svelte/icons/search';
 	import UserRound from '@lucide/svelte/icons/user-round';
 	import ClipboardPaste from '@lucide/svelte/icons/clipboard-paste';
+	import BrandIcon from '#lib/components/BrandIcon.svelte';
 	import info from '#lib/data/info.json';
 	import { intentIcon } from './intents.ts';
 
@@ -26,7 +27,9 @@
 <div class="loop">
 	<section class="card chat">
 		<p class="hd ui"><span class="ic"><Bot class="icon" aria-hidden="true" /></span>Chatbots</p>
-		<p class="sub ui">ChatGPT, Gemini</p>
+		<p class="sub ui">
+			<BrandIcon name="chatgpt" tint />ChatGPT <BrandIcon name="gemini" tint />Gemini
+		</p>
 		<p class="what">Long prompts, often in Hinglish, about the person’s own situation</p>
 		<p class="lbl ui">Sent to ChatGPT by the median person</p>
 		<ul>
@@ -76,7 +79,9 @@
 
 	<section class="card search">
 		<p class="hd ui"><span class="ic"><Search class="icon" aria-hidden="true" /></span>Search</p>
-		<p class="sub ui">Google Search, YouTube</p>
+		<p class="sub ui">
+			<BrandIcon name="google" tint />Google Search <BrandIcon name="youtube" tint />YouTube
+		</p>
 		<p class="what">Two or three words naming a place, a product, a site or a fact</p>
 		<p class="lbl ui">Kept on Google by the median person</p>
 		<ul>
@@ -142,8 +147,13 @@
 		color: #9a4e1f;
 	}
 	.sub {
-		font-size: 0.8rem;
-		color: var(--ink-3);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.3em;
+		font-size: 0.85rem;
+		font-weight: 650;
+		color: var(--ink-2);
 		margin: 0.15rem 0 0.5rem 2.5rem;
 	}
 	.what {

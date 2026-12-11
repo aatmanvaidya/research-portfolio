@@ -1,6 +1,7 @@
 <!-- Topic and intent shares by platform, as a ledger of bars. The toggle is the finding:
      by topic the platforms look alike, by intent they split. -->
 <script lang="ts">
+	import BrandIcon from '#lib/components/BrandIcon.svelte';
 	import info from '#lib/data/info.json';
 	import { intentIcon, intents, platforms, topicIcon } from './intents.ts';
 
@@ -43,7 +44,9 @@
 			<tr>
 				<th scope="col"><span class="sr-only">{mode === 'topic' ? 'Topic' : 'Intent'}</span></th>
 				{#each platforms as p (p.k)}
-					<th scope="col" class:ai={p.ai}>{p.label}</th>
+					<th scope="col" class:ai={p.ai}>
+						<span class="ph"><BrandIcon name={p.brand} tint />{p.label}</span>
+					</th>
 				{/each}
 			</tr>
 		</thead>
@@ -122,6 +125,11 @@
 		letter-spacing: 0.02em;
 		border-bottom: 2px solid var(--ink);
 		width: 19%;
+	}
+	.ph {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4em;
 	}
 	thead th:first-child {
 		width: 24%;
