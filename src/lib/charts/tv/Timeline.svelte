@@ -50,8 +50,12 @@
 	>
 		<text x={m.l - 36} y={20} class="ylab">
 			{mode === 'pct'
-				? 'share of broadcasts showing a named prediction market'
-				: 'frames naming a prediction market, by where they appear'}
+				? narrow
+					? 'broadcasts naming a prediction market'
+					: 'share of broadcasts showing a named prediction market'
+				: narrow
+					? 'frames naming a market, by placement'
+					: 'frames naming a prediction market, by where they appear'}
 		</text>
 		<g class="grid">
 			{#each ticks as t (t)}
@@ -182,7 +186,7 @@
 		stroke-width: 1.5;
 	}
 	.bar {
-		fill: var(--sindoor);
+		fill: var(--hot);
 		transition:
 			y 0.5s,
 			height 0.5s,
@@ -192,19 +196,19 @@
 		opacity: 0.25;
 	}
 	.bar.partial {
-		fill: color-mix(in oklab, var(--sindoor) 60%, var(--card));
-		stroke: var(--sindoor);
+		fill: color-mix(in oklab, var(--hot) 60%, var(--card));
+		stroke: var(--hot);
 		stroke-dasharray: 3 2;
 	}
 	.ad {
-		fill: var(--marigold);
+		fill: var(--warm);
 	}
 	.news {
-		fill: var(--ink);
+		fill: var(--hot);
 	}
 	.any {
 		fill: none;
-		stroke: var(--neel);
+		stroke: var(--ink);
 		stroke-width: 2.2;
 		stroke-dasharray: 5 3;
 	}
@@ -214,12 +218,12 @@
 		fill: var(--ink);
 	}
 	.any-t {
-		fill: var(--neel);
+		fill: var(--ink-2);
 	}
 	.big {
 		font-family: var(--f-num);
 		font-size: 30px;
-		fill: var(--sindoor);
+		fill: var(--hot);
 	}
 	.lead {
 		stroke: var(--ink);

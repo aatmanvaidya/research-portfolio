@@ -42,13 +42,13 @@
 		overflow: visible;
 	}
 	dialog::backdrop {
-		background: rgb(35 30 26 / 0.82);
+		background: rgb(15 18 22 / 0.85);
 	}
 	figure {
 		margin: 0;
 		background: var(--card);
 		padding: 0.6rem 0.6rem 0.4rem;
-		border-radius: 3px;
+		border-radius: 10px;
 	}
 	img,
 	video {
@@ -72,8 +72,9 @@
 		width: 2.2rem;
 		height: 2.2rem;
 		border-radius: 50%;
-		border: 1.5px solid var(--ink);
-		background: var(--haldi);
+		border: 0;
+		background: var(--card);
+		box-shadow: var(--shadow);
 		font-size: 1.4rem;
 		line-height: 1;
 		cursor: pointer;

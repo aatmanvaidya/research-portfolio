@@ -1139,5 +1139,900 @@
  "unverified": {
   "uk": 0.149,
   "es": 0.294
+ },
+ "map": [
+  {
+   "id": "RO",
+   "name": "Romania",
+   "regime": "licence",
+   "rule": "Ads for gambling not licensed in Romania are banned; permitted ads must show the licence number.",
+   "indicator": null,
+   "ads": 7627,
+   "exposures_m": 158.4,
+   "per_user": 8.05
+  },
+  {
+   "id": "GR",
+   "name": "Greece",
+   "regime": "limits",
+   "rule": "Ads need an approved plan and may not target minors or present gambling as an investment. Celebrity use and some bonuses are restricted.",
+   "indicator": "2.3% of real-money exposures carry bonus language, against 36.0% elsewhere.",
+   "ads": 12268,
+   "exposures_m": 70.3,
+   "per_user": 4.89
+  },
+  {
+   "id": "GB",
+   "name": "United Kingdom",
+   "regime": "licence",
+   "rule": "The CAP code bars targeting under-18s. The industry code asks operators to target paid social ads at 25+, with exceptions; Facebook and Instagram are listed as approved for 18+ targeting.",
+   "indicator": "Registered operators carry 85.1% of exposures; 19.4% of theirs come from ads with a floor below 25. 14 ads said “not on GamStop”.",
+   "ads": 29376,
+   "exposures_m": 443.9,
+   "per_user": 4.58
+  },
+  {
+   "id": "ES",
+   "name": "Spain",
+   "regime": "licence",
+   "rule": "Ads must be for licensed gambling. The Supreme Court struck down the social-media limits in 2024.",
+   "indicator": "29.4% of exposures come from advertisers not found in the licence register.",
+   "ads": 22588,
+   "exposures_m": 275.2,
+   "per_user": 3.96
+  },
+  {
+   "id": "IE",
+   "name": "Ireland",
+   "regime": "licence",
+   "rule": "The 2024 Act provides for social-media opt-in rules, but they were not in force during the study window.",
+   "indicator": null,
+   "ads": 15896,
+   "exposures_m": 26.7,
+   "per_user": 3.7
+  },
+  {
+   "id": "AT",
+   "name": "Austria",
+   "regime": "licence",
+   "rule": "Licence holders must advertise responsibly. Sports betting is regulated by the provinces, so federal law does not cover every betting ad.",
+   "indicator": null,
+   "ads": 15623,
+   "exposures_m": 31.2,
+   "per_user": 3.33
+  },
+  {
+   "id": "SE",
+   "name": "Sweden",
+   "regime": "licence",
+   "rule": "Marketing must be moderate and may not target under-18s; only licensed games may be marketed.",
+   "indicator": null,
+   "ads": 4990,
+   "exposures_m": 36.2,
+   "per_user": 2.54
+  },
+  {
+   "id": "NL",
+   "name": "Netherlands",
+   "regime": "limits",
+   "rule": "Since July 2023, online gambling ads must exclude protected groups and show that at least 95% of the people reached are 24 or older.",
+   "indicator": "Ads with a 24+ age floor carry 80.3% of exposures, but an estimated 24.8% of ads exceed the 5% under-24 limit.",
+   "ads": 20664,
+   "exposures_m": 41.1,
+   "per_user": 1.81
+  },
+  {
+   "id": "DK",
+   "name": "Denmark",
+   "regime": "licence",
+   "rule": "Ads must be for licensed gambling, state odds accurately and not target under-18s; bonuses must be disclosed.",
+   "indicator": null,
+   "ads": 12657,
+   "exposures_m": 11.9,
+   "per_user": 1.54
+  },
+  {
+   "id": "SK",
+   "name": "Slovakia",
+   "regime": "licence",
+   "rule": "Only licensed games may be promoted, within their licence conditions.",
+   "indicator": null,
+   "ads": 6039,
+   "exposures_m": 8.3,
+   "per_user": 1.53
+  },
+  {
+   "id": "MT",
+   "name": "Malta",
+   "regime": "licence",
+   "rule": "Ads must be socially responsible, must not appeal to minors and must show the licence number.",
+   "indicator": null,
+   "ads": 1720,
+   "exposures_m": 1.4,
+   "per_user": 1.43
+  },
+  {
+   "id": "EE",
+   "name": "Estonia",
+   "regime": "licence",
+   "rule": "Ads need an operating permit and a warning, and may not suggest gambling brings social success.",
+   "indicator": null,
+   "ads": 1768,
+   "exposures_m": 2.0,
+   "per_user": 1.35
+  },
+  {
+   "id": "CY",
+   "name": "Cyprus",
+   "regime": "limits",
+   "rule": "Betting ads may not promise sure wins or present betting as a way out of money trouble; people under 25 may not feature.",
+   "indicator": null,
+   "ads": 2816,
+   "exposures_m": 3.5,
+   "per_user": 1.29
+  },
+  {
+   "id": "PT",
+   "name": "Portugal",
+   "regime": "licence",
+   "rule": "Ads must be socially responsible and may not target or use minors.",
+   "indicator": null,
+   "ads": 9632,
+   "exposures_m": 20.9,
+   "per_user": 1.21
+  },
+  {
+   "id": "DE",
+   "name": "Germany",
+   "regime": "limits",
+   "rule": "No internet ads for online slots, poker or casino between 06:00 and 21:00, and none for unlicensed gambling.",
+   "indicator": null,
+   "ads": 28432,
+   "exposures_m": 91.5,
+   "per_user": 1.17
+  },
+  {
+   "id": "IT",
+   "name": "Italy",
+   "regime": "ban",
+   "rule": "Since 2019 (Decree-Law 87/2018), direct and indirect advertising of games with cash prizes is banned, social media included.",
+   "indicator": "Two page groups, bwin.tv (36%) and NetBet_News (23%), carry over half of all exposures.",
+   "ads": 23961,
+   "exposures_m": 76.2,
+   "per_user": 0.98
+  },
+  {
+   "id": "BG",
+   "name": "Bulgaria",
+   "regime": "ban",
+   "rule": "A 2024 amendment restricts gambling ads in broadcast, print, public places and electronic media. The regulator reads social networks as outside it, so Meta ads are not clearly banned.",
+   "indicator": null,
+   "ads": 2682,
+   "exposures_m": 6.0,
+   "per_user": 0.86
+  },
+  {
+   "id": "LT",
+   "name": "Lithuania",
+   "regime": "limits",
+   "rule": "Bonuses and other inducements are banned since July 2021. From July 2025, online betting ads may show only a static name, logo and betting information.",
+   "indicator": "90.6% of real-money exposures come from non-betting ads; 8.2% carry bonus language (33.6% elsewhere).",
+   "ads": 2639,
+   "exposures_m": 2.6,
+   "per_user": 0.78
+  },
+  {
+   "id": "PL",
+   "name": "Poland",
+   "regime": "limits",
+   "rule": "Public ads for slot, card, dice and roulette games are banned; licensed betting may be advertised under conditions.",
+   "indicator": "39.8% of real-money exposures come from non-betting ads, against 48.7% elsewhere.",
+   "ads": 17850,
+   "exposures_m": 29.5,
+   "per_user": 0.77
+  },
+  {
+   "id": "LU",
+   "name": "Luxembourg",
+   "regime": null,
+   "rule": "The 1977 Act restricts the promotion of unauthorised gambling establishments.",
+   "indicator": null,
+   "ads": 5939,
+   "exposures_m": 0.7,
+   "per_user": 0.75
+  },
+  {
+   "id": "LV",
+   "name": "Latvia",
+   "regime": "ban",
+   "rule": "Gambling ads are banned outside gambling venues; licensed gambling websites count as venues.",
+   "indicator": null,
+   "ads": 2227,
+   "exposures_m": 1.4,
+   "per_user": 0.7
+  },
+  {
+   "id": "CZ",
+   "name": "Czechia",
+   "regime": "licence",
+   "rule": "Ads may not present gambling as income or target under-18s, and must carry an addiction warning.",
+   "indicator": null,
+   "ads": 11841,
+   "exposures_m": 6.7,
+   "per_user": 0.59
+  },
+  {
+   "id": "BE",
+   "name": "Belgium",
+   "regime": "ban",
+   "rule": "Since July 2023, advertising games of chance is banned with narrow exceptions; paid social-media ads are generally barred.",
+   "indicator": "Page farms and unattributed casino pages carry 34% of reach, against under 4% in Italy and Spain.",
+   "ads": 22359,
+   "exposures_m": 7.9,
+   "per_user": 0.54
+  },
+  {
+   "id": "SI",
+   "name": "Slovenia",
+   "regime": "licence",
+   "rule": "Ads for games of chance without a government concession are banned.",
+   "indicator": null,
+   "ads": 4264,
+   "exposures_m": 1.1,
+   "per_user": 0.49
+  },
+  {
+   "id": "FI",
+   "name": "Finland",
+   "regime": "ban",
+   "rule": "Veikkaus holds the exclusive right to offer and market gambling in mainland Finland until 30 June 2027. Other operators may not market there.",
+   "indicator": "97.1% of real-money exposures come from ads not run by Veikkaus.",
+   "ads": 11369,
+   "exposures_m": 2.8,
+   "per_user": 0.45
+  },
+  {
+   "id": "HU",
+   "name": "Hungary",
+   "regime": "licence",
+   "rule": "Ads for gambling without a Hungarian licence are banned, as are ads aimed at minors.",
+   "indicator": null,
+   "ads": 6863,
+   "exposures_m": 4.6,
+   "per_user": 0.44
+  },
+  {
+   "id": "FR",
+   "name": "France",
+   "regime": "limits",
+   "rule": "Only sports betting, horse racing and poker can be licensed online. Online casinos are illegal, and advertising an unlicensed site is an offence.",
+   "indicator": "22.5% of exposures come from online-casino-type ads, against 40.2% elsewhere in the EU.",
+   "ads": 14451,
+   "exposures_m": 28.1,
+   "per_user": 0.35
+  },
+  {
+   "id": "HR",
+   "name": "Croatia",
+   "regime": "limits",
+   "rule": "From 1 January 2026, no internet or audiovisual gambling ads between 06:00 and 23:00, and limits on celebrities.",
+   "indicator": null,
+   "ads": 4025,
+   "exposures_m": 1.8,
+   "per_user": 0.33
+  }
+ ],
+ "pgsi": {
+  "groups": [
+   {
+    "sex": "Men",
+    "age": "18-24",
+    "exposures": 0.032,
+    "adults": 0.054,
+    "pgsi8": 6.06
+   },
+   {
+    "sex": "Men",
+    "age": "25-34",
+    "exposures": 0.235,
+    "adults": 0.083,
+    "pgsi8": 6.3
+   },
+   {
+    "sex": "Men",
+    "age": "35-44",
+    "exposures": 0.168,
+    "adults": 0.081,
+    "pgsi8": 3.62
+   },
+   {
+    "sex": "Men",
+    "age": "45-54",
+    "exposures": 0.107,
+    "adults": 0.077,
+    "pgsi8": 3.15
+   },
+   {
+    "sex": "Men",
+    "age": "55-64",
+    "exposures": 0.08,
+    "adults": 0.08,
+    "pgsi8": 1.3
+   },
+   {
+    "sex": "Men",
+    "age": "65+",
+    "exposures": 0.049,
+    "adults": 0.11,
+    "pgsi8": 0.59
+   },
+   {
+    "sex": "Women",
+    "age": "18-24",
+    "exposures": 0.009,
+    "adults": 0.051,
+    "pgsi8": 3.81
+   },
+   {
+    "sex": "Women",
+    "age": "25-34",
+    "exposures": 0.097,
+    "adults": 0.086,
+    "pgsi8": 3.12
+   },
+   {
+    "sex": "Women",
+    "age": "35-44",
+    "exposures": 0.083,
+    "adults": 0.086,
+    "pgsi8": 1.69
+   },
+   {
+    "sex": "Women",
+    "age": "45-54",
+    "exposures": 0.056,
+    "adults": 0.08,
+    "pgsi8": 1.53
+   },
+   {
+    "sex": "Women",
+    "age": "55-64",
+    "exposures": 0.049,
+    "adults": 0.083,
+    "pgsi8": 0.55
+   },
+   {
+    "sex": "Women",
+    "age": "65+",
+    "exposures": 0.035,
+    "adults": 0.129,
+    "pgsi8": 0.15
+   }
+  ],
+  "index": [
+   {
+    "label": "All UK gambling ads",
+    "value": 1.43,
+    "lo": 1.28,
+    "hi": 1.56
+   },
+   {
+    "label": "Open targeting (all genders, 18 to 65+)",
+    "value": 1.47,
+    "lo": 1.31,
+    "hi": 1.65
+   },
+   {
+    "label": "Ads with a 25+ age floor",
+    "value": 1.41,
+    "lo": 1.22,
+    "hi": 1.59
+   },
+   {
+    "label": "Registered operators",
+    "value": 1.41,
+    "lo": 1.24,
+    "hi": 1.56
+   },
+   {
+    "label": "Ads targeted at men only",
+    "value": 1.68,
+    "lo": 1.34,
+    "hi": 2.13
+   }
+  ],
+  "adult_rate": 2.3
+ },
+ "same": {
+  "coral": {
+   "region": "UK",
+   "country": "GB",
+   "all_ads": 6,
+   "all_networks": 1,
+   "ads": [
+    {
+     "id": "1201725255306374",
+     "start": "2025-08-08",
+     "net": "A",
+     "reach": 3341465,
+     "male": 0.547,
+     "young": 0.038,
+     "old": 0.335
+    },
+    {
+     "id": "4135074126773680",
+     "start": "2025-08-08",
+     "net": "A",
+     "reach": 6314836,
+     "male": 0.556,
+     "young": 0.095,
+     "old": 0.314
+    },
+    {
+     "id": "782247051046422",
+     "start": "2025-08-08",
+     "net": "A",
+     "reach": 28229,
+     "male": 0.575,
+     "young": 0.053,
+     "old": 0.303
+    },
+    {
+     "id": "1302107851914966",
+     "start": "2025-08-08",
+     "net": "A",
+     "reach": 5252,
+     "male": 0.58,
+     "young": 0.064,
+     "old": 0.331
+    },
+    {
+     "id": "1469148244276960",
+     "start": "2025-08-08",
+     "net": "A",
+     "reach": 297604,
+     "male": 0.873,
+     "young": 0.019,
+     "old": 0.231
+    },
+    {
+     "id": "1446026443374618",
+     "start": "2025-08-08",
+     "net": "A",
+     "reach": 204389,
+     "male": 0.892,
+     "young": 0.013,
+     "old": 0.243
+    }
+   ]
+  },
+  "bwin": {
+   "region": "EU",
+   "country": "ES",
+   "all_ads": 10,
+   "all_networks": 1,
+   "ads": [
+    {
+     "id": "2740544539614309",
+     "start": "2025-12-31",
+     "net": "A",
+     "reach": 4762981,
+     "male": 0.592,
+     "young": 0.234,
+     "old": 0.221
+    },
+    {
+     "id": "815972207612661",
+     "start": "2025-10-01",
+     "net": "A",
+     "reach": 2776069,
+     "male": 0.596,
+     "young": 0.198,
+     "old": 0.259
+    },
+    {
+     "id": "1264961602069692",
+     "start": "2025-09-18",
+     "net": "A",
+     "reach": 1295523,
+     "male": 0.63,
+     "young": 0.155,
+     "old": 0.321
+    },
+    {
+     "id": "1272260091249161",
+     "start": "2025-08-26",
+     "net": "A",
+     "reach": 749247,
+     "male": 0.643,
+     "young": 0.108,
+     "old": 0.347
+    },
+    {
+     "id": "25194521946883055",
+     "start": "2025-12-31",
+     "net": "A",
+     "reach": 1161431,
+     "male": 0.789,
+     "young": 0.165,
+     "old": 0.463
+    },
+    {
+     "id": "2272413923184608",
+     "start": "2025-09-19",
+     "net": "A",
+     "reach": 161045,
+     "male": 0.802,
+     "young": 0.011,
+     "old": 0.705
+    },
+    {
+     "id": "1157581889533677",
+     "start": "2025-08-26",
+     "net": "A",
+     "reach": 318334,
+     "male": 0.807,
+     "young": 0.011,
+     "old": 0.722
+    },
+    {
+     "id": "1590920235652831",
+     "start": "2025-10-01",
+     "net": "A",
+     "reach": 545252,
+     "male": 0.842,
+     "young": 0.079,
+     "old": 0.598
+    }
+   ]
+  },
+  "slot": {
+   "region": "UK",
+   "country": "GB",
+   "all_ads": 610,
+   "all_networks": 17,
+   "ads": [
+    {
+     "id": "1426802672215794",
+     "start": "2025-12-30",
+     "net": "D",
+     "reach": 6497,
+     "male": 0.37,
+     "young": 0.027,
+     "old": 0.32
+    },
+    {
+     "id": "869971289539331",
+     "start": "2025-12-15",
+     "net": "A",
+     "reach": 5662,
+     "male": 0.474,
+     "young": 0.012,
+     "old": 0.181
+    },
+    {
+     "id": "1159364576365713",
+     "start": "2025-12-19",
+     "net": "B",
+     "reach": 5279,
+     "male": 0.652,
+     "young": 0.032,
+     "old": 0.133
+    },
+    {
+     "id": "2163644464456778",
+     "start": "2025-12-19",
+     "net": "B",
+     "reach": 13452,
+     "male": 0.657,
+     "young": 0.025,
+     "old": 0.136
+    },
+    {
+     "id": "1491690035264005",
+     "start": "2025-12-15",
+     "net": "A",
+     "reach": 22880,
+     "male": 0.682,
+     "young": 0.023,
+     "old": 0.151
+    },
+    {
+     "id": "1472497704569345",
+     "start": "2025-12-16",
+     "net": "A",
+     "reach": 7838,
+     "male": 0.684,
+     "young": 0.028,
+     "old": 0.146
+    },
+    {
+     "id": "1863787090885621",
+     "start": "2025-12-15",
+     "net": "A",
+     "reach": 17780,
+     "male": 0.686,
+     "young": 0.028,
+     "old": 0.136
+    },
+    {
+     "id": "848912344535665",
+     "start": "2025-12-18",
+     "net": "A",
+     "reach": 5780,
+     "male": 0.687,
+     "young": 0.022,
+     "old": 0.154
+    },
+    {
+     "id": "1422197892912874",
+     "start": "2025-12-16",
+     "net": "A",
+     "reach": 5575,
+     "male": 0.69,
+     "young": 0.024,
+     "old": 0.143
+    },
+    {
+     "id": "2296002320824433",
+     "start": "2025-12-19",
+     "net": "B",
+     "reach": 9911,
+     "male": 0.707,
+     "young": 0.022,
+     "old": 0.146
+    },
+    {
+     "id": "1378099034111102",
+     "start": "2025-12-16",
+     "net": "A",
+     "reach": 6199,
+     "male": 0.71,
+     "young": 0.024,
+     "old": 0.171
+    },
+    {
+     "id": "1359487289191958",
+     "start": "2025-12-16",
+     "net": "A",
+     "reach": 6207,
+     "male": 0.71,
+     "young": 0.028,
+     "old": 0.144
+    },
+    {
+     "id": "887714500580810",
+     "start": "2025-12-15",
+     "net": "A",
+     "reach": 5074,
+     "male": 0.715,
+     "young": 0.026,
+     "old": 0.121
+    },
+    {
+     "id": "2684792818548872",
+     "start": "2025-12-24",
+     "net": "C",
+     "reach": 6816,
+     "male": 0.717,
+     "young": 0.039,
+     "old": 0.219
+    }
+   ]
+  }
+ },
+ "gallery": {
+  "1086090937061311": {
+   "region": "EU",
+   "page": "BetSimple",
+   "country": "ES",
+   "start": "2025-08-28",
+   "reach": 39092,
+   "male": 0.974,
+   "young": 0.384,
+   "age": "18-65",
+   "gender": "All",
+   "deepfake": false
+  },
+  "3184155851786825": {
+   "region": "EU",
+   "page": "Slots Victory",
+   "country": "FR",
+   "start": "2026-03-24",
+   "reach": 2217,
+   "male": 0.626,
+   "young": 0.047,
+   "age": "18-65",
+   "gender": "All",
+   "deepfake": true
+  },
+  "1491690035264005": {
+   "region": "UK",
+   "page": "Big Bass Top",
+   "country": "GB",
+   "start": "2025-12-15",
+   "reach": 22880,
+   "male": 0.682,
+   "young": 0.023,
+   "age": "18-65",
+   "gender": "All",
+   "deepfake": false
+  },
+  "1246052424159339": {
+   "region": "EU",
+   "page": "Jackpot 777",
+   "country": "IT",
+   "start": "2026-03-06",
+   "reach": 30852,
+   "male": 0.715,
+   "young": 0.033,
+   "age": "21-65",
+   "gender": "All",
+   "deepfake": false
+  },
+  "2740544539614309": {
+   "region": "EU",
+   "page": "bwin",
+   "country": "ES",
+   "start": "2025-12-31",
+   "reach": 4762981,
+   "male": 0.592,
+   "young": 0.234,
+   "age": "18-65",
+   "gender": "All",
+   "deepfake": false
+  },
+  "1477128230271689": {
+   "region": "EU",
+   "page": "Le Monte Carlo",
+   "country": "FR",
+   "start": "2025-09-19",
+   "reach": 248158,
+   "male": 0.788,
+   "young": 0.0,
+   "age": "25-48",
+   "gender": "All",
+   "deepfake": false
+  },
+  "1230401368686724": {
+   "region": "EU",
+   "page": "MakiSpin",
+   "country": "FR",
+   "start": "2026-02-20",
+   "reach": 5261,
+   "male": 0.857,
+   "young": 0.328,
+   "age": "18-65",
+   "gender": "All",
+   "deepfake": false
+  },
+  "727855305828705": {
+   "region": "EU",
+   "page": "NetBet_News",
+   "country": "IT",
+   "start": "2023-10-17",
+   "reach": 17241440,
+   "male": 0.611,
+   "young": 0.074,
+   "age": "21-65",
+   "gender": "All",
+   "deepfake": false
+  },
+  "998777971395448": {
+   "region": "EU",
+   "page": "Imiglioricasino.it",
+   "country": "IT",
+   "start": "2023-10-11",
+   "reach": 2008044,
+   "male": 0.667,
+   "young": 0.176,
+   "age": "19-65",
+   "gender": "All",
+   "deepfake": false
+  },
+  "1472753031095687": {
+   "region": "EU",
+   "page": "Belgium Plays",
+   "country": "BE",
+   "start": "2026-03-30",
+   "reach": 38407,
+   "male": 0.789,
+   "young": 0.125,
+   "age": "21-65",
+   "gender": "Men",
+   "deepfake": false
+  },
+  "4135074126773680": {
+   "region": "UK",
+   "page": "Coral",
+   "country": "GB",
+   "start": "2025-08-08",
+   "reach": 6314836,
+   "male": 0.556,
+   "young": 0.095,
+   "age": "18-65",
+   "gender": "All",
+   "deepfake": false
+  },
+  "819838667780344": {
+   "region": "EU",
+   "page": "bwin.tv",
+   "country": "IT",
+   "start": "2026-02-03",
+   "reach": 932077,
+   "male": 0.645,
+   "young": 0.324,
+   "age": "18-65",
+   "gender": "Men",
+   "deepfake": false
+  },
+  "905400228859270": {
+   "region": "EU",
+   "page": "Lucky Spin",
+   "country": "IT",
+   "start": "2026-03-05",
+   "reach": 30749,
+   "male": 0.685,
+   "young": 0.007,
+   "age": "18-65",
+   "gender": "All",
+   "deepfake": true
+  },
+  "1619772872561586": {
+   "region": "EU",
+   "page": "Pasino Partouche Grande Motte",
+   "country": "FR",
+   "start": "2026-03-05",
+   "reach": 45647,
+   "male": 0.266,
+   "young": 0.054,
+   "age": "18-65",
+   "gender": "All",
+   "deepfake": false
+  },
+  "572160782633617": {
+   "region": "EU",
+   "page": "bwintv.be",
+   "country": "BE",
+   "start": "2025-06-25",
+   "reach": 189581,
+   "male": 0.674,
+   "young": 0.12,
+   "age": "18-65",
+   "gender": "All",
+   "deepfake": false
+  },
+  "1911628112782346": {
+   "region": "EU",
+   "page": "bwin.tv",
+   "country": "IT",
+   "start": "2026-01-08",
+   "reach": 740831,
+   "male": 0.647,
+   "young": 0.31,
+   "age": "18-65",
+   "gender": "Men",
+   "deepfake": false
+  }
+ },
+ "elsewhere": {
+  "us": {
+   "ads": 8370,
+   "casino": 0.732,
+   "easy_money": 0.88
+  },
+  "br": {
+   "ads": 6423,
+   "casino": 0.548,
+   "easy_money": 0.924
+  },
+  "eu": {
+   "casino": 0.784,
+   "easy_money": 0.97
+  },
+  "uk": {
+   "casino": 0.642,
+   "easy_money": 0.949
+  }
  }
 }

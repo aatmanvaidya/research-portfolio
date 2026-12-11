@@ -8,9 +8,8 @@ bun.lockb
 # Miscellaneous
 /static/
 
-# Generated: chart data from scripts/build_data.py, and the India blog port (see AGENTS.md)
+# Generated: chart data from scripts/build_data.py (see AGENTS.md)
 /src/lib/data/
-/src/routes/betting/india/story.*
 /build/
 /.svelte-kit/
 /docs/

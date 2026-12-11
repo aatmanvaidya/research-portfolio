@@ -1,34 +1,36 @@
 <script lang="ts">
+	import FileText from '@lucide/svelte/icons/file-text';
 	import { link } from '#lib/paths.ts';
-	import { page } from '$app/state';
 	import { person } from '#lib/site.ts';
+	import BrandIcon from './BrandIcon.svelte';
 
 	const nav = [
-		{ href: '/betting/', label: 'Betting', theme: 't-betting' },
-		{ href: '/information-seeking/', label: 'Search & AI', theme: 't-info' },
-		{ href: '/ai-safety/', label: 'Health & AI', theme: 't-health' },
-		{ href: '/tools/', label: 'Tools', theme: 't-tools' }
-	] as const;
-
-	const here = $derived(page.url.pathname);
+		{ href: '#harm', label: 'Platforms and harm' },
+		{ href: '#safety', label: 'Human–AI safety' },
+		{ href: '#tools', label: 'Tools' }
+	];
 </script>
 
 <header class="site no-print">
-	<a class="mark" href={link('/')} aria-label="{person.name}, home">
-		<span class="display">Aatman Vaidya</span>
-		<span class="ui sub">research portfolio</span>
+	<a class="mark" href={link('/')}>
+		<span class="name">{person.name}</span>
+		<span class="sub">Research portfolio</span>
 	</a>
-	<nav aria-label="Research directions">
-		{#each nav as n (n.href)}
-			<a
-				class={n.theme}
-				href={link(n.href)}
-				aria-current={here.includes(n.href) ? 'page' : undefined}
-			>
-				{n.label}
+	<nav aria-label="Site">
+		<span class="dirs">
+			{#each nav as n (n.href)}
+				<a href={link('/') + n.href}>{n.label}</a>
+			{/each}
+		</span>
+		<span class="ext">
+			<a href={person.links.cv} title="CV (PDF)"><FileText class="icon" aria-hidden="true" />CV</a>
+			<a href={person.links.scholar} title="Google Scholar">
+				<BrandIcon name="scholar" /><span class="lbl">Scholar</span>
 			</a>
-		{/each}
-		<a class="cv" href={person.links.cv}>CV</a>
+			<a href={person.links.github} title="GitHub">
+				<BrandIcon name="github" /><span class="lbl">GitHub</span>
+			</a>
+		</span>
 	</nav>
 </header>
 
@@ -37,12 +39,12 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 1rem 2rem;
+		gap: 0.6rem 2rem;
 		flex-wrap: wrap;
-		padding: 0.9rem clamp(1.25rem, 4vw, 2.5rem) 0.7rem;
-		border-bottom: 1px solid var(--rule);
-		position: relative;
-		z-index: 5;
+		max-width: 76rem;
+		margin: 0 auto;
+		padding: 1rem clamp(1.25rem, 4vw, 2.5rem);
+		font-family: var(--f-ui);
 	}
 	.mark {
 		display: flex;
@@ -51,42 +53,49 @@
 		text-decoration: none;
 		color: var(--ink);
 	}
-	.mark .display {
-		font-size: 1.45rem;
-		line-height: 1;
+	.name {
+		font-weight: 800;
+		font-size: 1.12rem;
+		letter-spacing: -0.01em;
 	}
 	.sub {
-		font-size: 0.8rem;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
+		font-size: 0.85rem;
 		color: var(--ink-3);
 	}
 	nav {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.2rem 1.3rem;
-		font-family: var(--f-ui);
+		align-items: center;
+		gap: 0.4rem 1.6rem;
+		font-size: 0.9rem;
 		font-weight: 600;
-		font-size: 0.98rem;
-		letter-spacing: 0.04em;
 	}
 	nav a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35em;
 		text-decoration: none;
 		color: var(--ink-2);
-		padding: 0.15rem 0;
-		border-bottom: 2.5px solid transparent;
 	}
 	nav a:hover {
-		color: var(--accent);
-	}
-	nav a[aria-current='page'] {
-		color: var(--ink);
-		border-bottom-color: var(--accent);
-	}
-	.cv {
 		color: var(--ink);
 	}
-	@media (max-width: 34rem) {
+	.dirs,
+	.ext {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem 1.1rem;
+	}
+	.ext a {
+		color: var(--ink);
+	}
+	@media (max-width: 52rem) {
+		.dirs {
+			display: none;
+		}
+	}
+	@media (max-width: 26rem) {
+		.lbl,
 		.sub {
 			display: none;
 		}

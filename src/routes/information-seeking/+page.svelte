@@ -1,11 +1,12 @@
 <script lang="ts">
+	import Bot from '@lucide/svelte/icons/bot';
+	import Search from '@lucide/svelte/icons/search';
 	import EventStudy from '#lib/charts/info/EventStudy.svelte';
-	import GuessGame from '#lib/charts/info/GuessGame.svelte';
+	import ToolLoop from '#lib/charts/info/ToolLoop.svelte';
 	import Handoff from '#lib/charts/info/Handoff.svelte';
 	import RoutingDots from '#lib/charts/info/RoutingDots.svelte';
 	import ShareGrid from '#lib/charts/info/ShareGrid.svelte';
 	import PaperBox from '#lib/components/PaperBox.svelte';
-	import Stitch from '#lib/components/Stitch.svelte';
 	import StoryEnd from '#lib/components/StoryEnd.svelte';
 	import StoryHead from '#lib/components/StoryHead.svelte';
 	import info from '#lib/data/info.json';
@@ -28,29 +29,31 @@
 	<StoryHead
 		kicker="How people seek information"
 		title="Search for facts, chat for everything else"
-		dek="Will chatbots replace search? We asked people in India to donate their complete ChatGPT, Google and YouTube histories, and read what they actually asked where. They did not swap one tool for the other. They split the work."
+		dek="Will chatbots replace search? We asked people in India to donate their complete ChatGPT, Google and YouTube histories, and read what they actually asked where. They kept both, and gave each a different job."
 		byline="Aatman Vaidya and Kiran Garimella · In preparation for ACM TOCHI"
 		stamps={[{ text: 'In preparation' }, { text: `${n(C.requests)} requests`, tone: 'ink' }]}
 	>
 		{#snippet art()}
 			<div class="desk" aria-hidden="true">
 				<div class="pane search">
-					<span class="cap ui">search</span>
-					<p class="pill"><span class="mag"></span>gold rate today</p>
-					<p class="pill"><span class="mag"></span>disney plus hotstar</p>
-					<p class="pill"><span class="mag"></span>infosys</p>
-					<p class="pill"><span class="mag"></span>kurta pant set</p>
+					<span class="cap ui"><Search class="icon" />Google Search</span>
+					<p class="pill"><Search class="icon" />gold rate today</p>
+					<p class="pill"><Search class="icon" />disney plus hotstar</p>
+					<p class="pill"><Search class="icon" />infosys</p>
+					<p class="pill"><Search class="icon" />kurta pant set</p>
+					<p class="len ui">2–3 words</p>
 				</div>
 				<div class="pane chat">
-					<span class="cap ui">chat</span>
+					<span class="cap ui"><Bot class="icon" />ChatGPT</span>
 					<p class="b">can you make this resume professional for me</p>
 					<p class="b">
 						what if i do cfa level 1 and mba. how much salary i can get and does collage matter in
 						it
 					</p>
 					<p class="b">write a program to check vowels, consonants, and numbers in Java</p>
+					<p class="len ui">whole sentences</p>
 				</div>
-				<p class="hand scribble">searches are short, prompts are long</p>
+				<p class="scribble ui">Requests from the study, rephrased for privacy</p>
 			</div>
 		{/snippet}
 	</StoryHead>
@@ -74,25 +77,26 @@
 	</article>
 
 	<section class="flow">
-		<div class="prose">
-			<header class="section-head">
-				<span class="kicker">Before we start</span>
-				<h2>Where would you have typed it?</h2>
-			</header>
-			<p>
-				Six requests from the study, rephrased for privacy. Three were typed into Google, three into
-				ChatGPT. Guess which.
-			</p>
-		</div>
 		<figure class="fig wide">
-			<GuessGame />
+			<p class="fig-title">How people split one task between a chatbot and a search engine</p>
+			<p class="fig-sub">
+				The pattern from reading full histories, with how the median person routes each kind of
+				request
+			</p>
+			<ToolLoop />
+			<p class="fig-note">
+				Bars: within-person medians for the {C.paired} people who donated both ChatGPT and Google histories.
+				People search about twenty times for every ChatGPT conversation.
+			</p>
 		</figure>
 	</section>
 
 	<section class="flow">
 		<div class="prose">
 			<header class="section-head">
-				<span class="kicker">1 · Topics overlap, jobs do not</span>
+				<span class="kicker">
+					<span aria-hidden="true">🗂️</span> 1 · Topics overlap, jobs do not
+				</span>
 				<h2>Same subjects, different work</h2>
 			</header>
 			<p>
@@ -117,7 +121,9 @@
 	<section class="flow">
 		<div class="prose">
 			<header class="section-head">
-				<span class="kicker">2 · Every person keeps the split</span>
+				<span class="kicker">
+					<span aria-hidden="true">🔀</span> 2 · Every person keeps the split
+				</span>
 				<h2>Advice goes to the chatbot. Places stay with search.</h2>
 			</header>
 			<p>
@@ -126,10 +132,10 @@
 				did they take to ChatGPT rather than Google?
 			</p>
 			<p>
-				People search roughly twenty times for every ChatGPT conversation, which makes the result
-				more striking. The median person sent half of their requests for personal advice to ChatGPT,
-				a quarter of their requests for something to be made, and almost none of their requests to
-				reach a site or check something local.
+				People search roughly twenty times for every ChatGPT conversation. Even so, the median
+				person sent half of their requests for personal advice to ChatGPT, a quarter of their
+				requests for something to be made, and almost none of their requests to reach a site or
+				check something local.
 			</p>
 		</div>
 		<figure class="fig wide">
@@ -151,7 +157,7 @@
 	<section class="flow">
 		<div class="prose">
 			<header class="section-head">
-				<span class="kicker">3 · One task, two tools</span>
+				<span class="kicker"><span aria-hidden="true">🔁</span> 3 · One task, two tools</span>
 				<h2>The plan comes from the chatbot. The pieces come from search.</h2>
 			</header>
 			<p>
@@ -169,7 +175,9 @@
 	<section class="flow">
 		<div class="prose">
 			<header class="section-head">
-				<span class="kicker">4 · Did the chatbot eat search?</span>
+				<span class="kicker">
+					<span aria-hidden="true">📉</span> 4 · Did the chatbot eat search?
+				</span>
 				<h2>A little less searching, and the same kind</h2>
 			</header>
 			<p>
@@ -194,12 +202,15 @@
 	</section>
 
 	<article class="flow prose">
-		<Stitch label="What it means" />
+		<header class="section-head">
+			<span class="kicker"><span aria-hidden="true">🧩</span> 5 · What it means</span>
+			<h2>Design for the whole task</h2>
+		</header>
 		<p>
-			For anyone designing or regulating these tools, the useful unit is not the platform but the
-			task. People already treat a chatbot and a search engine as two halves of one workflow, and
-			they carry text between them by hand. That is where errors, unverified advice and lost context
-			can slip in, and where better design could help.
+			For anyone designing or regulating these tools, the useful unit is the task, and a task often
+			spans both tools. People already treat a chatbot and a search engine as two halves of one
+			workflow, and they carry text between them by hand. That is where errors, unverified advice
+			and lost context can slip in, and where better design could help.
 		</p>
 		<div class="caveat">
 			<p class="ui"><b>Who this is, and isn’t.</b></p>
@@ -212,35 +223,38 @@
 			</p>
 		</div>
 
-		<details class="methods">
-			<summary class="ui">How we did it</summary>
+		<section class="methodology" aria-labelledby="method">
+			<h2 id="method">Methodology</h2>
 			<div>
+				<h3>Donation</h3>
 				<p>
-					<b>Donation.</b> Participants exported their ChatGPT history with OpenAI’s export tool and their
-					Google activity with Google Takeout, chose which archives to share, and were paid for their
-					time. The study was approved by an institutional review board. Each ChatGPT or Gemini conversation
-					counts once, by its opening prompt; each search or watched video counts once.
+					Participants exported their ChatGPT history with OpenAI’s export tool and their Google
+					activity with Google Takeout, chose which archives to share, and were paid for their time.
+					The study was approved by an institutional review board. Each ChatGPT or Gemini
+					conversation counts once, by its opening prompt; each search or watched video counts once.
 				</p>
+				<h3>Labels</h3>
 				<p>
-					<b>Labels.</b> Every request was labelled with one of ten topics and one of eight intents in
-					three families (knowledge, guidance, output). The classifier was validated against human labels
+					Every request was labelled with one of ten topics and one of eight intents in three
+					families (knowledge, guidance, output). The classifier was validated against human labels
 					on samples from every source.
 				</p>
+				<h3>Routing</h3>
 				<p>
-					<b>Routing.</b> For each person and intent with at least 20 requests, the share sent to
-					ChatGPT rather than Google, and the within-person lift (that intent’s share of the
-					person’s ChatGPT use divided by its share of their Google use). A conditional logit with
-					people as strata gives odds ratios relative to fact lookups: {info.odds.strategic}× for
-					personal advice, {info.odds.instructional}× for how-to, {info.odds.deliverable}× for
-					making something.
+					For each person and intent with at least 20 requests, the share sent to ChatGPT rather
+					than Google, and the within-person lift (that intent’s share of the person’s ChatGPT use
+					divided by its share of their Google use). A conditional logit with people as strata gives
+					odds ratios relative to fact lookups: {info.odds.strategic}× for personal advice, {info
+						.odds.instructional}× for how-to, {info.odds.deliverable}× for making something.
 				</p>
+				<h3>Adoption</h3>
 				<p>
-					<b>Adoption.</b> An event study over 26 weeks either side of each person’s first ChatGPT conversation,
-					in two-week bins, with person and calendar fixed effects. A cohort that never adopted was not
+					An event study over 26 weeks either side of each person’s first ChatGPT conversation, in
+					two-week bins, with person and calendar fixed effects. A cohort that never adopted was not
 					available: almost everyone who donated only Google data had used ChatGPT too.
 				</p>
 			</div>
-		</details>
+		</section>
 	</article>
 
 	<StoryEnd next={['health', 'betting', 'tools']}>
@@ -255,110 +269,85 @@
 	.wide {
 		grid-column: wide;
 	}
-	section {
-		margin: 3rem 0;
+	section.flow {
+		margin: 0;
 	}
 	.caveat b {
 		font-size: 1.05rem;
 	}
-	.methods {
-		margin: 2.5rem 0 1rem;
-		border: 1px solid var(--rule);
-		border-radius: var(--radius);
-		background: var(--card);
-		padding: 0.8rem 1.1rem;
-	}
-	.methods summary {
-		cursor: pointer;
-		font-weight: 700;
-		font-size: 1.05rem;
-	}
-	.methods div {
-		padding-top: 0.6rem;
-		font-size: 0.98rem;
-	}
-
 	/* Hero: a search pane of short keyword slips next to a chat pane of long, conversational bubbles. */
 	.desk {
-		position: relative;
 		display: grid;
 		grid-template-columns: 1fr 1.25fr;
-		gap: 1rem;
-		max-width: 30rem;
+		gap: 0.9rem;
+		max-width: 31rem;
 		margin: 0 auto;
-		padding-bottom: 2rem;
 	}
 	.pane {
 		position: relative;
-		padding: 1.6rem 0.9rem 0.9rem;
+		display: flex;
+		flex-direction: column;
+		padding: 0.8rem 0.85rem 0.7rem;
 		background: var(--card);
 		border: 1px solid var(--rule);
+		border-radius: 12px;
 		box-shadow: var(--shadow);
 	}
 	.search {
-		transform: rotate(-2.5deg);
 		align-self: start;
-		margin-top: 1.5rem;
-	}
-	.chat {
-		transform: rotate(1.8deg);
 	}
 	.cap {
-		position: absolute;
-		top: 0.45rem;
-		left: 0.9rem;
-		font-size: 0.75rem;
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
-		color: var(--ink-3);
-		font-weight: 700;
+		display: flex;
+		align-items: center;
+		gap: 0.4em;
+		font-size: 0.78rem;
+		font-weight: 750;
+		color: var(--ink-2);
+		margin-bottom: 0.7rem;
 	}
 	.pill {
-		position: relative;
-		margin: 0 0 0.5rem;
-		padding: 0.3rem 0.6rem 0.2rem 1.7rem;
+		display: flex;
+		align-items: center;
+		gap: 0.45em;
+		margin: 0 0 0.45rem;
+		padding: 0.3rem 0.7rem;
 		border: 1px solid var(--rule);
 		border-radius: 999px;
-		background: #fff;
 		font-family: var(--f-ui);
-		font-size: 0.95rem;
+		font-size: 0.88rem;
 		white-space: nowrap;
 	}
-	.mag {
-		position: absolute;
-		left: 0.6rem;
-		top: 50%;
-		width: 0.55rem;
-		height: 0.55rem;
-		border: 1.5px solid var(--ink-3);
-		border-radius: 50%;
-		transform: translateY(-60%);
+	.pill :global(.icon) {
+		color: var(--ink-3);
+		flex: 0 0 auto;
 	}
 	.b {
-		margin: 0 0 0.55rem auto;
+		margin: 0 0 0.5rem auto;
 		max-width: 95%;
 		padding: 0.45rem 0.7rem;
 		border-radius: 0.9rem 0.9rem 0.2rem 0.9rem;
-		background: color-mix(in oklab, var(--neel) 12%, #fff);
-		border: 1px solid color-mix(in oklab, var(--neel) 30%, transparent);
-		font-size: 0.9rem;
+		background: var(--accent-soft);
+		font-size: 0.86rem;
 		line-height: 1.4;
 	}
+	.len {
+		margin: 0.2rem 0 0;
+		font-size: 0.7rem;
+		font-weight: 750;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--accent-text);
+	}
 	.scribble {
-		position: absolute;
-		left: 10%;
-		bottom: 0;
+		grid-column: 1 / -1;
 		margin: 0;
-		font-size: 1.15rem;
-		color: var(--neel);
-		transform: rotate(-3deg);
+		font-size: 0.8rem;
+		color: var(--ink-3);
+		text-align: center;
 	}
 	@media (max-width: 520px) {
 		.desk {
 			grid-template-columns: 1fr;
-		}
-		.search {
-			margin-top: 0;
 		}
 	}
 </style>

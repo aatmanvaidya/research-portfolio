@@ -1,14 +1,19 @@
 # Research portfolio
 
-Aatman Vaidya's research portfolio: four research directions, each told as a data story.
+Aatman Vaidya's research portfolio: three research directions, each project told as a data story.
 
-| Page                    | What it covers                                                                                                                                                                                          |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                     | Short bio, headline numbers, one tile per direction, publications                                                                                                                                       |
-| `/betting/`             | Gambling and betting promotion in three markets, with three acts: India (ads, Instagram, app reviews), Europe and the UK (who Meta delivers gambling ads to), US television (prediction markets on CNN) |
-| `/information-seeking/` | How people split questions between Google, YouTube and ChatGPT, from donated histories                                                                                                                  |
-| `/ai-safety/`           | Health questions in real chatbot conversations, scored with and without the user's history; earlier Hindi AI-safety benchmark work                                                                      |
-| `/tools/`               | Tools built at Tattle Civic Tech: Uli, the Uli dataset, Feluda, the deepfake tipline                                                                                                                    |
+| Page                        | What it covers                                                                                      |
+| --------------------------- | --------------------------------------------------------------------------------------------------- |
+| `/`                         | Research statement, the three directions with their projects, media coverage                        |
+| `/betting/`                 | Gambling and betting promotion in three markets: overview of the three acts                         |
+| `/betting/india/index.html` | Act one: betting apps in India (ads, Instagram, app reviews), a copy of the published data story    |
+| `/betting/europe/`          | Act two: who Meta delivers gambling ads to in the EU and the UK, rules by country, problem gambling |
+| `/betting/tv/`              | Act three: prediction-market odds on CNN                                                            |
+| `/uli-dataset/`             | The Uli dataset: gendered abuse labelled by activists and researchers in English, Hindi and Tamil   |
+| `/health/`                  | Health questions in real chatbot conversations, scored with and without the user's history          |
+| `/information-seeking/`     | How people split requests between Google, YouTube and ChatGPT, from donated histories               |
+| `/safety-benchmark/`        | Hindi prompts for the MLCommons AI safety benchmark, and what Indian-language evaluation can test   |
+| `/tools/`                   | Tools built at Tattle Civic Tech: Uli, Feluda, the deepfake tipline                                 |
 
 ## Run it
 
@@ -26,6 +31,7 @@ privacy rules the site follows.
 
 ## Credits
 
-Text and charts by Aatman Vaidya. Illustrations and screenshots on the tools and AI-safety pages are
-Tattle Civic Tech's, CC BY 4.0. CNN frames come from the Internet Archive TV News Archive. Ads shown
-are from the Meta Ad Library.
+Text and charts by Aatman Vaidya. Illustrations and screenshots on the Tattle pages (tools, Uli
+dataset, safety benchmark) are Tattle Civic Tech's, CC BY 4.0. CNN frames come from the Internet
+Archive TV News Archive. Ads shown are from the Meta Ad Library. Icons from Lucide; brand marks from
+Simple Icons.

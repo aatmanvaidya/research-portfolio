@@ -19,12 +19,8 @@
 </script>
 
 <div class="wall">
-	{#each ads as a, i (a.id)}
-		<figure class="ad" class:women={a.male < 0.5} style:--tilt="{((i * 37) % 7) - 3}deg">
-			<span
-				class="tape"
-				style="top:-0.6rem; left:50%; transform:translateX(-50%) rotate({(i % 3) - 1}deg)"
-			></span>
+	{#each ads as a (a.id)}
+		<figure class="ad" class:women={a.male < 0.5}>
 			<div class="pic">
 				<Img
 					src="media/europe/{a.id}.webp"
@@ -59,20 +55,21 @@
 	}
 	.ad {
 		position: relative;
+		margin: 0;
 		background: var(--card);
-		padding: 0.5rem 0.5rem 0.6rem;
+		padding: 0.5rem 0.5rem 0.65rem;
+		border-radius: var(--radius);
 		box-shadow: var(--shadow);
-		transform: rotate(var(--tilt));
 		transition: transform 0.2s;
 	}
 	.ad:hover {
-		transform: rotate(0) scale(1.03);
-		z-index: 3;
+		transform: translateY(-2px);
 	}
 	.pic {
 		aspect-ratio: 4 / 5;
 		overflow: hidden;
-		background: #1d1a17;
+		border-radius: 5px;
+		background: #15181c;
 	}
 	.pic :global(img) {
 		width: 100%;
@@ -98,13 +95,15 @@
 	.meter {
 		position: relative;
 		height: 0.55rem;
-		background: color-mix(in oklab, var(--women) 30%, var(--card));
-		border-radius: 1px;
+		background: color-mix(in oklab, var(--women) 35%, var(--card));
+		border-radius: 999px;
+		overflow: visible;
 	}
 	.fill {
 		position: absolute;
 		inset: 0 auto 0 0;
 		background: var(--men);
+		border-radius: 999px 0 0 999px;
 	}
 	.users {
 		position: absolute;
@@ -121,8 +120,8 @@
 		color: var(--women);
 	}
 	.stat .num {
-		font-size: 1.7rem;
-		font-weight: 500;
+		font-size: 1.5rem;
+		font-weight: 800;
 	}
 	.sub {
 		font-size: 0.8rem;

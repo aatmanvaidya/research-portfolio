@@ -100,9 +100,10 @@
 		text-align: center;
 		padding: 0.7rem 0.2rem 0.45rem;
 		border: 1px solid var(--rule);
-		border-radius: 2px;
+		border-radius: 6px;
 		transition: background 0.4s;
 	}
+
 	td .num {
 		font-size: clamp(1.35rem, 2.6vw, 1.9rem);
 	}
@@ -125,5 +126,26 @@
 		height: 0.8rem;
 		border: 1px solid var(--rule);
 		margin-left: 0.4rem;
+	}
+	@media (max-width: 34rem) {
+		.grid {
+			border-spacing: 2px;
+		}
+		th {
+			font-size: 0.68rem;
+		}
+		th[scope='row'] {
+			font-size: 0.78rem;
+			padding-right: 0.2rem;
+		}
+		td {
+			padding: 0.5rem 0 0.35rem;
+		}
+		td .num {
+			font-size: 0.92rem;
+		}
+		.x {
+			display: none;
+		}
 	}
 </style>

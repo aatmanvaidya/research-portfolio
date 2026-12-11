@@ -9,7 +9,7 @@
 			n: 1,
 			label: 'India',
 			sub: 'ads, Instagram, app reviews',
-			href: 'betting/india/'
+			href: 'betting/india/index.html'
 		},
 		{
 			k: 'europe',
@@ -43,18 +43,22 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.5rem 1.5rem;
+		gap: 0.5rem 1.2rem;
 		max-width: 72rem;
 		margin: 0 auto;
 		padding: 0.9rem clamp(1.25rem, 4vw, 2.5rem) 0;
 	}
 	.all {
-		font-weight: 700;
-		font-size: 0.8rem;
-		letter-spacing: 0.16em;
+		font-weight: 750;
+		font-size: 0.75rem;
+		letter-spacing: 0.12em;
 		text-transform: uppercase;
-		color: var(--accent);
+		color: var(--accent-text);
 		text-decoration: none;
+	}
+	.all[aria-current='page'] {
+		text-decoration: underline;
+		text-underline-offset: 0.3em;
 	}
 	ol {
 		display: flex;
@@ -67,34 +71,51 @@
 	li a {
 		display: flex;
 		align-items: center;
-		gap: 0.45rem;
+		gap: 0.5rem;
 		text-decoration: none;
-		padding: 0.25rem 0.7rem 0.15rem 0.5rem;
+		padding: 0.3rem 0.8rem 0.3rem 0.35rem;
 		border: 1px solid var(--rule);
-		border-radius: 2px;
+		border-radius: 999px;
 		background: var(--card);
+		transition: border-color 0.15s;
+	}
+	li a:hover {
+		border-color: var(--accent);
+		color: inherit;
 	}
 	li a[aria-current='page'] {
 		border-color: var(--accent);
-		background: var(--accent);
-		color: var(--card);
-	}
-	li a[aria-current='page'] small {
-		color: color-mix(in oklab, var(--card) 80%, transparent);
+		background: var(--accent-soft);
 	}
 	.n {
-		font-size: 1.5rem;
+		display: grid;
+		place-items: center;
+		width: 1.6rem;
+		height: 1.6rem;
+		border-radius: 50%;
+		background: var(--paper-2);
+		font-size: 0.85rem;
+		font-weight: 800;
+	}
+	li a[aria-current='page'] .n {
+		background: var(--accent);
+		color: white;
 	}
 	.l {
 		display: flex;
 		flex-direction: column;
-		font-weight: 600;
-		font-size: 0.95rem;
-		line-height: 1.05;
+		font-weight: 650;
+		font-size: 0.88rem;
+		line-height: 1.1;
 	}
 	small {
 		font-weight: 400;
-		font-size: 0.75rem;
+		font-size: 0.72rem;
 		color: var(--ink-3);
+	}
+	@media (max-width: 40rem) {
+		small {
+			display: none;
+		}
 	}
 </style>

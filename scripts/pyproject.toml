@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Builds the media and chart data used by the research portfolio site"
 requires-python = ">=3.13"
 dependencies = [
+    "av>=19.0.2",
     "duckdb>=2.0.1",
     "pandas>=3.1.2",
     "pillow>=13.0.0",

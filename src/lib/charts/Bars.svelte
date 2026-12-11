@@ -55,6 +55,8 @@
 	}
 	.t {
 		height: 0.85rem;
+		border-radius: 999px;
+		overflow: hidden;
 		background: color-mix(in oklab, var(--rule) 45%, transparent);
 	}
 	.f {
@@ -82,8 +84,14 @@
 	}
 	@media (max-width: 560px) {
 		li {
-			grid-template-columns: 7.5rem minmax(0, 1fr) 2.8rem;
+			grid-template-columns: 7rem minmax(0, 1fr) auto;
 			gap: 0.5rem;
+		}
+		.l {
+			font-size: 0.9rem;
+		}
+		.v {
+			font-size: 1.05rem;
 		}
 	}
 </style>

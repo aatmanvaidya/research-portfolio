@@ -8,6 +8,7 @@ without any of them. Re-run only when you want to refresh or add media:
     uv run python build_media.py --only india tv          # some groups
 
 Groups: india, europe, tv, tools, people. Missing sources are reported and skipped.
+The india group writes static/betting/india/ (a copy of the published blog), not static/media/.
 """
 
 from __future__ import annotations
@@ -47,73 +48,148 @@ def webp(src: Path, dest: Path, max_side: int = 1400, quality: int = 80) -> None
     im.save(dest, quality=quality, method=6)
 
 
-# Hindi ad copy shown as text on the page, with the English the site uses instead (images keep their
-# original language; they are the evidence).
-INDIA_TRANSLATIONS = {
-    "👇अभी अपनी आईडी प्राप्त करने के लिए व्हाट्सएप्प करें👇": "👇 WhatsApp now to get your ID 👇 (translated from Hindi)",
-}
+# The India act is the published blog (aatmanvaidya.github.io/betting-apps-blog), copied as it is so the
+# portfolio holds an exact copy with a way back. Two thin strips are added: one at the top and one at the
+# end, linking to the rest of the portfolio with relative URLs.
+INDIA_TOP = """<nav id="pf-top" aria-label="Research portfolio"><a href="../../">&larr; Aatman Vaidya &middot; Research portfolio</a><span><a href="../">Betting overview</a><a href="../europe/">Next: Europe and the UK &rarr;</a></span></nav>"""
+INDIA_END = """<nav id="pf-end" aria-label="Keep reading"><p>Keep reading in the portfolio</p><a href="../europe/"><b>Europe and the UK</b> The algorithm picks the audience &rarr;</a><a href="../tv/"><b>United States</b> Odds on the news &rarr;</a><a href="../../"><b>All projects</b> Back to the portfolio &rarr;</a></nav>"""
+INDIA_CSS = """<style>
+#pf-top,#pf-end{font:500 14px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;color:#15181c;background:#fff}
+#pf-top{position:relative;z-index:60;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;padding:10px 20px;border-bottom:1px solid #d8dce2}
+#pf-top span{display:flex;flex-wrap:wrap;gap:6px 18px}
+#pf-top a,#pf-end a{color:#15181c;text-decoration:none}
+#pf-top a:hover,#pf-end a:hover{text-decoration:underline}
+#pf-end{max-width:1040px;margin:48px auto 0;padding:20px;border-top:1px solid #d8dce2;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+#pf-end p{grid-column:1/-1;margin:0;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#686e78}
+#pf-end a{display:block;padding:12px 14px;border:1px solid #d8dce2;border-top:4px solid #e63946;border-radius:8px}
+#pf-end b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#b8202e;margin-bottom:2px}
+</style>"""
 
 
 def group_india() -> None:
-    """Copy the betting-apps blog's published build: media as is, data from the inlined constants.
-
-    The data comes from dist/index.html, not site/assets, because the published build is the one that
-    replaces page names of private people and phone numbers ("A page named after a person",
-    "[number removed]").
-    """
     import re
+    import subprocess
 
-    dist = CODE / "betting-apps-blog" / "dist"
+    blog = CODE / "betting-apps-blog"
+    html = subprocess.run(
+        ["uv", "run", "python", "-c",
+         "import sys; sys.path.insert(0, 'src'); from betting_apps_blog.build import render_document; "
+         "sys.stdout.write(render_document())"],
+        cwd=blog, capture_output=True, text=True, check=True,
+    ).stdout
+    # The published build masks private page names and drops phone numbers; refuse to copy anything else.
+    if "Spurdha" in html or re.search(r"(?<!\d)[6-9]\d{9}(?!\d)", html):
+        raise SystemExit("india: unmasked page name or phone number in the render; not copied")
+    head_end = html.index("<body>") + len("<body>")
+    html = html[:head_end] + INDIA_CSS + INDIA_TOP + html[head_end:]
+    html = html.replace("</body></html>", INDIA_END + "</body></html>")
+    out = ROOT / "static" / "betting" / "india"
+    if out.exists():
+        shutil.rmtree(out)
+    (out / "assets").mkdir(parents=True)
+    (out / "index.html").write_text(html, encoding="utf-8")
     for sub in ("ads", "cat", "ig", "video"):
-        d = STATIC / "india" / sub
-        if d.exists():
-            shutil.rmtree(d)
-        shutil.copytree(dist / "assets" / sub, d)
-    # The story links to its talk slides and chart data; the paper itself is linked from site.ts.
-    shutil.copy(dist / "betting_apps_talk.pdf", STATIC / "india" / "betting_apps_talk.pdf")
-    if (STATIC / "india" / "data").exists():
-        shutil.rmtree(STATIC / "india" / "data")
-    shutil.copytree(dist / "data", STATIC / "india" / "data")
-    html = (dist / "index.html").read_text()
-    DATA.mkdir(parents=True, exist_ok=True)
-    for const, name in (("MAN", "india_manifest"), ("IG", "india_ig"), ("DER", "india_derived")):
-        m = re.search(rf"const {const} = (\{{.*?\}});\n", html)
-        if not m:
-            raise SystemExit(f"india: const {const} not found in {dist / 'index.html'}")
-        text = m.group(1)
-        for hi, en in INDIA_TRANSLATIONS.items():
-            text = text.replace(json.dumps(hi)[1:-1], en).replace(hi, en)
-        data = json.loads(text)
-        (DATA / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
-    leftovers = re.findall(r"[\u0900-\u097f]+", (DATA / "india_manifest.json").read_text())
-    if leftovers:
-        print("india: untranslated Hindi left in the manifest:", leftovers[:5])
-    print("india: copied the published blog's media and data")
+        shutil.copytree(blog / "site" / "assets" / sub, out / "assets" / sub)
+    shutil.copy(blog / "site" / "assets" / "manifest.json", out / "assets" / "manifest.json")
+    print(f"india: copied the blog ({len(html):,} bytes of HTML) to static/betting/india/")
 
 
-# Broadly targeted ads (all genders, 18-65+) with 30k+ reach, at the two ends of the audience spectrum.
-EUROPE_ADS = [
-    "1086090937061311", "817940274613918", "1425679269256595", "1365815704901871", "716393014511049",
-    "1318141436631391", "1289945896572242", "1619447612435717", "1619772872561586", "738058645670455",
-    "2753467845051975", "790976600082318",
+# More creatives for the EU/UK act, chosen by looking through the media folders with the delivery tables:
+# the same picture run in several ads, ads delivered in countries with bans, and synthetic celebrity
+# likenesses (shown as stills only, labelled on the page). Page names never leave this script.
+EUROPE_STILLS = [
+    "4135074126773680",  # Coral, UK: same image in six ads
+    "2740544539614309",  # bwin, Spain: same image in eight open-targeted ads
+    "727855305828705",  # NetBetNews.it, Italy
+    "1911628112782346",  # bwin.tv, Italy
+    "998777971395448",  # "Bonus di benvenuto", Italy
+    "572160782633617",  # bwin.tv, Belgium
+    "1472753031095687",  # Dutch casino brand, Belgium
+    "1477128230271689",  # online slots, France
+    "1246052424159339",  # synthetic likeness, "Amazon slots", Italy
+    "905400228859270",  # synthetic likeness, "Amazon Casino", Italy
 ]
+# (ad, start second, length): short muted clips; the poster is the first frame.
+EUROPE_CLIPS = [
+    ("1491690035264005", 0, 15),  # slot video run by 17 UK advertiser networks
+    ("1230401368686724", 66, 12),  # streamer promoting an online casino, France
+    ("819838667780344", 8, 12),  # bwin.tv, Italy
+    ("3184155851786825", 4, 8),  # synthetic likeness of a footballer, crash game
+]
+
+
+def clip(src: Path, dest: Path, start: float, length: float, width: int = 360, crf: int = 30) -> None:
+    """Re-encode part of a video as a small muted H.264 mp4 (PyAV), plus a webp poster of its first frame."""
+    from fractions import Fraction
+
+    import av
+
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with av.open(str(src)) as inp:
+        vs = inp.streams.video[0]
+        rate = vs.average_rate or 25
+        out = av.open(str(dest), "w", options={"movflags": "faststart"})
+        st = out.add_stream("libx264", rate=rate)
+        w, h = vs.codec_context.width, vs.codec_context.height
+        st.width, st.height = width, int(round(h * width / w / 2) * 2)
+        st.pix_fmt = "yuv420p"
+        st.options = {"crf": str(crf), "preset": "slow"}
+        poster, n = None, 0
+        tb = Fraction(1) / Fraction(rate)
+        for fr in inp.decode(vs):
+            t = float(fr.pts * vs.time_base) if fr.pts is not None else 0.0
+            if t < start:
+                continue
+            if t > start + length:
+                break
+            if poster is None:
+                poster = fr.to_image()
+            fr = fr.reformat(width=st.width, height=st.height, format="yuv420p")
+            fr.pts, fr.time_base, n = n, tb, n + 1
+            for pk in st.encode(fr):
+                out.mux(pk)
+        for pk in st.encode():
+            out.mux(pk)
+        out.close()
+    if poster is not None:
+        poster.thumbnail((width * 2, width * 2))
+        poster.save(dest.with_suffix(".webp"), quality=80, method=6)
+
+
+def europe_paths(ids: set[str]) -> dict[str, Path]:
+    """ad id -> creative file, from ad-delivery's media index if present, else by walking the drive."""
+    index = CODE / "ad-delivery" / "analyse" / "_data" / "paper_review" / "media_index.parquet"
+    if index.exists():
+        import pandas as pd
+
+        df = pd.read_parquet(index)
+        df = df[df.ad_id.isin(ids)]
+        return {r.ad_id: Path(r.path) for r in df.itertuples()}
+    found = {}
+    for root in (DRIVE / "meta_ads_eu" / "eu_ads_media_download", DRIVE / "meta_ads_uk" / "uk_ads_media_download"):
+        for f in root.rglob("*"):
+            if f.stem in ids:
+                found.setdefault(f.stem, f)
+    return found
 
 
 def group_europe() -> None:
     import duckdb
 
-    roots = [DRIVE / "meta_ads_eu" / "eu_ads_media_download", DRIVE / "meta_ads_uk" / "uk_ads_media_download"]
-    want, found = set(EUROPE_ADS), {}
-    for r in roots:
-        if not r.exists():
-            print(f"europe: missing {r}, skipped")
-            return
-        for d in r.iterdir():
-            if not d.is_dir():
-                continue
-            for f in d.iterdir():
-                if f.stem in want and f.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
-                    found.setdefault(f.stem, f)
+    if not DRIVE.exists():
+        print(f"europe: missing {DRIVE}, skipped")
+        return
+    found = europe_paths(set(EUROPE_ADS) | set(EUROPE_STILLS) | {c[0] for c in EUROPE_CLIPS})
+    for a in EUROPE_STILLS:
+        if a in found:
+            webp(found[a], STATIC / "europe" / f"{a}.webp", max_side=720)
+        else:
+            print(f"europe: missing {a}")
+    for a, start, length in EUROPE_CLIPS:
+        if a in found:
+            clip(found[a], STATIC / "europe" / f"{a}.mp4", start, length)
+        else:
+            print(f"europe: missing clip {a}")
     con = duckdb.connect()
     ids = ",".join(f"'{a}'" for a in EUROPE_ADS)
     meta = con.sql(
@@ -135,7 +211,7 @@ def group_europe() -> None:
         )
     out.sort(key=lambda x: -x["male"])
     (DATA / "europe_ads.json").write_text(json.dumps(out, indent=1))
-    print(f"europe: {len(out)} ads")
+    print(f"europe: {len(out)} ads, {len(EUROPE_STILLS)} stills, {len(EUROPE_CLIPS)} clips")
 
 
 def group_tv() -> None:

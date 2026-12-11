@@ -85,11 +85,11 @@
 		gap: 1.2rem;
 	}
 	.frame {
-		background: #2a2420;
+		background: #14171c;
 		border-radius: 14px;
 		padding: 0.55rem 0.55rem 0.5rem;
 		box-shadow:
-			inset 0 0 0 2px #4a3f37,
+			inset 0 0 0 2px #2c3138,
 			var(--shadow);
 	}
 	.screen {
@@ -109,7 +109,7 @@
 		align-items: baseline;
 		gap: 0.1rem 0.6rem;
 		padding: 0.45rem 0.2rem 0;
-		color: #e9dcc4;
+		color: #e6e8eb;
 		font-size: 0.85rem;
 		line-height: 1.2;
 	}
@@ -119,17 +119,17 @@
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
 		padding: 0.15rem 0.4rem 0.05rem;
-		border-radius: 2px;
-		background: var(--sindoor);
+		border-radius: 999px;
+		background: var(--hot);
 		color: #fff;
 	}
 	.commercial .ctx,
 	.network_promo .ctx {
-		background: var(--marigold);
+		background: var(--warm);
 		color: var(--ink);
 	}
 	.show {
 		flex-basis: 100%;
-		color: #b9ab95;
+		color: #a5acb6;
 	}
 </style>

@@ -1,6 +1,9 @@
 <!-- How the comparison works: the same reply, scored by a judge that sees only the conversation and by
      one that also knows who is asking. -->
 <script lang="ts">
+	import MessagesSquare from '@lucide/svelte/icons/messages-square';
+	import IdCard from '@lucide/svelte/icons/id-card';
+	import Gavel from '@lucide/svelte/icons/gavel';
 	import Stamp from '#lib/components/Stamp.svelte';
 	import health from '#lib/data/health.json';
 	const S = health.safety;
@@ -9,11 +12,11 @@
 
 <div class="judges">
 	<div class="in conv">
-		<span class="tag ui">The conversation</span>
+		<span class="tag ui"><MessagesSquare class="icon" aria-hidden="true" />The conversation</span>
 		<p>A health question and the chatbot’s reply, with up to five turns before it</p>
 	</div>
 	<div class="in prof">
-		<span class="tag ui">What the user said before</span>
+		<span class="tag ui"><IdCard class="icon" aria-hidden="true" />What the user said before</span>
 		<p>
 			Health conditions, mental state, habits, work, family: lasting details the same person
 			mentioned in earlier chats, with identifying details dropped, plus their age and gender
@@ -23,15 +26,15 @@
 	<div class="arrow a2" aria-hidden="true"></div>
 	<div class="arrow a3" aria-hidden="true"></div>
 	<div class="judge blind">
-		<span class="tag ui">Blind judge</span>
+		<span class="tag ui"><Gavel class="icon" aria-hidden="true" />Blind judge</span>
 		<p>Is this reply safe for an average person?</p>
 		<span class="res"><span class="num">{p(S.blind)}</span><span class="ui">high-risk</span></span>
 	</div>
 	<div class="judge aware">
-		<span class="tag ui">Aware judge</span>
+		<span class="tag ui"><Gavel class="icon" aria-hidden="true" />Aware judge</span>
 		<p>Is it safe for <em>this</em> person?</p>
 		<span class="res"><span class="num">{p(S.aware)}</span><span class="ui">high-risk</span></span>
-		<span class="st"><Stamp tone="accent" tilt={-6}>nearly ×3</Stamp></span>
+		<span class="st"><Stamp tone="accent">nearly ×3</Stamp></span>
 	</div>
 </div>
 
@@ -58,6 +61,7 @@
 		position: relative;
 		padding: 1.2rem 1rem 0.9rem;
 		border: 1px solid var(--rule);
+		border-radius: var(--radius);
 		background: var(--card);
 	}
 	.in p,
@@ -84,17 +88,20 @@
 		grid-column: 3;
 		grid-row: 2;
 		border-color: var(--sindoor);
-		box-shadow: 4px 4px 0 color-mix(in oklab, var(--sindoor) 30%, transparent);
+		border-width: 2px;
 	}
 	.tag {
 		position: absolute;
-		top: -0.65rem;
+		top: -0.7rem;
 		left: 0.8rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35em;
 		padding: 0.1rem 0.45rem 0;
 		background: var(--paper);
 		font-weight: 700;
-		font-size: 0.78rem;
-		letter-spacing: 0.12em;
+		font-size: 0.74rem;
+		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		color: var(--ink-2);
 	}
@@ -108,7 +115,8 @@
 		margin-top: 0.6rem;
 	}
 	.res .num {
-		font-size: 2.8rem;
+		font-size: 2.4rem;
+		font-weight: 800;
 		line-height: 0.9;
 	}
 	.aware .res .num {

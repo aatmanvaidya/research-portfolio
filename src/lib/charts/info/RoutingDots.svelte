@@ -2,7 +2,7 @@
      with the median within-person lift beside it. -->
 <script lang="ts">
 	import info from '#lib/data/info.json';
-	import { intents } from './intents.ts';
+	import { intentEmoji, intents } from './intents.ts';
 
 	let { focus = null }: { focus?: string[] | null } = $props();
 	const liftKey: Record<string, keyof typeof info.lift> = {
@@ -35,7 +35,11 @@
 	</div>
 	{#each rows as r (r.key)}
 		<div class="row" class:dim={focus && !focus.includes(r.intent)}>
-			<span class="lab ui"><b>{r.intent}</b><small>{r.gloss}</small></span>
+			<span class="lab ui">
+				<b><span aria-hidden="true">{intentEmoji(r.intent)}</span> {r.intent}</b><small>
+					{r.gloss}
+				</small>
+			</span>
 			<span
 				class="track"
 				role="img"

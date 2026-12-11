@@ -1,6 +1,7 @@
-<!-- Opening of a story page: kicker, claim headline, dek, byline and status stamps. -->
+<!-- Opening of a story page: kicker, headline, dek, byline and badges, with optional art. -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import Users from '@lucide/svelte/icons/users';
 	import Stamp from './Stamp.svelte';
 
 	let {
@@ -15,7 +16,7 @@
 		title: string;
 		dek: string;
 		byline: string;
-		stamps?: { text: string; tone?: 'accent' | 'ink' | 'neel' | 'mehendi' }[];
+		stamps?: { text: string; tone?: 'accent' | 'ink' | 'neel' | 'mehendi' | 'award' }[];
 		art?: Snippet;
 	} = $props();
 </script>
@@ -23,13 +24,13 @@
 <header class="story-head" class:has-art={!!art}>
 	<div class="words">
 		<p class="kicker">{kicker}</p>
-		<h1 class="display">{title}</h1>
+		<h1>{title}</h1>
 		<p class="dek">{dek}</p>
-		<p class="byline ui">{byline}</p>
+		<p class="byline ui"><Users class="icon" aria-hidden="true" />{byline}</p>
 		{#if stamps.length}
 			<div class="stamps">
-				{#each stamps as s, i (s.text)}
-					<Stamp tone={s.tone} tilt={i % 2 ? 3 : -4}>{s.text}</Stamp>
+				{#each stamps as s (s.text)}
+					<Stamp tone={s.tone}>{s.text}</Stamp>
 				{/each}
 			</div>
 		{/if}
@@ -41,41 +42,43 @@
 	.story-head {
 		max-width: 72rem;
 		margin: 0 auto;
-		padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.25rem, 4vw, 2.5rem) 2.5rem;
+		padding: clamp(1.75rem, 5vw, 3.75rem) clamp(1.25rem, 4vw, 2.5rem) 1.5rem;
 		display: grid;
-		gap: 2.5rem;
+		gap: 2rem;
 		align-items: center;
 	}
 	@media (min-width: 62rem) {
 		.has-art {
-			grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+			grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
 		}
 	}
 	h1 {
-		font-size: clamp(2.6rem, 6.2vw, 4.9rem);
-		line-height: 1;
-		margin: 0.5rem 0 1.2rem;
-		letter-spacing: -0.01em;
+		font-size: clamp(2.1rem, 4.8vw, 3.5rem);
+		font-weight: 800;
+		line-height: 1.05;
+		letter-spacing: -0.025em;
+		margin: 0.5rem 0 1rem;
 	}
 	.dek {
-		font-size: clamp(1.12rem, 1.8vw, 1.32rem);
-		line-height: 1.6;
+		font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+		line-height: 1.55;
 		color: var(--ink-2);
 		max-width: 38rem;
 	}
 	.byline {
-		font-size: 1rem;
-		font-weight: 500;
-		letter-spacing: 0.03em;
+		display: flex;
+		align-items: center;
+		gap: 0.5em;
+		font-size: 0.92rem;
+		font-weight: 550;
 		color: var(--ink-2);
-		border-top: 1px solid var(--rule);
-		padding-top: 0.7rem;
 		max-width: 38rem;
+		margin-bottom: 0.4rem;
 	}
 	.stamps {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 1rem;
-		margin-top: 1.2rem;
+		gap: 0.5rem;
+		margin-top: 0.8rem;
 	}
 </style>

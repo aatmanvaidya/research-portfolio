@@ -2,7 +2,6 @@
 	import FrameWall from '#lib/charts/tv/FrameWall.svelte';
 	import Timeline from '#lib/charts/tv/Timeline.svelte';
 	import Scrolly from '#lib/components/Scrolly.svelte';
-	import Stitch from '#lib/components/Stitch.svelte';
 	import StoryEnd from '#lib/components/StoryEnd.svelte';
 	import StoryHead from '#lib/components/StoryHead.svelte';
 	import tv from '#lib/data/tv.json';
@@ -35,7 +34,7 @@
 	/>
 </svelte:head>
 
-<div class="t-betting">
+<div class="t-tv">
 	<ActNav current="tv" />
 
 	<StoryHead
@@ -50,20 +49,18 @@
 	>
 		{#snippet art()}
 			<div class="set" aria-hidden="true">
-				<div class="cabinet">
+				<div class="bezel">
 					<div class="screen">
 						{#each channels as c, i (c)}
 							<img src={media(`media/tv/${c}.webp`)} alt="" class:on={i === ch} />
 						{/each}
-						<span class="scan"></span>
-					</div>
-					<div class="panel">
-						<span class="knob"></span><span class="knob"></span>
-						<span class="grille"></span>
-						<span class="chan num">CH {ch + 1}</span>
+						<span class="live ui">CH {ch + 1}</span>
 					</div>
 				</div>
-				<div class="legs"><span></span><span></span></div>
+				<div class="stand"></div>
+				<div class="dots">
+					{#each channels as c, i (c)}<span class:on={i === ch}></span>{/each}
+				</div>
 			</div>
 		{/snippet}
 	</StoryHead>
@@ -154,7 +151,7 @@
 	<figure class="fig wall-wrap">
 		<div class="wall-in">
 			<p class="fig-title">Twenty frames from four years of CNN</p>
-			<p class="fig-sub">Red: CNN’s own news graphic. Yellow: an ad or sponsored segment.</p>
+			<p class="fig-sub">Blue: CNN’s own news graphic. Yellow: an ad or sponsored segment.</p>
 			<FrameWall />
 		</div>
 	</figure>
@@ -168,7 +165,10 @@
 			sometimes the same show.
 		</p>
 
-		<Stitch label="Where this is going" />
+		<header class="section-head">
+			<span class="kicker">Where this is going</span>
+			<h2>Three markets, one story</h2>
+		</header>
 
 		<p>
 			This is the third market in the same story. In India, betting apps that Indian law largely
@@ -189,28 +189,28 @@
 			</li>
 		</ul>
 
-		<details class="methods">
-			<summary class="ui">How we did it, and what to be careful about</summary>
-			<div>
-				<p>
-					<b>Frames.</b> Thumbnails from the Internet Archive TV News Archive, one every 30 seconds,
-					for every CNN broadcast from {T.first} to {T.last}. We fetched individual frames from a
-					large archive without downloading it, by reading byte ranges.
-				</p>
-				<p>
-					<b>Screening.</b>
-					{T.model} read each frame and flagged betting odds or prediction markets; a second pass on the
-					{T.hits.toLocaleString('en-GB')} flagged frames recorded the platform, context (ad, sponsored
-					segment, news graphic), placement and prominence. “Named” counts frames that show Kalshi, Polymarket,
-					PredictIt or Robinhood.
-				</p>
-				<p>
-					<b>Caveats.</b> These are model labels without a validated hand-coded sample yet. A frame every
-					30 seconds will miss brief graphics and count long ones several times. November 2026 covers
-					only the first half of the month.
-				</p>
-			</div>
-		</details>
+		<section class="methodology" aria-labelledby="method">
+			<h2 id="method">Methodology</h2>
+			<h3>Frames</h3>
+			<p>
+				Thumbnails from the Internet Archive TV News Archive, one every 30 seconds, for every CNN
+				broadcast from {T.first} to {T.last}. We fetched individual frames from a large archive
+				without downloading it, by reading byte ranges.
+			</p>
+			<h3>Screening</h3>
+			<p>
+				{T.model} read each frame and flagged betting odds or prediction markets; a second pass on the
+				{T.hits.toLocaleString('en-GB')} flagged frames recorded the platform, context (ad, sponsored
+				segment, news graphic), placement and prominence. “Named” counts frames that show Kalshi, Polymarket,
+				PredictIt or Robinhood.
+			</p>
+			<h3>Caveats</h3>
+			<p>
+				These are model labels without a validated hand-coded sample yet. A frame every 30 seconds
+				will miss brief graphics and count long ones several times. November 2026 covers only the
+				first half of the month.
+			</p>
+		</section>
 	</article>
 
 	<StoryEnd next={['europe', 'india', 'info']} />
@@ -248,47 +248,23 @@
 	.todo li {
 		margin-bottom: 0.4rem;
 	}
-	.methods {
-		margin: 3rem 0 1rem;
-		border: 1px solid var(--rule);
-		border-radius: var(--radius);
-		background: var(--card);
-		padding: 0.8rem 1.1rem;
-	}
-	.methods summary {
-		cursor: pointer;
-		font-weight: 700;
-		font-size: 1.05rem;
-	}
-	.methods div {
-		padding-top: 0.6rem;
-		font-size: 0.98rem;
-	}
-
-	/* A 1990s television, of the kind that sat on a crocheted doily in every living room. */
+	/* A flat screen that flicks between channels. */
 	.set {
 		max-width: 26rem;
 		margin: 0 auto;
-		transform: rotate(-1.5deg);
 	}
-	.cabinet {
-		display: grid;
-		grid-template-columns: 1fr 4.2rem;
-		gap: 0.8rem;
-		padding: 1rem;
-		border-radius: 18px;
-		background: linear-gradient(160deg, #6b4a34, #3d2a1e);
-		box-shadow:
-			inset 0 2px 0 rgb(255 255 255 / 0.15),
-			var(--shadow);
+	.bezel {
+		padding: 0.55rem;
+		border-radius: 14px;
+		background: #0b0d10;
+		box-shadow: var(--shadow);
 	}
 	.screen {
 		position: relative;
-		aspect-ratio: 4 / 3;
-		border-radius: 22px / 18px;
+		aspect-ratio: 16 / 9;
+		border-radius: 6px;
 		overflow: hidden;
-		background: #111;
-		box-shadow: inset 0 0 30px rgb(0 0 0 / 0.8);
+		background: #000;
 	}
 	.screen img {
 		position: absolute;
@@ -298,54 +274,43 @@
 		object-fit: cover;
 		opacity: 0;
 		transition: opacity 0.35s;
-		filter: saturate(1.1) contrast(1.05);
 	}
 	.screen img.on {
 		opacity: 1;
 	}
-	.scan {
+	.live {
 		position: absolute;
-		inset: 0;
-		background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.12) 0 1px, transparent 1px 3px);
-		border-radius: inherit;
-		pointer-events: none;
+		top: 0.5rem;
+		right: 0.5rem;
+		padding: 0.1rem 0.45rem;
+		border-radius: 999px;
+		background: rgb(0 0 0 / 0.65);
+		color: var(--hl);
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.06em;
 	}
-	.panel {
+	.stand {
+		width: 5.5rem;
+		height: 0.9rem;
+		margin: 0 auto;
+		background: linear-gradient(#22262c, #0b0d10);
+		clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+	}
+	.dots {
 		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.6rem;
-		padding-top: 0.4rem;
+		justify-content: center;
+		gap: 0.35rem;
+		margin-top: 0.7rem;
 	}
-	.knob {
-		width: 2.2rem;
-		height: 2.2rem;
+	.dots span {
+		width: 0.45rem;
+		height: 0.45rem;
 		border-radius: 50%;
-		background: radial-gradient(circle at 35% 35%, #d9cbb2, #7d6b57);
-		box-shadow: 0 2px 3px rgb(0 0 0 / 0.4);
+		background: var(--rule);
+		transition: background 0.3s;
 	}
-	.grille {
-		width: 2.8rem;
-		height: 3.4rem;
-		background: repeating-linear-gradient(0deg, #2a1d14 0 2px, #8a6a50 2px 5px);
-		border-radius: 3px;
-	}
-	.chan {
-		color: var(--haldi);
-		font-size: 1.2rem;
-		background: #1b130d;
-		padding: 0.1rem 0.35rem 0;
-		border-radius: 2px;
-	}
-	.legs {
-		display: flex;
-		justify-content: space-between;
-		padding: 0 3rem;
-	}
-	.legs span {
-		width: 0.6rem;
-		height: 1.2rem;
-		background: #3d2a1e;
-		border-radius: 0 0 3px 3px;
+	.dots span.on {
+		background: var(--accent);
 	}
 </style>

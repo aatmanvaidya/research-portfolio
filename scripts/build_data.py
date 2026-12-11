@@ -42,6 +42,204 @@ def r(x: float, n: int = 3) -> float:
 
 
 # --------------------------------------------------------------------------------------------- europe
+# ---------------------------------------------------------------------------------------- europe extras
+# Paper Table 7 (official sources, shortened) and Fig. 6 (regime groups). Regimes: ban = advertising ban or
+# state monopoly; limits = specific limits on content, timing, age or product; licence = licence-only rules.
+RULES = {
+    "IT": ("ban", "Since 2019 (Decree-Law 87/2018), direct and indirect advertising of games with cash prizes is banned, social media included."),
+    "BE": ("ban", "Since July 2023, advertising games of chance is banned with narrow exceptions; paid social-media ads are generally barred."),
+    "BG": ("ban", "A 2024 amendment restricts gambling ads in broadcast, print, public places and electronic media. The regulator reads social networks as outside it, so Meta ads are not clearly banned."),
+    "LV": ("ban", "Gambling ads are banned outside gambling venues; licensed gambling websites count as venues."),
+    "FI": ("ban", "Veikkaus holds the exclusive right to offer and market gambling in mainland Finland until 30 June 2027. Other operators may not market there."),
+    "GR": ("limits", "Ads need an approved plan and may not target minors or present gambling as an investment. Celebrity use and some bonuses are restricted."),
+    "NL": ("limits", "Since July 2023, online gambling ads must exclude protected groups and show that at least 95% of the people reached are 24 or older."),
+    "CY": ("limits", "Betting ads may not promise sure wins or present betting as a way out of money trouble; people under 25 may not feature."),
+    "DE": ("limits", "No internet ads for online slots, poker or casino between 06:00 and 21:00, and none for unlicensed gambling."),
+    "LT": ("limits", "Bonuses and other inducements are banned since July 2021. From July 2025, online betting ads may show only a static name, logo and betting information."),
+    "PL": ("limits", "Public ads for slot, card, dice and roulette games are banned; licensed betting may be advertised under conditions."),
+    "FR": ("limits", "Only sports betting, horse racing and poker can be licensed online. Online casinos are illegal, and advertising an unlicensed site is an offence."),
+    "HR": ("limits", "From 1 January 2026, no internet or audiovisual gambling ads between 06:00 and 23:00, and limits on celebrities."),
+    "RO": ("licence", "Ads for gambling not licensed in Romania are banned; permitted ads must show the licence number."),
+    "GB": ("licence", "The CAP code bars targeting under-18s. The industry code asks operators to target paid social ads at 25+, with exceptions; Facebook and Instagram are listed as approved for 18+ targeting."),
+    "ES": ("licence", "Ads must be for licensed gambling. The Supreme Court struck down the social-media limits in 2024."),
+    "IE": ("licence", "The 2024 Act provides for social-media opt-in rules, but they were not in force during the study window."),
+    "AT": ("licence", "Licence holders must advertise responsibly. Sports betting is regulated by the provinces, so federal law does not cover every betting ad."),
+    "SE": ("licence", "Marketing must be moderate and may not target under-18s; only licensed games may be marketed."),
+    "DK": ("licence", "Ads must be for licensed gambling, state odds accurately and not target under-18s; bonuses must be disclosed."),
+    "SK": ("licence", "Only licensed games may be promoted, within their licence conditions."),
+    "MT": ("licence", "Ads must be socially responsible, must not appeal to minors and must show the licence number."),
+    "EE": ("licence", "Ads need an operating permit and a warning, and may not suggest gambling brings social success."),
+    "PT": ("licence", "Ads must be socially responsible and may not target or use minors."),
+    "CZ": ("licence", "Ads may not present gambling as income or target under-18s, and must carry an addiction warning."),
+    "SI": ("licence", "Ads for games of chance without a government concession are banned."),
+    "HU": ("licence", "Ads for gambling without a Hungarian licence are banned, as are ads aimed at minors."),
+    "LU": (None, "The 1977 Act restricts the promotion of unauthorised gambling establishments."),
+}
+# Paper Table 8 and Section 5.3.
+INDICATORS = {
+    "IT": "Two page groups, bwin.tv (36%) and NetBet_News (23%), carry over half of all exposures.",
+    "BE": "Page farms and unattributed casino pages carry 34% of reach, against under 4% in Italy and Spain.",
+    "FI": "97.1% of real-money exposures come from ads not run by Veikkaus.",
+    "FR": "22.5% of exposures come from online-casino-type ads, against 40.2% elsewhere in the EU.",
+    "PL": "39.8% of real-money exposures come from non-betting ads, against 48.7% elsewhere.",
+    "LT": "90.6% of real-money exposures come from non-betting ads; 8.2% carry bonus language (33.6% elsewhere).",
+    "GR": "2.3% of real-money exposures carry bonus language, against 36.0% elsewhere.",
+    "NL": "Ads with a 24+ age floor carry 80.3% of exposures, but an estimated 24.8% of ads exceed the 5% under-24 limit.",
+    "GB": "Registered operators carry 85.1% of exposures; 19.4% of theirs come from ads with a floor below 25. 14 ads said “not on GamStop”.",
+    "ES": "29.4% of exposures come from advertisers not found in the licence register.",
+}
+NAMES = {"AT": "Austria", "BE": "Belgium", "BG": "Bulgaria", "HR": "Croatia", "CY": "Cyprus", "CZ": "Czechia",
+         "DK": "Denmark", "EE": "Estonia", "FI": "Finland", "FR": "France", "DE": "Germany", "GR": "Greece",
+         "HU": "Hungary", "IE": "Ireland", "IT": "Italy", "LV": "Latvia", "LT": "Lithuania", "LU": "Luxembourg",
+         "MT": "Malta", "NL": "Netherlands", "PL": "Poland", "PT": "Portugal", "RO": "Romania", "SK": "Slovakia",
+         "SI": "Slovenia", "ES": "Spain", "SE": "Sweden", "GB": "United Kingdom"}
+AGES = ["18-24", "25-34", "35-44", "45-54", "55-64", "65+"]
+AGE_SQL = "('18-24','25-34','35-44','45-54','55-64','65+')"
+
+
+def europe_map(con) -> list[dict]:
+    """Real-money (not social casino) reach per country over adult Facebook + Instagram users, as in Fig. 6."""
+    d = con.sql(f"""
+        with a as (select ad_id from '{AD}/_data/ads.parquet' where in_sample),
+             t as (select ad_id, advertiser_type from '{AD}/_data/advertiser_types.parquet')
+        select c.country, sum(c.reach) as reach, count(distinct c.ad_id) as ads
+        from '{AD}/_data/cells.parquet' c join a using (ad_id) join t using (ad_id)
+        where c.age in {AGE_SQL} and t.advertiser_type <> 'social casino'
+        group by 1""").df()
+    u = pd.read_csv(AD / "population_benchmark" / "data" / "napoleoncat_users.csv")
+    u = u[u.platform.isin(["Facebook", "Instagram"]) & u.age.isin(AGES)].groupby("country").users.sum()
+    d = d[d.country.isin(NAMES)].assign(users=lambda x: x.country.map(u))
+    out = []
+    for row in d.itertuples():
+        regime, rule = RULES[row.country]
+        out.append(dict(id=row.country, name=NAMES[row.country], regime=regime if row.reach >= 1e6 else None,
+                        rule=rule, indicator=INDICATORS.get(row.country), ads=int(row.ads),
+                        exposures_m=r(row.reach / 1e6, 1), per_user=r(row.reach / row.users, 2)))
+    return sorted(out, key=lambda x: -x["per_user"])
+
+
+# GSGB 2025 PGSI 8+ prevalence by sex and age (ad-delivery analyse/gsgb_comparison/gsgb.py, pgsi_by_sex_age).
+PGSI8 = {"Men": [6.06, 6.30, 3.62, 3.15, 1.30, 0.59], "Women": [3.81, 3.12, 1.69, 1.53, 0.55, 0.15]}
+
+
+def europe_pgsi() -> dict:
+    t = AD / "gsgb_comparison" / "results" / "tables"
+    sh = pd.read_csv(t / "group_shares.csv")
+    num = lambda s: float(str(s).split("%")[0]) / 100  # noqa: E731
+    groups = []
+    for row in sh.itertuples():
+        sex, age = row.group.split(" ")
+        groups.append(dict(sex=sex, age=age, exposures=r(num(row[2]), 4), adults=r(num(row[3]), 4),
+                           pgsi8=PGSI8[sex][AGES.index(age)]))
+    ha = pd.read_csv(t / "harm_alignment.csv")
+    ha = ha[ha.weighting == "pooled"]
+    pick = {"All UK gambling ads": "All UK gambling ads",
+            "Broadly targeted (all genders, 18-65+)": "Open targeting (all genders, 18 to 65+)",
+            "Minimum age 25+": "Ads with a 25+ age floor",
+            "Advertiser type: registered operator": "Registered operators",
+            "Men only": "Ads targeted at men only"}
+    index = []
+    for k, label in pick.items():
+        row = ha[ha.ads == k].iloc[0]
+        lo, hi = [float(x) for x in str(row["PGSI 8+ (problem gambling)"]).split("[")[1].rstrip("]").split(",")]
+        index.append(dict(label=label, value=r(row["PGSI 8+ (problem gambling) (value)"], 2), lo=lo, hi=hi))
+    return dict(groups=groups, index=index, adult_rate=2.3)
+
+
+# Creatives that ran in several ads (media_matching "near" groups); ads listed are the open-targeted ones
+# (all genders, 18 to 65+) delivered in one country with at least 5,000 adult reach.
+SAME = {
+    "coral": dict(region="UK", country="GB", kind="image", group=2979,
+                  ads=["1201725255306374", "4135074126773680", "782247051046422", "1302107851914966",
+                       "1469148244276960", "1446026443374618"]),
+    "bwin": dict(region="EU", country="ES", kind="image", group=1382,
+                 ads=["2740544539614309", "815972207612661", "1264961602069692", "1272260091249161",
+                      "25194521946883055", "2272413923184608", "1157581889533677", "1590920235652831"]),
+    "slot": dict(region="UK", country="GB", kind="video", group=1,
+                 ads=["1426802672215794", "869971289539331", "1159364576365713", "2163644464456778",
+                      "1491690035264005", "1472497704569345", "1863787090885621", "848912344535665",
+                      "1422197892912874", "2296002320824433", "1359487289191958", "1378099034111102",
+                      "887714500580810", "2684792818548872"]),
+}
+
+
+def europe_same(con) -> dict:
+    out = {}
+    mm = CODE / "ad-delivery" / "media_matching" / "output"
+    for key, s in SAME.items():
+        ids = ",".join(f"'{a}'" for a in s["ads"])
+        coll = s["region"]
+        per = con.sql(f"""
+            with x as (select ad_id, meta_ad_id, start from '{AD}/_data/ads.parquet'
+                       where in_sample and collection = '{coll}' and meta_ad_id in ({ids}))
+            select x.meta_ad_id as id, cast(x.start as date)::varchar as start, t.advertiser_id as net,
+                   sum(c.reach) filter (where c.sex = 'male') as male,
+                   sum(c.reach) filter (where c.sex in ('male', 'female')) as known,
+                   sum(c.reach) as adult,
+                   sum(c.reach) filter (where c.age = '18-24') as young,
+                   sum(c.reach) filter (where c.age in ('55-64', '65+')) as old
+            from x join '{AD}/_data/cells.parquet' c using (ad_id)
+            join '{AD}/_data/advertiser_types.parquet' t using (ad_id)
+            where c.age in {AGE_SQL} and c.country = '{s["country"]}'
+            group by 1, 2, 3""").df()
+        nets = {n: "ABCDEFGH"[i] for i, n in enumerate(per.groupby("net").adult.sum().sort_values(ascending=False).index)}
+        tot = con.sql(f"""
+            select count(*) as ads, count(distinct t.advertiser_id) as nets
+            from '{mm}/{s["kind"]}_groups.parquet' g
+            join '{AD}/_data/ads.parquet' a on a.meta_ad_id = g.ad_id and a.collection = g.region
+            join '{AD}/_data/advertiser_types.parquet' t on t.ad_id = a.ad_id
+            where g.near = {s["group"]} and g.region = '{coll}' and a.in_sample""").df().iloc[0]
+        out[key] = dict(
+            region=coll, country=s["country"], all_ads=int(tot.ads), all_networks=int(tot.nets),
+            ads=sorted([dict(id=p.id, start=p.start, net=nets[p.net], reach=int(p.adult), male=r(p.male / p.known),
+                             young=r(p.young / p.adult), old=r(p.old / p.adult)) for p in per.itertuples()],
+                       key=lambda a: a["male"]))
+    return out
+
+
+# Ads shown as pictures or clips on the page (the media themselves come from build_media.py).
+GALLERY = ["1086090937061311", "1619772872561586", "4135074126773680", "2740544539614309", "727855305828705",
+           "1911628112782346", "998777971395448", "572160782633617", "1472753031095687", "1477128230271689",
+           "1246052424159339", "905400228859270", "1491690035264005", "1230401368686724", "819838667780344",
+           "3184155851786825"]
+
+
+def europe_gallery(con) -> dict:
+    ids = ",".join(f"'{a}'" for a in GALLERY)
+    df = con.sql(f"""
+        with x as (select ad_id, meta_ad_id, collection, page_name, main_country, cast(start as date)::varchar as start,
+                          target_age_min, target_age_max, target_gender, auth_deepfake_celebrity
+                   from '{AD}/_data/ads.parquet' where in_sample and meta_ad_id in ({ids}))
+        select x.meta_ad_id as id, any_value(x.collection) as region, any_value(x.page_name) as page,
+               any_value(x.main_country) as country, any_value(x.start) as start,
+               any_value(x.target_age_min) as age_min, any_value(x.target_age_max) as age_max,
+               any_value(x.target_gender) as gender, any_value(x.auth_deepfake_celebrity) as deepfake,
+               sum(c.reach) filter (where c.sex = 'male') as male,
+               sum(c.reach) filter (where c.sex in ('male', 'female')) as known,
+               sum(c.reach) as adult,
+               sum(c.reach) filter (where c.age = '18-24') as young
+        from x join '{AD}/_data/cells.parquet' c using (ad_id)
+        where c.age in {AGE_SQL}
+        group by 1""").df()
+    out = {}
+    for p in df.itertuples():
+        out[p.id] = dict(region=p.region, page=p.page, country=p.country, start=p.start, reach=int(p.adult),
+                         male=r(p.male / p.known) if p.known else None, young=r(p.young / p.adult) if pd.notna(p.young) else 0.0,
+                         age=f"{int(p.age_min)}-{int(p.age_max)}" if p.age_min == p.age_min else None,
+                         gender=p.gender, deepfake=bool(p.deepfake))
+    missing = set(GALLERY) - set(out)
+    if missing:
+        print("gallery: no delivery data for", sorted(missing))
+    return out
+
+
+# US and Brazil: the same keyword collection, annotated with the same model and taxonomy
+# (ad-delivery ads_us/ and ads_bz/ annotation results; aggregate_results/aggregate_stats.md).
+ELSEWHERE = dict(us=dict(ads=8370, casino=0.732, easy_money=0.88), br=dict(ads=6423, casino=0.548, easy_money=0.924),
+                 # EU and UK rows: the paper's Appendix label table (casino games, easy money).
+                 eu=dict(casino=0.784, easy_money=0.970), uk=dict(casino=0.642, easy_money=0.949))
+
+
 def europe() -> None:
     con = duckdb.connect()
     ads = f"'{AD}/_data/ads.parquet'"
@@ -134,6 +332,11 @@ def europe() -> None:
         harm=dict(baseline=1.43, floor25_registered=1.41, floor25_all=1.38, floor35=0.91,
                   men_18_24=6.1, men_25_34=6.3),
         unverified=dict(uk=0.149, es=0.294),
+        map=europe_map(con),
+        pgsi=europe_pgsi(),
+        same=europe_same(con),
+        gallery=europe_gallery(con),
+        elsewhere=ELSEWHERE,
     ))
 
 
