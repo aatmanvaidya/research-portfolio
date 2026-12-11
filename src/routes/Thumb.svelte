@@ -1,6 +1,7 @@
 <!--
-  Small drawn tiles for the home page, for projects without a picture of their own. They read the
-  palette of the theme class on the list item they sit in.
+  Small pen-and-ink tiles for the home page, for projects without a picture of their own. Black
+  line and hatching from InkDefs.svelte, with one spot colour: the accent of the theme class on the
+  list item they sit in, so each tile matches its story.
 -->
 <script lang="ts" module>
 	export type Art = 'overview' | 'health' | 'info' | 'indic' | 'feluda';
@@ -8,154 +9,209 @@
 
 <script lang="ts">
 	let { kind }: { kind: Art } = $props();
+
+	const ink = 'var(--ink-line)';
+	const paper = 'var(--ink-paper)';
+	const spot = 'var(--accent)';
 </script>
 
 <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-	<rect width="64" height="64" fill="var(--accent-soft)" />
-	{#if kind === 'overview'}
-		<!-- three ad cards, one per market, with a die on the front one -->
-		<rect
-			x="7"
-			y="13"
-			width="24"
-			height="34"
-			rx="4"
-			fill="var(--cool)"
-			transform="rotate(-10 19 30)"
-		/>
-		<rect
-			x="33"
-			y="13"
-			width="24"
-			height="34"
-			rx="4"
-			fill="var(--cool-2)"
-			transform="rotate(10 45 30)"
-		/>
-		<rect
-			x="19"
-			y="17"
-			width="26"
-			height="36"
-			rx="4"
-			fill="#fff"
-			stroke="var(--hot)"
-			stroke-width="2"
-		/>
-		<g fill="var(--hot)">
-			<circle cx="26" cy="25" r="2.3" />
-			<circle cx="38" cy="25" r="2.3" />
-			<circle cx="32" cy="35" r="2.3" />
-			<circle cx="26" cy="45" r="2.3" />
-			<circle cx="38" cy="45" r="2.3" />
-		</g>
-	{:else if kind === 'health'}
-		<!-- a question with a pulse line, and the reply -->
-		<path
-			d="M8 12h36a5 5 0 0 1 5 5v15a5 5 0 0 1-5 5H20l-8 7v-7H8a5 5 0 0 1-5-5V17a5 5 0 0 1 5-5z"
-			fill="#fff"
-		/>
-		<polyline
-			points="9,25 17,25 21,17 27,33 31,22 34,25 43,25"
-			fill="none"
-			stroke="var(--hot)"
-			stroke-width="2.6"
-			stroke-linecap="round"
-			stroke-linejoin="round"
-		/>
-		<path
-			d="M26 40h28a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5h-3v5l-6-5H26a5 5 0 0 1-5-5v-6a5 5 0 0 1 5-5z"
-			fill="var(--cool)"
-		/>
-		<g fill="#fff">
-			<circle cx="32" cy="48" r="1.8" />
-			<circle cx="39" cy="48" r="1.8" />
-			<circle cx="46" cy="48" r="1.8" />
-		</g>
-	{:else if kind === 'info'}
-		<!-- a search box, a chat reply and a video, joined in one task -->
-		<path
-			d="M20 22 L40 32 L24 46"
-			fill="none"
-			stroke="var(--cool-2)"
-			stroke-width="2"
-			stroke-dasharray="3 3"
-		/>
-		<rect
-			x="5"
-			y="9"
-			width="38"
-			height="13"
-			rx="6.5"
-			fill="#fff"
-			stroke="var(--cool)"
-			stroke-width="1.6"
-		/>
-		<circle cx="13" cy="15.5" r="3.2" fill="none" stroke="var(--cool)" stroke-width="1.8" />
-		<line
-			x1="15.4"
-			y1="17.9"
-			x2="17.6"
-			y2="20.1"
-			stroke="var(--cool)"
-			stroke-width="1.8"
-			stroke-linecap="round"
-		/>
-		<rect x="21" y="14.5" width="16" height="2.2" rx="1.1" fill="var(--cool-2)" />
-		<path
-			d="M30 26h24a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-2v5l-6-5H30a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4z"
-			fill="var(--cool)"
-		/>
-		<rect x="31" y="31" width="20" height="2.2" rx="1.1" fill="#fff" />
-		<rect x="31" y="36" width="13" height="2.2" rx="1.1" fill="#fff" />
-		<rect x="8" y="42" width="24" height="16" rx="4" fill="var(--hot)" />
-		<path d="M17 46 L25 50 L17 54 Z" fill="#fff" />
-	{:else if kind === 'indic'}
-		<!-- capability falling away across languages -->
-		<line x1="8" y1="52" x2="58" y2="52" stroke="var(--ink-3)" stroke-width="1.4" />
-		{#each [36, 27, 22, 17, 12, 9, 6] as h, i (i)}
+	<rect width="64" height="64" fill={paper} />
+	<rect width="64" height="64" fill="url(#ink-stipple)" opacity="0.55" />
+	<g filter="url(#ink-line-sm)">
+		{#if kind === 'overview'}
+			<!-- the same ad in three markets: two cards behind, the front one with a die -->
+			<g transform="rotate(-13 18 33)">
+				<rect
+					x="5"
+					y="15"
+					width="24"
+					height="34"
+					rx="3"
+					fill={paper}
+					stroke={ink}
+					stroke-width="2"
+				/>
+				<rect x="5" y="15" width="24" height="34" rx="3" fill="url(#ink-hatch)" />
+			</g>
+			<g transform="rotate(13 46 33)">
+				<rect
+					x="35"
+					y="15"
+					width="24"
+					height="34"
+					rx="3"
+					fill={paper}
+					stroke={ink}
+					stroke-width="2"
+				/>
+				<rect x="35" y="15" width="24" height="34" rx="3" fill="url(#ink-cross)" />
+			</g>
+			<rect x="22" y="19" width="26" height="38" rx="3" fill={ink} />
 			<rect
-				x={10 + i * 7}
-				y={52 - h}
-				width="5"
-				height={h}
-				rx="1.2"
-				fill={i === 0 ? 'var(--cool)' : 'var(--accent)'}
-				opacity={i === 0 ? 1 : 1 - i * 0.09}
+				x="19"
+				y="16"
+				width="26"
+				height="38"
+				rx="3"
+				fill={paper}
+				stroke={ink}
+				stroke-width="2.2"
 			/>
-		{/each}
-	{:else if kind === 'feluda'}
-		<!-- a grid of media, a lens finding the matches -->
-		{#each Array.from({ length: 9 }, (_, i) => i) as i (i)}
 			<rect
-				x={7 + (i % 3) * 14}
-				y={7 + Math.floor(i / 3) * 14}
-				width="11"
-				height="11"
+				x="22"
+				y="19"
+				width="20"
+				height="20"
 				rx="2"
-				fill={i === 0 || i === 4 || i === 5 ? 'var(--hot)' : '#fff'}
-				stroke="var(--cool-2)"
-				stroke-width="1"
+				fill={spot}
+				stroke={ink}
+				stroke-width="1.6"
 			/>
-		{/each}
-		<circle
-			cx="38"
-			cy="36"
-			r="11"
-			fill="rgb(255 255 255 / 0.55)"
-			stroke="var(--cool)"
-			stroke-width="3.2"
-		/>
-		<line
-			x1="46"
-			y1="44"
-			x2="56"
-			y2="54"
-			stroke="var(--cool)"
-			stroke-width="4.4"
-			stroke-linecap="round"
-		/>
-	{/if}
+			<g transform="rotate(-12 32 29)">
+				<rect
+					x="26"
+					y="23"
+					width="12"
+					height="12"
+					rx="2.5"
+					fill={paper}
+					stroke={ink}
+					stroke-width="1.5"
+				/>
+				<circle cx="29" cy="26" r="1.3" fill={ink} />
+				<circle cx="32" cy="29" r="1.3" fill={ink} />
+				<circle cx="35" cy="32" r="1.3" fill={ink} />
+			</g>
+			<rect x="22" y="44" width="20" height="6" rx="3" fill={ink} />
+		{:else if kind === 'health'}
+			<!-- a strip of capsules, two taken, and a question about them with a pulse in it -->
+			<g transform="rotate(-14 21 43)">
+				<rect
+					x="6"
+					y="27"
+					width="30"
+					height="32"
+					rx="3"
+					fill={paper}
+					stroke={ink}
+					stroke-width="2"
+				/>
+				<rect x="6" y="27" width="30" height="32" rx="3" fill="url(#ink-hatch-wide)" />
+				{#each [0, 1, 2, 3, 4, 5] as i (i)}
+					<rect
+						x={9.5 + (i % 2) * 13.5}
+						y={31 + Math.floor(i / 2) * 9.5}
+						width="9.5"
+						height="6"
+						rx="3"
+						fill={i === 1 || i === 4 ? ink : paper}
+						stroke={ink}
+						stroke-width="1.5"
+					/>
+				{/each}
+			</g>
+			<path
+				d="M24 5h30a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H38l-8 7v-7h-6a5 5 0 0 1-5-5V10a5 5 0 0 1 5-5z"
+				fill={spot}
+				stroke={ink}
+				stroke-width="2.2"
+				stroke-linejoin="round"
+			/>
+			<polyline
+				points="23,17 29,17 32,10 37,24 41,13 44,17 55,17"
+				fill="none"
+				stroke={paper}
+				stroke-width="2.4"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			/>
+		{:else if kind === 'info'}
+			<!-- a search box, a chatbot's reply and a video: one task across all three -->
+			<rect
+				x="4"
+				y="6"
+				width="44"
+				height="13"
+				rx="6.5"
+				fill={paper}
+				stroke={ink}
+				stroke-width="2.2"
+			/>
+			<circle cx="11.5" cy="12.5" r="3.1" fill="none" stroke={ink} stroke-width="1.8" />
+			<path d="M13.8 14.8 L16.4 17.4" stroke={ink} stroke-width="2" stroke-linecap="round" />
+			<path d="M21 12.5 H40" stroke={ink} stroke-width="2.4" stroke-linecap="round" />
+			<path
+				d="M24 24h31a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-3v6l-7-6H24a4 4 0 0 1-4-4V28a4 4 0 0 1 4-4z"
+				fill={spot}
+				stroke={ink}
+				stroke-width="2.2"
+				stroke-linejoin="round"
+			/>
+			<path d="M26 30 H53 M26 36 H44" stroke={paper} stroke-width="2.4" stroke-linecap="round" />
+			<rect x="4" y="40" width="27" height="19" rx="3" fill={ink} />
+			<path d="M14 44.5 L22 49.5 L14 54.5 Z" fill={paper} />
+		{:else if kind === 'indic'}
+			<!-- what a model can do, falling away across languages -->
+			{#each [38, 29, 23, 18, 13, 9, 6] as h, i (i)}
+				<rect
+					x={7 + i * 7.4}
+					y={54 - h}
+					width="5.4"
+					height={h}
+					fill={i === 0 ? spot : paper}
+					stroke={ink}
+					stroke-width="1.6"
+				/>
+				{#if i > 0}
+					<rect x={7 + i * 7.4} y={54 - h} width="5.4" height={h} fill="url(#ink-hatch-fine)" />
+				{/if}
+			{/each}
+			<path d="M4 54.5 H60" stroke={ink} stroke-width="2.6" stroke-linecap="round" />
+			<path
+				d="M38 6h18a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-9l-5 5v-5h-4a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4z"
+				fill={paper}
+				stroke={ink}
+				stroke-width="2"
+				stroke-linejoin="round"
+			/>
+			<g fill={ink}>
+				<circle cx="42" cy="13.5" r="1.6" />
+				<circle cx="47" cy="13.5" r="1.6" />
+				<circle cx="52" cy="13.5" r="1.6" />
+			</g>
+		{:else if kind === 'feluda'}
+			<!-- a wall of forwarded images, and a lens picking out the copies -->
+			{#each Array.from({ length: 9 }, (_, i) => i) as i (i)}
+				{@const x = 5 + (i % 3) * 14}
+				{@const y = 5 + Math.floor(i / 3) * 14}
+				<rect
+					{x}
+					{y}
+					width="12"
+					height="12"
+					fill={i === 0 || i === 4 || i === 5 ? spot : paper}
+					stroke={ink}
+					stroke-width="1.6"
+				/>
+				{#if i === 1 || i === 6 || i === 8}
+					<rect {x} {y} width="12" height="12" fill="url(#ink-hatch-fine)" />
+				{:else if i === 2 || i === 3 || i === 7}
+					<path d="M{x + 1.5} {y + 10.5} l3.5 -5 2.5 3 2 -2 2 4 Z" fill={ink} />
+				{/if}
+			{/each}
+			<circle
+				cx="40"
+				cy="38"
+				r="11.5"
+				fill={paper}
+				fill-opacity="0.55"
+				stroke={ink}
+				stroke-width="3.4"
+			/>
+			<path d="M48.5 46.5 L58 56" stroke={ink} stroke-width="5.4" stroke-linecap="round" />
+		{/if}
+	</g>
 </svg>
 
 <style>

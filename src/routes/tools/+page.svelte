@@ -65,20 +65,20 @@
 		{#snippet art()}
 			<ul class="kit" aria-label="The tools on this page">
 				<li>
-					<a href="#uli" class="uli">
+					<a href="#uli" class="uli ink-card">
 						<img src={media('media/tools/uli-logo.webp')} alt="Uli" class="logo" />
 						<span class="ui">Hides slurs in English, Hindi and Tamil</span>
 					</a>
 				</li>
 				<li>
-					<a href="#feluda">
+					<a href="#feluda" class="ink-card">
 						<span class="ic"><ScanSearch class="icon" aria-hidden="true" /></span>
 						<b class="ui">Feluda</b>
 						<span class="ui">Analyses multilingual and multimodal content</span>
 					</a>
 				</li>
 				<li>
-					<a href="#tipline">
+					<a href="#tipline" class="ink-card">
 						<span class="ic"><MessageSquareWarning class="icon" aria-hidden="true" /></span>
 						<b class="ui">Deepfake tipline</b>
 						<span class="ui">India’s 2024 general election</span>
@@ -273,11 +273,7 @@
 		align-items: center;
 		gap: 0.1rem 0.8rem;
 		padding: 0.85rem 1rem;
-		border: 1px solid var(--rule);
-		border-radius: 12px;
-		background: var(--card);
 		text-decoration: none;
-		box-shadow: var(--shadow);
 		transition: transform 0.15s;
 	}
 	.kit a:hover {

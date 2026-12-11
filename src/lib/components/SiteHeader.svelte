@@ -42,9 +42,9 @@
 		justify-content: space-between;
 		gap: 0.6rem 2rem;
 		flex-wrap: wrap;
-		max-width: 76rem;
+		max-width: calc(var(--site-max) + 2 * var(--site-gutter));
 		margin: 0 auto;
-		padding: 1rem clamp(1.25rem, 4vw, 2.5rem);
+		padding: 1rem var(--site-gutter);
 		font-family: var(--f-ui);
 	}
 	.mark {

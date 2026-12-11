@@ -71,11 +71,13 @@
 	>
 		{#snippet art()}
 			<figure class="hero">
-				<Img
-					src="media/tools/mlcommons-casestudy.webp"
-					alt="Illustration: hands sorting red, scribbled cards from green, tidy ones"
-					caption="Illustration from Tattle’s case study of the MLCommons project. Tattle Civic Tech, CC BY 4.0."
-				/>
+				<div class="ink-card">
+					<Img
+						src="media/tools/mlcommons-casestudy.webp"
+						alt="Illustration: hands sorting red, scribbled cards from green, tidy ones"
+						caption="Illustration from Tattle’s case study of the MLCommons project. Tattle Civic Tech, CC BY 4.0."
+					/>
+				</div>
 				<figcaption class="ui">Illustration: Tattle Civic Tech, CC BY 4.0</figcaption>
 			</figure>
 		{/snippet}
@@ -216,7 +218,7 @@
 		margin: 0;
 	}
 	.hero :global(img) {
-		border-radius: 12px;
+		border-radius: 6px;
 	}
 	.hero figcaption {
 		font-size: 0.78rem;

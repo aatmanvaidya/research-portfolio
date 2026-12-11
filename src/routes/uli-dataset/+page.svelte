@@ -35,11 +35,13 @@
 	>
 		{#snippet art()}
 			<figure class="hero">
-				<Img
-					src="media/tools/uli-silencing.webp"
-					alt="Illustration: a woman covers her mouth while a phone screen fills with faces"
-					caption="Illustration from Tattle’s work on the silencing effect of online abuse. {credit}."
-				/>
+				<div class="ink-card">
+					<Img
+						src="media/tools/uli-silencing.webp"
+						alt="Illustration: a woman covers her mouth while a phone screen fills with faces"
+						caption="Illustration from Tattle’s work on the silencing effect of online abuse. {credit}."
+					/>
+				</div>
 				<figcaption class="ui">Illustration: {credit}</figcaption>
 			</figure>
 		{/snippet}
@@ -136,16 +138,11 @@
 			Harms at NAACL 2024.
 		</p>
 
-		<figure class="fig wide pair">
+		<figure class="fig wide solo">
 			<Img
 				src="media/tools/woah-award.webp"
 				alt="The Uli dataset presentation on a large screen in a conference hall, with remote presenters in video tiles"
 				caption="Presenting the Uli dataset at WOAH, NAACL 2024. Photo, {credit}."
-			/>
-			<Img
-				src="media/tools/uli-workshop.webp"
-				alt="A room of people at long desks with laptops during a Uli workshop"
-				caption="A Uli workshop. Photo, {credit}."
 			/>
 		</figure>
 
@@ -185,20 +182,19 @@
 		justify-self: center;
 	}
 	.hero :global(img) {
-		border-radius: 12px;
+		border-radius: 6px;
 	}
 	.hero figcaption {
 		font-size: 0.78rem;
 		color: var(--ink-3);
 		margin-top: 0.4rem;
 	}
-	.pair {
-		display: grid;
-		grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
-		gap: 1rem;
-		align-items: center;
+	.solo {
+		width: 100%;
+		max-width: 46rem;
+		justify-self: center;
 	}
-	.pair :global(img) {
+	.solo :global(img) {
 		border-radius: var(--radius);
 	}
 </style>

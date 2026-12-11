@@ -30,6 +30,11 @@
 	--ink: #15181c;
 	--ink-2: #464c55;
 	--ink-3: #686e78;
+	/* Pen ink for the drawings (InkDefs.svelte), a warm black, and their paper. */
+	--ink-line: #1c1b19;
+	--ink-paper: #fffdf9;
+	/* The home drawing's one spot colour: the red-oxide paint on the lower half of a wall. */
+	--red-oxide: #b24a2e;
 	--rule: #d8dce2;
 	--rule-2: #e6e8ec;
 
@@ -57,6 +62,9 @@
 	--rani: var(--women);
 
 	--f-sys: system-ui, -apple-system, 'Segoe UI', sans-serif;
+	/* Width of the site header's content and its side margin; the home page narrows both. */
+	--site-max: 71rem;
+	--site-gutter: clamp(1.25rem, 4vw, 2.5rem);
 	--f-body: 'Atkinson Hyperlegible', var(--f-sys);
 	--f-head: 'Noto Sans Variable', 'Noto Sans', var(--f-sys);
 	--f-display: var(--f-head);
@@ -99,7 +107,7 @@
 .t-europe {
 	--accent: #e63946;
 	--accent-text: #b8202e;
-	--accent-soft: #dff0f0;
+	--accent-soft: #e6ecf3;
 	--hot: #e63946;
 	--cool: #1d3557;
 	--cool-2: #457b9d;
@@ -187,12 +195,16 @@
  * Page grounds and heading faces. Set on the root so the window, the site header and the --f-*
  * names that derive from --f-head all follow. Each route imports its own face.
  */
+:root:has(.home) {
+	--site-max: 62rem;
+	--site-gutter: clamp(1.25rem, 7vw, 5rem);
+}
 :root:has(.page.t-betting) {
 	--bg: #edf2f4;
 	--f-head: 'Public Sans Variable', var(--f-sys);
 }
 :root:has(.page.t-europe) {
-	--bg: #f1faee;
+	--bg: #f7f3ee;
 	--f-head: 'IBM Plex Sans Variable', var(--f-sys);
 }
 :root:has(.page.t-tv) {
@@ -548,6 +560,36 @@ mark,
 	border: 1px solid var(--rule);
 	border-radius: var(--radius);
 	box-shadow: var(--shadow);
+}
+
+/* A card drawn like the cards in the site's drawings (InkDefs.svelte): a pen line on paper with a
+   hatched shadow. The ground comes from --ink-card-bg (paper by default) through ::after, so a
+   component's own background, border and box-shadow on the card are ignored or should be removed.
+   Not for elements with overflow: hidden, which would clip the shadow. */
+.ink-card {
+	position: relative;
+	isolation: isolate;
+	border: 2px solid var(--ink-line);
+	border-radius: 8px;
+	box-shadow: none;
+}
+.ink-card::before,
+.ink-card::after {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	pointer-events: none;
+}
+.ink-card::before {
+	inset: -2px;
+	translate: 6px 6px;
+	border-radius: inherit;
+	background: repeating-linear-gradient(-45deg, var(--ink-line) 0 1.1px, transparent 1.1px 4.5px);
+}
+.ink-card::after {
+	inset: 0;
+	border-radius: 6px;
+	background: var(--ink-card-bg, var(--ink-paper));
 }
 
 .chip {

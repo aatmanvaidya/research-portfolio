@@ -9,6 +9,7 @@
 	import Stamp from '#lib/components/Stamp.svelte';
 	import { link, media } from '#lib/paths.ts';
 	import { coverage, directions, person, publications } from '#lib/site.ts';
+	import HomeArt from './HomeArt.svelte';
 	import Thumb, { type Art } from './Thumb.svelte';
 
 	const dirIcons: Record<string, Component> = { harm: Radar, safety: Bot, tools: Wrench };
@@ -45,121 +46,146 @@
 	/>
 </svelte:head>
 
-<section class="intro">
-	<div class="words">
-		<h1>{person.name}</h1>
-		<p class="aim">
-			I work towards online and AI infrastructures that are reliable, resilient and convivial,
-			grounded in human agency, safety and dignity.
-		</p>
-		<p class="lead">
-			I study how online platforms and AI chatbots mediate harm. I combine large-scale data-driven
-			methods with human-centred studies to analyse how harms, from online abuse to AI-mediated
-			risks, are perpetuated and experienced by people.
-		</p>
-		<p class="how">
-			This portfolio shows that work in detail. Each project below opens into a data story with its
-			figures, examples and methods.
-		</p>
-		<p class="links ui">
-			<a href={person.links.cv}><FileText class="icon" aria-hidden="true" />CV</a>
-			<a href={person.links.scholar}><BrandIcon name="scholar" />Google Scholar</a>
-			<a href={person.links.github}><BrandIcon name="github" />GitHub</a>
-		</p>
-	</div>
-</section>
+<div class="home">
+	<section class="intro">
+		<div class="words">
+			<h1>{person.name}</h1>
+			<p class="aim">
+				I study how online platforms and AI systems shape people's experiences, with a focus on
+				understanding and reducing harm.
+			</p>
+			<p class="lead">
+				I combine large-scale data-driven methods with human-centred studies to analyse how harms,
+				from online abuse to AI-mediated risks, are perpetuated and experienced by people.
+			</p>
+			<p class="how">
+				This portfolio shows that work in detail. Each project below opens into a data story with
+				its figures, examples and methods.
+			</p>
+			<p class="links ui">
+				<a href={person.links.cv}><FileText class="icon" aria-hidden="true" />CV</a>
+				<a href={person.links.scholar}><BrandIcon name="scholar" />Google Scholar</a>
+				<a href={person.links.github}><BrandIcon name="github" />GitHub</a>
+			</p>
+		</div>
+		<div class="art"><HomeArt /></div>
+	</section>
 
-<section class="matrix" aria-label="Research directions">
-	{#each directions as d, i (d.id)}
-		{@const DIcon = dirIcons[d.id]}
-		<article class="dir {d.theme}" id={d.id}>
-			<header>
-				<span class="n ui"><DIcon class="icon" aria-hidden="true" />0{i + 1}</span>
-				<h2>{d.title}</h2>
-			</header>
-			<ul>
-				{#each d.entries as e (e.key)}
-					{@const t = thumbs[e.key]}
-					<li class={e.theme} class:sub={e.sub}>
-						<a href={link(e.href)}>
-							<span class="thumb">
-								{#if t && isArt(t)}
-									<Thumb kind={t} />
-								{:else if t}
-									<img src={media(t)} alt="" loading="lazy" />
-								{/if}
-							</span>
-							<span class="body">
-								{#if e.sub}<span class="place ui">{sub[e.key]}</span>{/if}
-								<span class="t">{e.title}</span>
-								<span class="meta ui">
-									<span class="venue">{e.venue}</span>
-									{#if e.award}<Stamp tone="award" size="sm">{e.award}</Stamp>{/if}
+	<section class="matrix" aria-label="Research directions">
+		{#each directions as d, i (d.id)}
+			{@const DIcon = dirIcons[d.id]}
+			<article class="dir {d.theme}" id={d.id}>
+				<header>
+					<span class="n ui"><DIcon class="icon" aria-hidden="true" />0{i + 1}</span>
+					<h2>{d.title}</h2>
+				</header>
+				<ul>
+					{#each d.entries as e (e.key)}
+						{@const t = thumbs[e.key]}
+						<li class={e.theme} class:sub={e.sub}>
+							<a href={link(e.href)}>
+								<span class="thumb">
+									{#if t && isArt(t)}
+										<Thumb kind={t} />
+									{:else if t}
+										<img src={media(t)} alt="" loading="lazy" />
+									{/if}
 								</span>
-							</span>
-							<ArrowRight class="icon go" aria-hidden="true" />
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</article>
-	{/each}
-</section>
-
-<section class="band" aria-labelledby="cov-h">
-	<h2 id="cov-h" class="label ui">Work mentions and media coverage</h2>
-	<ul class="coverage">
-		{#each coverage as c (c.href)}
-			<li>
-				<a href={c.href} title="{c.outlet}: {c.title} ({c.date})">
-					{#if c.logo}
-						<img src={media(c.logo)} alt={c.outlet} height="28" />
-					{:else}
-						<span class="wordmark ui">{c.outlet}</span>
-					{/if}
-					<span class="ct">{c.title}</span>
-					<span class="cd ui">{c.date}</span>
-				</a>
-			</li>
-		{/each}
-	</ul>
-</section>
-
-<section class="band" id="pubs" aria-labelledby="pub-h">
-	<h2 id="pub-h" class="label ui">Publications</h2>
-	<ol class="pubs">
-		{#each publications as p (p.title)}
-			<li>
-				<p class="pt">
-					{#if p.href}<a href={p.href}>{p.title}</a>{:else}{p.title}{/if}
-				</p>
-				<p class="pa">
-					{#each authorParts(p.authors) as part, j (j)}
-						{#if part === me}<strong>{part}</strong>{:else}{part}{/if}
+								<span class="body">
+									{#if e.sub}<span class="place ui">{sub[e.key]}</span>{/if}
+									<span class="t">{e.title}</span>
+									<span class="meta ui">
+										<span class="venue">{e.venue}</span>
+										{#if e.award}<Stamp tone="award" size="sm">{e.award}</Stamp>{/if}
+									</span>
+								</span>
+								<ArrowRight class="icon go" aria-hidden="true" />
+							</a>
+						</li>
 					{/each}
-				</p>
-				<p class="pv ui">
-					<span class="venue">{p.venue}</span>
-					{#if p.award}<Stamp tone="award" size="sm">{p.award}</Stamp>{/if}
-					{#if p.story}
-						<a class="story" href={link(p.story)}>
-							Data story <ArrowRight class="icon" aria-hidden="true" />
-						</a>
-					{/if}
-				</p>
-			</li>
+				</ul>
+			</article>
 		{/each}
-	</ol>
-	<p class="more ui">
-		The full list is on <a href={person.links.scholar}>Google Scholar</a>.
-	</p>
-</section>
+	</section>
+
+	<section class="band" aria-labelledby="cov-h">
+		<h2 id="cov-h" class="label ui">Work mentions and media coverage</h2>
+		<ul class="coverage">
+			{#each coverage as c (c.href)}
+				<li>
+					<a href={c.href} title="{c.outlet}: {c.title} ({c.date})">
+						{#if c.logo}
+							<img src={media(c.logo)} alt={c.outlet} height="28" />
+						{:else}
+							<span class="wordmark ui">{c.outlet}</span>
+						{/if}
+						<span class="ct">{c.title}</span>
+						<span class="cd ui">{c.date}</span>
+					</a>
+				</li>
+			{/each}
+		</ul>
+	</section>
+
+	<section class="band" id="pubs" aria-labelledby="pub-h">
+		<h2 id="pub-h" class="label ui">Publications</h2>
+		<ol class="pubs">
+			{#each publications as p (p.title)}
+				<li>
+					<p class="pt">
+						{#if p.href}<a href={p.href}>{p.title}</a>{:else}{p.title}{/if}
+					</p>
+					<p class="pa">
+						{#each authorParts(p.authors) as part, j (j)}
+							{#if part === me}<strong>{part}</strong>{:else}{part}{/if}
+						{/each}
+					</p>
+					<p class="pv ui">
+						<span class="venue">{p.venue}</span>
+						{#if p.award}<Stamp tone="award" size="sm">{p.award}</Stamp>{/if}
+						{#if p.story}
+							<a class="story" href={link(p.story)}>
+								Data story <ArrowRight class="icon" aria-hidden="true" />
+							</a>
+						{/if}
+					</p>
+				</li>
+			{/each}
+		</ol>
+		<p class="more ui">
+			The full list is on <a href={person.links.scholar}>Google Scholar</a>.
+		</p>
+	</section>
+</div>
 
 <style>
+	/* One content width and side margin for every block, shared with the header (global.css). */
+	.intro,
+	.matrix,
+	.band {
+		max-width: var(--site-max);
+		width: calc(100% - 2 * var(--site-gutter));
+		margin-inline: auto;
+	}
 	.intro {
-		max-width: 76rem;
-		margin: 0 auto;
-		padding: clamp(1.25rem, 4vw, 3rem) clamp(1.25rem, 4vw, 2.5rem) 1.75rem;
+		padding: clamp(1.25rem, 4vw, 3rem) 0 1.75rem;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+		gap: 2.5rem;
+		align-items: center;
+	}
+	.art {
+		width: 100%;
+	}
+	@media (max-width: 56rem) {
+		.intro {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1.25rem;
+		}
+		.art {
+			max-width: 21rem;
+			justify-self: center;
+		}
 	}
 	h1 {
 		font-size: clamp(2.2rem, 5vw, 3.4rem);
@@ -215,9 +241,7 @@
 	}
 
 	.matrix {
-		max-width: 71rem;
-		width: calc(100% - 2 * clamp(1.25rem, 4vw, 2.5rem));
-		margin: 1rem auto 0;
+		margin-top: 1rem;
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 1rem;
@@ -296,7 +320,7 @@
 		aspect-ratio: 1;
 		border-radius: 8px;
 		overflow: hidden;
-		background: var(--accent-soft);
+		background: var(--ink-paper);
 		box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
 	}
 	.thumb img {
@@ -348,9 +372,7 @@
 	}
 
 	.band {
-		max-width: 71rem;
-		width: calc(100% - 2 * clamp(1.25rem, 4vw, 2.5rem));
-		margin: 3rem auto 0;
+		margin-top: 3rem;
 		scroll-margin-top: 1rem;
 	}
 	.label {

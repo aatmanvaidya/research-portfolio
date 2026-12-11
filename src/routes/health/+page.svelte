@@ -95,7 +95,7 @@
 		]}
 	>
 		{#snippet art()}
-			<div class="slip" aria-hidden="true">
+			<div class="slip ink-card" aria-hidden="true">
 				<p class="hd ui">
 					<span class="ic"><Stethoscope class="icon" /></span>
 					<span>Chatbot replies to health questions<small>{P.country} · 2026 panel</small></span>
@@ -337,11 +337,6 @@
 		max-width: 24rem;
 		margin: 0 auto;
 		padding: 1.1rem 1.3rem 1rem;
-		background: var(--card);
-		border: 1px solid var(--rule);
-		border-top: 5px solid var(--accent);
-		border-radius: 12px;
-		box-shadow: var(--shadow);
 	}
 	.hd {
 		display: flex;

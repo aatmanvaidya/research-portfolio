@@ -50,7 +50,7 @@
 	>
 		{#snippet art()}
 			<div class="set" aria-hidden="true">
-				<div class="bezel">
+				<div class="bezel ink-card">
 					<div class="screen">
 						{#each channels as c, i (c)}
 							<img src={media(`media/tv/${c}.webp`)} alt="" class:on={i === ch} />
@@ -258,10 +258,9 @@
 		margin: 0 auto;
 	}
 	.bezel {
-		padding: 0.55rem;
-		border-radius: 14px;
-		background: #0b0d10;
-		box-shadow: var(--shadow);
+		--ink-card-bg: var(--ink-line);
+		padding: 0.5rem;
+		border-radius: 12px;
 	}
 	.screen {
 		position: relative;
@@ -298,7 +297,7 @@
 		width: 5.5rem;
 		height: 0.9rem;
 		margin: 0 auto;
-		background: linear-gradient(#22262c, #0b0d10);
+		background: var(--ink-line);
 		clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
 	}
 	.dots {

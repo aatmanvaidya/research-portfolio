@@ -172,15 +172,15 @@
 	>
 		{#snippet art()}
 			<div class="tri" aria-hidden="true">
-				<figure class="t sq">
+				<figure class="t sq ink-card">
 					<img src={media(acts[0].img)} alt="" />
 					<span class="where ui">1 · India · Meta ad</span>
 				</figure>
-				<figure class="t sq">
+				<figure class="t sq ink-card">
 					<img src={media(acts[1].img)} alt="" />
 					<span class="where ui">2 · Spain · Meta ad</span>
 				</figure>
-				<figure class="t wide-t">
+				<figure class="t wide-t ink-card">
 					<img src={media(acts[2].img)} alt="" />
 					<span class="where ui">3 · US · CNN news graphic</span>
 				</figure>
@@ -352,18 +352,15 @@
 		margin: 0 auto;
 	}
 	.t {
-		position: relative;
+		--ink-card-bg: var(--ink-line);
 		margin: 0;
-		border-radius: 10px;
-		overflow: hidden;
-		background: #0f1115;
-		box-shadow: var(--shadow);
 	}
 	.t img {
 		display: block;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+		border-radius: 6px;
 	}
 	.sq {
 		aspect-ratio: 1;

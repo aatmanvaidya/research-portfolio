@@ -73,7 +73,7 @@
 	>
 		{#snippet art()}
 			<div class="desk" aria-hidden="true">
-				<div class="pane search">
+				<div class="pane search ink-card">
 					<span class="cap ui"><BrandIcon name="google" tint />Google Search</span>
 					<p class="pill"><Search class="icon" />gold rate today</p>
 					<p class="pill"><Search class="icon" />disney plus hotstar</p>
@@ -81,7 +81,7 @@
 					<p class="pill"><Search class="icon" />kurta pant set</p>
 					<p class="len ui">2–3 words</p>
 				</div>
-				<div class="pane chat">
+				<div class="pane chat ink-card">
 					<span class="cap ui"><BrandIcon name="chatgpt" tint />ChatGPT</span>
 					<p class="b">can you make this resume professional for me</p>
 					<p class="b">
@@ -374,10 +374,6 @@
 		display: flex;
 		flex-direction: column;
 		padding: 0.8rem 0.85rem 0.7rem;
-		background: var(--card);
-		border: 1px solid var(--rule);
-		border-radius: 12px;
-		box-shadow: var(--shadow);
 	}
 	.search {
 		align-self: start;
@@ -442,7 +438,7 @@
 		gap: 0.45em;
 		margin: 0 0 0.45rem;
 		padding: 0.3rem 0.7rem;
-		border: 1px solid var(--rule);
+		border: 1.5px solid var(--ink-line);
 		border-radius: 999px;
 		font-family: var(--f-ui);
 		font-size: 0.88rem;
@@ -457,6 +453,7 @@
 		max-width: 95%;
 		padding: 0.45rem 0.7rem;
 		border-radius: 0.9rem 0.9rem 0.2rem 0.9rem;
+		border: 1.5px solid var(--ink-line);
 		background: var(--accent-soft);
 		font-size: 0.86rem;
 		line-height: 1.4;

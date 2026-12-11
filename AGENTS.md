@@ -62,7 +62,7 @@ long-form data story.
 src/lib/site.ts            stories, research directions, coverage, publications: edit text here first
 src/lib/brands.ts          brand icon paths (GitHub, Google Scholar)
 src/lib/styles/global.css  design tokens, per-story palettes and shared classes
-src/lib/components/        SiteHeader, StoryHead, StoryEnd, PaperBox, Stamp, StepFlow, AdGallery,
+src/lib/components/        SiteHeader, StoryHead, StoryEnd, PaperBox, Stamp, StepFlow, AdGallery, InkDefs,
                            Img + Lightbox, Scrolly, BrandIcon
 src/lib/charts/<story>/    one folder of chart components per story (europe, tv, info, health,
                            benchmark, uli, tools); Bars.svelte is shared
@@ -86,7 +86,7 @@ header included. `--paper-2` (bands, empty map cells) is mixed from `--bg`, so i
 | ------------ | ------------------- | ------------------------------------------ | ------- | ------------- |
 | `.t-betting` | betting overview    | Coolors 2b2d42 8d99ae edf2f4 ef233c d90429 | #edf2f4 | Public Sans   |
 | `.t-india`   | India (static page) | Coolors 780000 c1121f fdf0d5 003049 669bbc | #fdf0d5 | Mukta         |
-| `.t-europe`  | EU and UK           | Coolors e63946 f1faee a8dadc 457b9d 1d3557 | #f1faee | IBM Plex Sans |
+| `.t-europe`  | EU and UK           | Coolors e63946 f1faee a8dadc 457b9d 1d3557 | #f7f3ee | IBM Plex Sans |
 | `.t-tv`      | US television       | Coolors 00296b 003f88 00509d fdc500 ffd500 | #f1f5fa | Archivo       |
 | `.t-info`    | information seeking | Coolors 006d77 83c5be edf6f9 ffddd2 e29578 | #edf6f9 | Source Sans 3 |
 | `.t-health`  | health              | Coolors f4f1de e07a5f 3d405b 81b29a f2cc8f | #f4f1de | Nunito Sans   |
@@ -94,9 +94,34 @@ header included. `--paper-2` (bands, empty map cells) is mixed from `--bg`, so i
 | `.t-bench`   | safety benchmark    | tattle.co.in/theme (indigo, yellow)        | #f3f2f9 | Figtree       |
 | `.t-tools`   | tools               | tattle.co.in/theme (coral, cream)          | #fff7ea | DM Sans       |
 
+The Europe ground is a warm paper rather than the palette's own f1faee, which read as green.
+
+The home page wraps its content in `<div class="home">`, which narrows `--site-max` and widens
+`--site-gutter` (`global.css`); the site header and every home block read those two variables, so the
+header stays aligned with the content.
+
+**Drawings** are pen and ink, after the illustrations in Diagram Chasing's
+[Votes in a Name](https://diagramchasing.fun/2024/votes-in-a-name): black line, hatching and stipple
+on paper, and one spot colour. Draw ordinary rooms, objects and people as they are (a waiting room,
+steel chairs, a ceiling fan, a strip of capsules, phones), not the usual shorthand for India
+(paisley, rangoli, elephants, monuments, saffron borders, decorative script).
+
+- `src/lib/components/InkDefs.svelte`, mounted once in the layout, defines the shared effects by id:
+  `#ink-line` (roughens every line; `#ink-line-sm` for small tiles), `#ink-hatch`, `-fine`, `-wide`,
+  `#ink-cross`, `#ink-stipple`, `#ink-perf`, `#ink-check`. Colours: `--ink-line` (warm black),
+  `--ink-paper`, and `--red-oxide`, the spot colour of the home drawing.
+- `src/routes/HomeArt.svelte`, beside the home intro: a waiting room, with three people on steel
+  chairs, each on a phone, and what they are looking at above them (a chatbot, a betting ad, a post
+  with a slur blacked out), a TV running the news with odds in the ticker, and a red-oxide dado wall.
+- `src/routes/Thumb.svelte` draws the home tiles for entries without a picture, with the entry's
+  story accent as the spot colour.
+- `.ink-card` (`global.css`) is the same look for HTML: a 2px pen line, paper ground and a hatched
+  shadow. Every story head's art uses it (the hero mock-ups, and a wrapper around hero images). Set
+  `--ink-card-bg` for another ground; it cannot go on an element with `overflow: hidden`.
+
 Home page entries carry their story's theme class too, so each card's thumbnail and arrow pick up
 that story's accent. Thumbnails are ad stills or Tattle illustrations; where there is no picture,
-`src/routes/Thumb.svelte` draws a small SVG tile. The CDT coverage card has no logo file (the
+`src/routes/Thumb.svelte` draws an ink tile. The CDT coverage card has no logo file (the
 download was blocked), so `Coverage.logo` is optional and the card falls back to a text wordmark.
 
 **Highlights** in the prose follow Diagram Chasing: `<span class="highlight hot">young men</span>`,

@@ -193,11 +193,13 @@
 	>
 		{#snippet art()}
 			<figure class="hero-ad">
-				<Img
-					src="media/europe/1086090937061311.webp"
-					alt="Spanish tipster ad: AI for sports betting, ChatGPT plus bet365 equals money"
-					caption="BetSimple, Spain. Open to every gender and adult age. 38,579 accounts reached, 97% men, 38% aged 18–24."
-				/>
+				<div class="ink-card">
+					<Img
+						src="media/europe/1086090937061311.webp"
+						alt="Spanish tipster ad: AI for sports betting, ChatGPT plus bet365 equals money"
+						caption="BetSimple, Spain. Open to every gender and adult age. 38,579 accounts reached, 97% men, 38% aged 18–24."
+					/>
+				</div>
 				<figcaption>
 					<Stamp tone="neel" size="lg">97% men</Stamp>
 					<span class="ui">BetSimple, Spain. Targeting open to every gender and ages 18–65+.</span>
@@ -672,8 +674,7 @@
 		aspect-ratio: 4 / 5;
 		object-fit: cover;
 		object-position: top;
-		border-radius: var(--radius);
-		box-shadow: var(--shadow);
+		border-radius: 6px;
 	}
 	.hero-ad figcaption {
 		display: flex;

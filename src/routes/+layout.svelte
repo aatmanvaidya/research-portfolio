@@ -6,6 +6,7 @@
 	import '#lib/styles/global.css';
 
 	import { media } from '#lib/paths.ts';
+	import InkDefs from '#lib/components/InkDefs.svelte';
 	import Lightbox from '#lib/components/Lightbox.svelte';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import type { LayoutProps } from './$types';
@@ -19,6 +20,7 @@
 	<meta name="author" content="Aatman Vaidya" />
 </svelte:head>
 
+<InkDefs />
 <a class="skip ui" href="#main">Skip to content</a>
 <SiteHeader />
 <main id="main">
