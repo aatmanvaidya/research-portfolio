@@ -1,32 +1,42 @@
 /*
  * Type and colour.
  *
- * Body text is Atkinson Hyperlegible and headings and labels are Noto Sans, the pairing Diagram
- * Chasing uses for its data stories. The ground is white. Each project has its own palette, set by a
- * theme class on the page wrapper; charts read roles (--hot, --cool, ...) rather than colours, so a
- * chart takes on the palette of the story it sits in.
+ * Body text is Atkinson Hyperlegible and headings, labels and numbers are a sans, the pairing
+ * Diagram Chasing uses for its data stories; the home page has its #f4f4f4 ground and Noto Sans.
  *
- *   .t-betting  Coolors  e63946 f1faee a8dadc 457b9d 1d3557
- *   .t-tv       Coolors  00296b 003f88 00509d fdc500 ffd500
- *   .t-info     Coolors  006d77 83c5be edf6f9 ffddd2 e29578
- *   .t-health   Coolors  f4f1de e07a5f 3d405b 81b29a f2cc8f
- *   .t-tattle   Tattle Civic Tech's theme (tattle.co.in/theme): e76d67 514e80 7f7ab0 252653 ffca58
+ * Each project page has its own palette, ground and heading face. The page wrapper carries
+ * `page` plus a theme class (`<div class="page t-info">`). The theme class sets the roles the
+ * charts read (--hot, --cool, ...) and can also sit on a card for that story elsewhere; only a
+ * `.page` wrapper changes the window ground and the heading face (see "Page grounds" below).
+ *
+ *   .t-betting  overview   Coolors 2b2d42 8d99ae edf2f4 ef233c d90429      Public Sans
+ *   .t-india    India      Coolors 780000 c1121f fdf0d5 003049 669bbc      Mukta (static page)
+ *   .t-europe   EU and UK  Coolors e63946 f1faee a8dadc 457b9d 1d3557      IBM Plex Sans
+ *   .t-tv       US TV      Coolors 00296b 003f88 00509d fdc500 ffd500      Archivo
+ *   .t-info     search     Coolors 006d77 83c5be edf6f9 ffddd2 e29578      Source Sans 3
+ *   .t-health   health     Coolors f4f1de e07a5f 3d405b 81b29a f2cc8f      Nunito Sans
+ *   .t-uli      Uli data   Tattle  815089 70234b e68bba f4c6d7 e56d67      Work Sans
+ *   .t-bench    benchmark  Tattle  514e80 252653 7f7ab0 4d5182 ffca58      Figtree
+ *   .t-tools    tools      Tattle  e76d67 514e80 ffebcb ffca58 f3a444      DM Sans
+ *
+ * Tattle colours are from tattle.co.in/theme.
  */
 :root {
-	--bg: #ffffff;
+	--bg: #f4f4f4;
 	--paper: #ffffff;
-	--paper-2: #f5f6f8;
+	/* Bands and empty cells: a shade of the page ground, so they stay in tone on tinted pages. */
+	--paper-2: color-mix(in oklab, var(--bg) 93.5%, #15181c);
 	--card: #ffffff;
 	--ink: #15181c;
 	--ink-2: #464c55;
 	--ink-3: #686e78;
 	--rule: #d8dce2;
-	--rule-2: #eceef2;
+	--rule-2: #e6e8ec;
 
 	/* Roles. Defaults are neutral; each theme below sets its own. */
 	--accent: #2b2d42;
 	--accent-text: #2b2d42;
-	--accent-soft: #f3f4f6;
+	--accent-soft: #e9eaee;
 	--hot: #d1495b;
 	--cool: #2b2d42;
 	--cool-2: #5c6b8a;
@@ -46,8 +56,9 @@
 	--haldi: var(--hl);
 	--rani: var(--women);
 
-	--f-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
-	--f-head: 'Noto Sans Variable', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--f-sys: system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--f-body: 'Atkinson Hyperlegible', var(--f-sys);
+	--f-head: 'Noto Sans Variable', 'Noto Sans', var(--f-sys);
 	--f-display: var(--f-head);
 	--f-ui: var(--f-head);
 	--f-num: var(--f-head);
@@ -62,9 +73,33 @@
 }
 
 .t-betting {
+	--accent: #ef233c;
+	--accent-text: #c1031f;
+	--accent-soft: #fde3e6;
+	--hot: #ef233c;
+	--cool: #2b2d42;
+	--cool-2: #8d99ae;
+	--good: #2a9d8f;
+	--warm: #f4a261;
+	--hl: #ffc9cf;
+	--men: #2b2d42;
+	--women: #ef233c;
+}
+.t-india {
+	--accent: #c1121f;
+	--accent-text: #780000;
+	--accent-soft: #fbe4bd;
+	--hot: #c1121f;
+	--cool: #003049;
+	--cool-2: #669bbc;
+	--good: #2a9d8f;
+	--warm: #e9a03b;
+	--hl: #fdf0d5;
+}
+.t-europe {
 	--accent: #e63946;
 	--accent-text: #b8202e;
-	--accent-soft: #f1faee;
+	--accent-soft: #dff0f0;
 	--hot: #e63946;
 	--cool: #1d3557;
 	--cool-2: #457b9d;
@@ -77,7 +112,7 @@
 .t-tv {
 	--accent: #00509d;
 	--accent-text: #003566;
-	--accent-soft: #fff8db;
+	--accent-soft: #fff4c2;
 	--hot: #00509d;
 	--cool: #003566;
 	--cool-2: #335d8a;
@@ -88,7 +123,7 @@
 .t-info {
 	--accent: #006d77;
 	--accent-text: #006d77;
-	--accent-soft: #edf6f9;
+	--accent-soft: #d5ecec;
 	--hot: #e29578;
 	--cool: #006d77;
 	--cool-2: #83c5be;
@@ -99,7 +134,7 @@
 .t-health {
 	--accent: #e07a5f;
 	--accent-text: #b5513a;
-	--accent-soft: #f4f1de;
+	--accent-soft: #f8e0d4;
 	--hot: #e07a5f;
 	--cool: #3d405b;
 	--cool-2: #6b6f94;
@@ -107,20 +142,82 @@
 	--warm: #f2cc8f;
 	--hl: #f2cc8f;
 }
-.t-tattle,
+.t-uli {
+	--accent: #815089;
+	--accent-text: #70234b;
+	--accent-soft: #f6dde9;
+	--hot: #e56d67;
+	--cool: #4d5182;
+	--cool-2: #856993;
+	--good: #00a36c;
+	--warm: #f3a444;
+	--hl: #f4c6d7;
+}
+.t-bench {
+	--accent: #514e80;
+	--accent-text: #3d3a6b;
+	--accent-soft: #e5e3f3;
+	--hot: #e56d67;
+	--cool: #252653;
+	--cool-2: #7f7ab0;
+	--good: #00a36c;
+	--warm: #f3a444;
+	--hl: #ffca58;
+}
 .t-tools {
 	--accent: #e76d67;
 	--accent-text: #514e80;
-	--accent-soft: #fff4e2;
+	--accent-soft: #ffebcb;
 	--hot: #e76d67;
 	--cool: #514e80;
 	--cool-2: #7f7ab0;
 	--good: #00a36c;
 	--warm: #f3a444;
 	--hl: #ffca58;
+}
+.t-uli,
+.t-bench,
+.t-tools {
 	--tattle-dark: #252653;
 	--tattle-pink: #f4c6d7;
 	--tattle-peach: #fcbfa4;
+}
+
+/*
+ * Page grounds and heading faces. Set on the root so the window, the site header and the --f-*
+ * names that derive from --f-head all follow. Each route imports its own face.
+ */
+:root:has(.page.t-betting) {
+	--bg: #edf2f4;
+	--f-head: 'Public Sans Variable', var(--f-sys);
+}
+:root:has(.page.t-europe) {
+	--bg: #f1faee;
+	--f-head: 'IBM Plex Sans Variable', var(--f-sys);
+}
+:root:has(.page.t-tv) {
+	--bg: #f1f5fa;
+	--f-head: 'Archivo Variable', var(--f-sys);
+}
+:root:has(.page.t-info) {
+	--bg: #edf6f9;
+	--f-head: 'Source Sans 3 Variable', var(--f-sys);
+}
+:root:has(.page.t-health) {
+	--bg: #f4f1de;
+	--f-head: 'Nunito Sans Variable', var(--f-sys);
+}
+:root:has(.page.t-uli) {
+	--bg: #fbf1f5;
+	--f-head: 'Work Sans Variable', var(--f-sys);
+}
+:root:has(.page.t-bench) {
+	--bg: #f3f2f9;
+	--f-head: 'Figtree Variable', var(--f-sys);
+}
+:root:has(.page.t-tools) {
+	--bg: #fff7ea;
+	--f-head: 'DM Sans Variable', var(--f-sys);
 }
 
 *,
@@ -286,6 +383,51 @@ mark,
 	color: inherit;
 	padding: 0 0.15em;
 	border-radius: 2px;
+}
+
+/*
+ * Highlighter for key words in prose, after Diagram Chasing: a bold chip in the colour of the
+ * series it names. The modifier picks the role, so a word and its bars share a colour.
+ *   <span class="highlight hot">men</span>
+ */
+.highlight {
+	--c: var(--accent);
+	font-weight: 700;
+	padding: 1px 7px;
+	border-radius: 4px;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	background: color-mix(in oklab, var(--c) 30%, white);
+	color: color-mix(in oklab, var(--c) 42%, black);
+}
+.highlight.hot {
+	--c: var(--hot);
+}
+.highlight.cool {
+	--c: var(--cool);
+}
+.highlight.cool-2 {
+	--c: var(--cool-2);
+}
+.highlight.good {
+	--c: var(--good);
+}
+.highlight.warm {
+	--c: var(--warm);
+}
+.highlight.men {
+	--c: var(--men);
+}
+.highlight.women {
+	--c: var(--women);
+}
+.highlight.ink {
+	--c: var(--ink-3);
+}
+/* Solid chips, for dark roles where a tint would be grey: light text on the colour itself. */
+.highlight.solid {
+	background: var(--c);
+	color: #fff;
 }
 
 /* ---------------------------------------------------------------- story layout */

@@ -9,7 +9,7 @@
 	import UserRound from '@lucide/svelte/icons/user-round';
 	import ClipboardPaste from '@lucide/svelte/icons/clipboard-paste';
 	import info from '#lib/data/info.json';
-	import { intentEmoji } from './intents.ts';
+	import { intentIcon } from './intents.ts';
 
 	const med = (k: string) => info.routing.find((r) => r.intent === k)!.median;
 	const chat = ['Personal advice', 'Make me a thing', 'How-to', 'Concept'].map((k) => ({
@@ -31,8 +31,11 @@
 		<p class="lbl ui">Sent to ChatGPT by the median person</p>
 		<ul>
 			{#each chat as c (c.k)}
+				{@const I = intentIcon(c.k)}
 				<li>
-					<span class="e" aria-hidden="true">{intentEmoji(c.k)}</span>
+					<span class="e">
+						{#if I}<I class="icon" aria-hidden="true" />{/if}
+					</span>
 					<span class="k ui">{c.k}</span>
 					<span class="bar"><i style:width={pct(c.v)}></i></span>
 					<b class="ui">{pct(c.v)}</b>
@@ -78,8 +81,11 @@
 		<p class="lbl ui">Kept on Google by the median person</p>
 		<ul>
 			{#each search as c (c.k)}
+				{@const I = intentIcon(c.k)}
 				<li>
-					<span class="e" aria-hidden="true">{intentEmoji(c.k)}</span>
+					<span class="e">
+						{#if I}<I class="icon" aria-hidden="true" />{/if}
+					</span>
 					<span class="k ui">{c.k}</span>
 					<span class="bar"><i style:width={pct(c.v)}></i></span>
 					<b class="ui">{pct(c.v)}</b>
@@ -187,6 +193,10 @@
 	}
 	.search .bar i {
 		background: var(--warm);
+	}
+	.e {
+		display: inline-flex;
+		color: var(--accent);
 	}
 	li b {
 		font-size: 0.82rem;

@@ -7,7 +7,8 @@
 	const nav = [
 		{ href: '#harm', label: 'Platforms and harm' },
 		{ href: '#safety', label: 'Human–AI safety' },
-		{ href: '#tools', label: 'Tools' }
+		{ href: '#tools', label: 'Tools' },
+		{ href: '#pubs', label: 'Publications' }
 	];
 </script>
 

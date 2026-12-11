@@ -15,7 +15,7 @@
 
 <svelte:head>
 	<link rel="icon" href={media('favicon.svg')} type="image/svg+xml" />
-	<meta name="theme-color" content="#ffffff" />
+	<meta name="theme-color" content="#f4f4f4" />
 	<meta name="author" content="Aatman Vaidya" />
 </svelte:head>
 

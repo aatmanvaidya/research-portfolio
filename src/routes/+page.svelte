@@ -1,42 +1,40 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
-	import Dices from '@lucide/svelte/icons/dices';
-	import EyeOff from '@lucide/svelte/icons/eye-off';
-	import FileText from '@lucide/svelte/icons/file-text';
-	import HeartPulse from '@lucide/svelte/icons/heart-pulse';
-	import Languages from '@lucide/svelte/icons/languages';
-	import Megaphone from '@lucide/svelte/icons/megaphone';
-	import MessageSquareWarning from '@lucide/svelte/icons/message-square-warning';
-	import ScanSearch from '@lucide/svelte/icons/scan-search';
-	import Search from '@lucide/svelte/icons/search';
-	import ShieldCheck from '@lucide/svelte/icons/shield-check';
-	import Smartphone from '@lucide/svelte/icons/smartphone';
-	import Tags from '@lucide/svelte/icons/tags';
-	import Tv from '@lucide/svelte/icons/tv';
-	import Wrench from '@lucide/svelte/icons/wrench';
 	import Bot from '@lucide/svelte/icons/bot';
+	import FileText from '@lucide/svelte/icons/file-text';
 	import Radar from '@lucide/svelte/icons/radar';
+	import Wrench from '@lucide/svelte/icons/wrench';
 	import BrandIcon from '#lib/components/BrandIcon.svelte';
 	import Stamp from '#lib/components/Stamp.svelte';
 	import { link, media } from '#lib/paths.ts';
-	import { coverage, directions, person } from '#lib/site.ts';
+	import { coverage, directions, person, publications } from '#lib/site.ts';
+	import Thumb, { type Art } from './Thumb.svelte';
 
-	const icons: Record<string, Component> = {
-		betting: Dices,
-		india: Smartphone,
-		europe: Megaphone,
-		tv: Tv,
-		uliDataset: Tags,
-		health: HeartPulse,
-		info: Search,
-		benchmark: ShieldCheck,
-		uli: EyeOff,
-		feluda: ScanSearch,
-		tipline: MessageSquareWarning
-	};
 	const dirIcons: Record<string, Component> = { harm: Radar, safety: Bot, tools: Wrench };
 	const sub: Record<string, string> = { india: 'India', europe: 'EU & UK', tv: 'US' };
+
+	/** A picture from the project, or a drawn tile (Thumb.svelte) where there is none. */
+	const thumbs: Record<string, string | Art> = {
+		betting: 'overview',
+		india: 'betting/india/assets/ads/aviator_97.webp',
+		europe: 'media/europe/1086090937061311.webp',
+		tv: 'media/tv/CNNW_20261016_130000_CNN_News_Central_002820.webp',
+		uliDataset: 'media/tools/uli-quilt.webp',
+		health: 'health',
+		info: 'info',
+		benchmark: 'media/tools/mlcommons-casestudy.webp',
+		indic: 'indic',
+		uli: 'media/tools/uli-machine.webp',
+		feluda: 'feluda',
+		tipline: 'media/tools/dau-illustration.webp'
+	};
+	const isArt = (t: string): t is Art => !t.includes('/');
+
+	/** Authors with this site's author set in bold. */
+	const me = 'Aatman Vaidya';
+	const authorParts = (a: string) =>
+		a.split(me).flatMap((part, i) => (i === 0 ? [part] : [me, part]));
 </script>
 
 <svelte:head>
@@ -48,21 +46,27 @@
 </svelte:head>
 
 <section class="intro">
-	<h1>{person.name}</h1>
-	<p class="lead">
-		I study how online platforms and AI chatbots mediate harm. I combine large-scale data-driven
-		methods with human-centred studies to analyse how harms, from online abuse to AI-mediated risks,
-		are perpetuated and experienced by people.
-	</p>
-	<p class="how">
-		This portfolio shows that work in detail. Each project below opens into a data story with its
-		figures, examples and methods.
-	</p>
-	<p class="links ui">
-		<a href={person.links.cv}><FileText class="icon" aria-hidden="true" />CV</a>
-		<a href={person.links.scholar}><BrandIcon name="scholar" />Google Scholar</a>
-		<a href={person.links.github}><BrandIcon name="github" />GitHub</a>
-	</p>
+	<div class="words">
+		<h1>{person.name}</h1>
+		<p class="aim">
+			I work towards online and AI infrastructures that are reliable, resilient and convivial,
+			grounded in human agency, safety and dignity.
+		</p>
+		<p class="lead">
+			I study how online platforms and AI chatbots mediate harm. I combine large-scale data-driven
+			methods with human-centred studies to analyse how harms, from online abuse to AI-mediated
+			risks, are perpetuated and experienced by people.
+		</p>
+		<p class="how">
+			This portfolio shows that work in detail. Each project below opens into a data story with its
+			figures, examples and methods.
+		</p>
+		<p class="links ui">
+			<a href={person.links.cv}><FileText class="icon" aria-hidden="true" />CV</a>
+			<a href={person.links.scholar}><BrandIcon name="scholar" />Google Scholar</a>
+			<a href={person.links.github}><BrandIcon name="github" />GitHub</a>
+		</p>
+	</div>
 </section>
 
 <section class="matrix" aria-label="Research directions">
@@ -72,25 +76,28 @@
 			<header>
 				<span class="n ui"><DIcon class="icon" aria-hidden="true" />0{i + 1}</span>
 				<h2>{d.title}</h2>
-				<p>{d.blurb}</p>
 			</header>
 			<ul>
 				{#each d.entries as e (e.key)}
-					{@const EIcon = icons[e.key] ?? Languages}
-					<li class:sub={e.sub}>
+					{@const t = thumbs[e.key]}
+					<li class={e.theme} class:sub={e.sub}>
 						<a href={link(e.href)}>
-							<span class="t">
-								<EIcon class="icon" aria-hidden="true" />
-								<span>
-									{#if e.sub}<span class="place ui">{sub[e.key]}</span>{/if}{e.title}
+							<span class="thumb">
+								{#if t && isArt(t)}
+									<Thumb kind={t} />
+								{:else if t}
+									<img src={media(t)} alt="" loading="lazy" />
+								{/if}
+							</span>
+							<span class="body">
+								{#if e.sub}<span class="place ui">{sub[e.key]}</span>{/if}
+								<span class="t">{e.title}</span>
+								<span class="meta ui">
+									<span class="venue">{e.venue}</span>
+									{#if e.award}<Stamp tone="award" size="sm">{e.award}</Stamp>{/if}
 								</span>
 							</span>
-							<span class="c">{e.claim}</span>
-							<span class="meta ui">
-								<span class="venue">{e.venue}</span>
-								{#if e.award}<Stamp tone="award" size="sm">{e.award}</Stamp>{/if}
-								<ArrowRight class="icon go" aria-hidden="true" />
-							</span>
+							<ArrowRight class="icon go" aria-hidden="true" />
 						</a>
 					</li>
 				{/each}
@@ -99,45 +106,90 @@
 	{/each}
 </section>
 
-<section class="coverage" aria-labelledby="cov-h">
-	<div class="inner">
-		<h2 id="cov-h" class="ui">Work mentions and media coverage</h2>
-		<p>My work has been covered by:</p>
-		<ul>
-			{#each coverage as c (c.href)}
-				<li>
-					<a href={c.href} title="{c.outlet}: {c.title} ({c.date})">
+<section class="band" aria-labelledby="cov-h">
+	<h2 id="cov-h" class="label ui">Work mentions and media coverage</h2>
+	<ul class="coverage">
+		{#each coverage as c (c.href)}
+			<li>
+				<a href={c.href} title="{c.outlet}: {c.title} ({c.date})">
+					{#if c.logo}
 						<img src={media(c.logo)} alt={c.outlet} height="28" />
-						<span class="ct">{c.title}</span>
-						<span class="cd ui">{c.date}</span>
-					</a>
-				</li>
-			{/each}
-		</ul>
-	</div>
+					{:else}
+						<span class="wordmark ui">{c.outlet}</span>
+					{/if}
+					<span class="ct">{c.title}</span>
+					<span class="cd ui">{c.date}</span>
+				</a>
+			</li>
+		{/each}
+	</ul>
+</section>
+
+<section class="band" id="pubs" aria-labelledby="pub-h">
+	<h2 id="pub-h" class="label ui">Publications</h2>
+	<ol class="pubs">
+		{#each publications as p (p.title)}
+			<li>
+				<p class="pt">
+					{#if p.href}<a href={p.href}>{p.title}</a>{:else}{p.title}{/if}
+				</p>
+				<p class="pa">
+					{#each authorParts(p.authors) as part, j (j)}
+						{#if part === me}<strong>{part}</strong>{:else}{part}{/if}
+					{/each}
+				</p>
+				<p class="pv ui">
+					<span class="venue">{p.venue}</span>
+					{#if p.award}<Stamp tone="award" size="sm">{p.award}</Stamp>{/if}
+					{#if p.story}
+						<a class="story" href={link(p.story)}>
+							Data story <ArrowRight class="icon" aria-hidden="true" />
+						</a>
+					{/if}
+				</p>
+			</li>
+		{/each}
+	</ol>
+	<p class="more ui">
+		The full list is on <a href={person.links.scholar}>Google Scholar</a>.
+	</p>
 </section>
 
 <style>
 	.intro {
 		max-width: 76rem;
 		margin: 0 auto;
-		padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 2.5rem) 1.5rem;
+		padding: clamp(1.25rem, 4vw, 3rem) clamp(1.25rem, 4vw, 2.5rem) 1.75rem;
 	}
 	h1 {
 		font-size: clamp(2.2rem, 5vw, 3.4rem);
 		font-weight: 800;
 		letter-spacing: -0.03em;
+		margin-bottom: 0.8rem;
+	}
+	.aim {
+		font-family: var(--f-head);
+		font-size: clamp(1.25rem, 2.3vw, 1.6rem);
+		font-weight: 650;
+		line-height: 1.3;
+		letter-spacing: -0.01em;
+		max-width: 40rem;
 		margin-bottom: 0.9rem;
+		text-wrap: balance;
 	}
 	.lead {
-		font-size: clamp(1.15rem, 2vw, 1.4rem);
-		line-height: 1.5;
-		max-width: 46rem;
-		margin-bottom: 0.7rem;
+		font-size: 1.1rem;
+		line-height: 1.6;
+		color: var(--ink-2);
+		max-width: 42rem;
+		margin-bottom: 0;
 	}
 	.how {
+		font-size: 1.1rem;
+		line-height: 1.6;
 		color: var(--ink-2);
-		max-width: 46rem;
+		max-width: 42rem;
+		margin: 0.8rem 0 0;
 	}
 	.links {
 		display: flex;
@@ -153,6 +205,7 @@
 		font-size: 0.95rem;
 		text-decoration: none;
 		padding: 0.45em 0.9em;
+		background: var(--card);
 		border: 1px solid var(--rule);
 		border-radius: 999px;
 	}
@@ -167,11 +220,7 @@
 		margin: 1rem auto 0;
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		border: 1px solid var(--rule);
-		border-radius: 12px;
-		background: var(--rule);
-		gap: 1px;
-		overflow: hidden;
+		gap: 1rem;
 	}
 	@media (max-width: 60rem) {
 		.matrix {
@@ -179,14 +228,17 @@
 		}
 	}
 	.dir {
-		background: var(--bg);
-		padding: 1.4rem 1.3rem 1rem;
+		background: var(--card);
+		border-radius: 14px;
+		padding: 1.2rem 1.1rem 0.8rem;
+		border-top: 5px solid var(--accent);
+		box-shadow: 0 1px 2px rgb(16 24 40 / 0.05);
 		scroll-margin-top: 1rem;
 	}
 	.dir header {
+		padding-bottom: 0.8rem;
+		margin-bottom: 0.3rem;
 		border-bottom: 1px solid var(--rule-2);
-		padding-bottom: 1rem;
-		margin-bottom: 0.4rem;
 	}
 	.n {
 		display: inline-flex;
@@ -194,143 +246,145 @@
 		gap: 0.4em;
 		font-weight: 800;
 		font-size: 0.85rem;
-		color: var(--accent);
+		color: var(--accent-text);
 		letter-spacing: 0.04em;
 	}
 	.dir h2 {
-		font-size: 1.35rem;
+		font-size: 1.3rem;
 		font-weight: 800;
-		margin: 0.4rem 0 0.5rem;
+		margin: 0.35rem 0 0;
 	}
-	.dir header p {
-		font-size: 0.95rem;
-		line-height: 1.5;
-		color: var(--ink-2);
-		margin: 0;
-	}
-	ul {
+	ul,
+	ol {
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
-	li a {
-		display: flex;
-		flex-direction: column;
-		gap: 0.3rem;
-		padding: 0.85rem 0.6rem;
-		margin: 0 -0.6rem;
-		border-radius: 8px;
+	.dir li a {
+		display: grid;
+		grid-template-columns: 3.6rem minmax(0, 1fr) auto;
+		gap: 0.8rem;
+		align-items: center;
+		padding: 0.6rem 0.5rem;
+		margin: 0 -0.5rem;
+		border-radius: 10px;
 		text-decoration: none;
 	}
-	li a:hover {
+	.dir li a:hover {
 		background: var(--accent-soft);
 		color: inherit;
 	}
-	li + li:not(.sub) {
-		border-top: 1px solid var(--rule-2);
+	.dir li.sub a {
+		grid-template-columns: 2.8rem minmax(0, 1fr) auto;
+		margin-left: 1rem;
+		padding-top: 0.45rem;
+		padding-bottom: 0.45rem;
 	}
-	li.sub a {
-		margin-left: 0.55rem;
-		padding-left: 1.1rem;
-		border-left: 2px solid color-mix(in oklab, var(--accent) 45%, white);
-		border-radius: 0 8px 8px 0;
-		padding-top: 0.55rem;
-		padding-bottom: 0.55rem;
+	.dir li.sub {
+		position: relative;
+	}
+	.dir li.sub::before {
+		content: '';
+		position: absolute;
+		left: 0.3rem;
+		top: 0;
+		bottom: 0;
+		border-left: 2px solid var(--rule);
+	}
+	.thumb {
+		display: block;
+		aspect-ratio: 1;
+		border-radius: 8px;
+		overflow: hidden;
+		background: var(--accent-soft);
+		box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+	}
+	.thumb img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+	.body {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		min-width: 0;
 	}
 	.t {
-		display: flex;
-		gap: 0.5rem;
-		align-items: baseline;
 		font-family: var(--f-head);
-		font-weight: 750;
-		font-size: 1.02rem;
+		font-weight: 700;
+		font-size: 0.98rem;
 		line-height: 1.3;
-	}
-	.t :global(.icon) {
-		color: var(--accent);
-		transform: translateY(0.12em);
+		text-wrap: pretty;
 	}
 	.sub .t {
-		font-size: 0.95rem;
+		font-size: 0.92rem;
 	}
 	.place {
-		display: inline-block;
-		font-size: 0.68rem;
+		font-size: 0.66rem;
 		font-weight: 800;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		color: var(--accent-text);
-		margin-right: 0.45em;
-		transform: translateY(-0.1em);
-	}
-	.c {
-		font-size: 0.9rem;
-		line-height: 1.5;
-		color: var(--ink-2);
-		padding-left: 1.5rem;
 	}
 	.meta {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.4rem 0.6rem;
-		padding-left: 1.5rem;
-		font-size: 0.8rem;
+		gap: 0.3rem 0.5rem;
+		font-size: 0.78rem;
 		font-weight: 600;
 		color: var(--ink-3);
 	}
-	.meta :global(.go) {
-		margin-left: auto;
+	.dir li a :global(.go) {
 		color: var(--accent);
 		opacity: 0;
 		transition: opacity 0.15s;
 	}
-	li a:hover .meta :global(.go) {
+	.dir li a:hover :global(.go),
+	.dir li a:focus-visible :global(.go) {
 		opacity: 1;
 	}
 
-	.coverage {
-		margin-top: 3rem;
-		background: var(--paper-2);
-		border-top: 1px solid var(--rule-2);
-		border-bottom: 1px solid var(--rule-2);
+	.band {
+		max-width: 71rem;
+		width: calc(100% - 2 * clamp(1.25rem, 4vw, 2.5rem));
+		margin: 3rem auto 0;
+		scroll-margin-top: 1rem;
 	}
-	.coverage .inner {
-		max-width: 76rem;
-		margin: 0 auto;
-		padding: 1.8rem clamp(1.25rem, 4vw, 2.5rem) 2rem;
-	}
-	.coverage h2 {
+	.label {
 		font-size: 0.8rem;
 		font-weight: 800;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
 		color: var(--ink-3);
-		margin-bottom: 0.4rem;
+		margin-bottom: 0.9rem;
 	}
-	.coverage p {
-		margin: 0 0 1rem;
-		color: var(--ink-2);
-	}
-	.coverage ul {
+	.coverage {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: 1rem;
 	}
-	@media (max-width: 48rem) {
-		.coverage ul {
+	@media (max-width: 60rem) {
+		.coverage {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 34rem) {
+		.coverage {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 	.coverage a {
 		display: flex;
 		flex-direction: column;
-		gap: 0.55rem;
+		gap: 0.6rem;
 		height: 100%;
 		padding: 1rem 1.1rem;
-		background: var(--bg);
+		background: var(--card);
 		border: 1px solid var(--rule-2);
-		border-radius: 10px;
+		border-radius: 12px;
 		text-decoration: none;
 	}
 	.coverage a:hover {
@@ -344,8 +398,18 @@
 		object-fit: contain;
 		object-position: left center;
 	}
+	.wordmark {
+		display: flex;
+		align-items: center;
+		min-height: 28px;
+		font-weight: 800;
+		font-size: 0.92rem;
+		line-height: 1.15;
+		letter-spacing: -0.01em;
+		color: #202c53;
+	}
 	.ct {
-		font-size: 0.9rem;
+		font-size: 0.92rem;
 		line-height: 1.45;
 		color: var(--ink-2);
 	}
@@ -354,5 +418,69 @@
 		font-weight: 650;
 		color: var(--ink-3);
 		margin-top: auto;
+	}
+
+	.pubs {
+		background: var(--card);
+		border-radius: 14px;
+		padding: 0.4rem 1.3rem;
+	}
+	.pubs li {
+		padding: 1rem 0;
+	}
+	.pubs li + li {
+		border-top: 1px solid var(--rule-2);
+	}
+	.pubs p {
+		margin: 0;
+	}
+	.pt {
+		font-family: var(--f-head);
+		font-weight: 700;
+		font-size: 1.05rem;
+		line-height: 1.35;
+		margin-bottom: 0.2rem !important;
+	}
+	.pt a {
+		text-decoration-color: var(--rule);
+	}
+	.pt a:hover {
+		text-decoration-color: currentColor;
+		color: var(--ink);
+	}
+	.pa {
+		font-size: 0.95rem;
+		line-height: 1.5;
+		color: var(--ink-2);
+	}
+	.pa strong {
+		color: var(--ink);
+	}
+	.pv {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.35rem 0.6rem;
+		margin-top: 0.4rem !important;
+		font-size: 0.85rem;
+		font-weight: 600;
+		color: var(--ink-3);
+	}
+	.story {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3em;
+		margin-left: auto;
+		font-weight: 700;
+		color: var(--ink);
+		text-decoration: none;
+	}
+	.story:hover {
+		text-decoration: underline;
+	}
+	.more {
+		margin: 0.8rem 0 0;
+		font-size: 0.88rem;
+		color: var(--ink-3);
 	}
 </style>

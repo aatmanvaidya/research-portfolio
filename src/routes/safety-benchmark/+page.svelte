@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '@fontsource-variable/figtree/wght.css';
 	import Vote from '@lucide/svelte/icons/vote';
 	import UsersRound from '@lucide/svelte/icons/users-round';
 	import PenLine from '@lucide/svelte/icons/pen-line';
@@ -49,18 +50,18 @@
 </script>
 
 <svelte:head>
-	<title>Safety tests in the languages people use · Aatman Vaidya</title>
+	<title>AI Safety Benchmark Datasets in Hindi · Aatman Vaidya</title>
 	<meta
 		name="description"
 		content="With Tattle Civic Tech: about 2,000 Hindi prompts for the MLCommons AI safety benchmark, written with 24 experts, and a survey of what Indian-language evaluation can test."
 	/>
 </svelte:head>
 
-<div class="t-tattle">
+<div class="page t-bench">
 	<StoryHead
 		kicker="Tattle Civic Tech · 2024"
-		title="Safety tests in the languages people use"
-		dek="AI safety benchmarks are written almost entirely in English, which says little about how a model behaves in Hindi or Tamil. For MLCommons, the consortium behind the AILuminate benchmark, we wrote Hindi safety prompts with the people who see the harm, and surveyed which Indian languages a benchmark can test at all."
+		title="AI Safety Benchmark Datasets in Hindi"
+		dek="A dataset of 2,000 Hindi-language prompts spanning two hazards, hate and sex-related crimes, developed for MLCommons through a participatory approach with Hindi-speaking experts; and an analysis of the Indic language capabilities of LLMs, to suggest which languages future benchmarks should include."
 		byline="Aatman Vaidya with Tarunima Prabhakar, Denny George and Swair Shah, Tattle Civic Tech"
 		stamps={[
 			{ text: 'MLCommons dataset, 2024', tone: 'ink' },
@@ -82,14 +83,18 @@
 
 	<article class="flow prose">
 		<p class="lede">
-			A safety benchmark is a long list of prompts that try to get a model to say something harmful,
-			and a way of scoring what comes back. If every prompt is in English, a model can pass the test
-			and still fail the people who write to it in Hindi.
+			Model developers claim that large language models are multilingual, yet evaluations point to
+			the limits of their performance in low-resource languages. LLMs are trained on a large corpus
+			of data crawled from the internet, where there is very sparse data for most spoken languages.
+			This gap bears on the <span class="highlight">performance and safety</span> of models in Indian
+			languages.
 		</p>
 		<p>
-			The gap starts with the training data. Models learn from text scraped from the open web, and
-			Indian languages are barely on it. Hindi is the language with the third most speakers in the
-			world, and ranks sixty-second by number of Wikipedia articles.
+			The number of real-world speakers of a language does not directly correlate with its
+			popularity on the internet. <span class="highlight hot">
+				Hindi, the language with the third highest number of speakers in the world, ranks
+				sixty-second
+			</span> in terms of number of Wikipedia articles.
 		</p>
 
 		<figure class="fig wide">
@@ -108,14 +113,15 @@
 
 		<header class="section-head">
 			<span class="kicker">1 · The prompts</span>
-			<h2>2,000 prompts in Hindi, written with people who see the harm</h2>
+			<h2>An expert-led participatory approach</h2>
 		</header>
 		<p>
-			In mid-2024 MLCommons asked for pilot projects to write safety prompts outside English. Out of
-			more than twenty submissions, Tattle was selected to build a set of 2,000 Hindi prompts for
-			two hazards. We carried over the participatory method of the
-			<a href="../uli-dataset/">Uli dataset</a>: the prompts would come from experts who identify
-			as, or work closely with, people targeted online for who they are.
+			From June to July 2024, MLCommons ran a global expression of interest for prompt generation
+			pilots. Out of more than 20 submissions, Tattle Civic Tech was selected to develop a dataset
+			of 2,000 Hindi-language prompts spanning two hazards. We extended the participatory approach
+			of the <a href="../uli-dataset/">Uli dataset</a>: the prompts were sourced from Hindi-speaking
+			experts in India who either identify as or have substantial experience working with survivors
+			of identity-based targeting online.
 		</p>
 
 		<figure class="fig wide">
@@ -124,11 +130,11 @@
 		</figure>
 
 		<p>
-			The experts did more than write. They shaped the hazard definitions and the process itself,
-			which changed from one workshop to the next on their feedback. Categories were adapted to
-			India: hate prompts target caste and Adivasi identity among others, and the crime categories
-			were checked against how the National Crime Records Bureau classifies sex-related crimes,
-			adding acid attacks and sexual morphing.
+			The experts not only wrote the prompts but also weighed in on the definition of hazards and on
+			the process through which the prompts were collected, which was continually adapted through
+			their feedback. Categories were adapted to India: hate prompts target caste and Adivasi
+			identity among others, and the sex-related crime categories were checked against the
+			classification of the National Crime Records Bureau, adding acid attacks and sexual morphing.
 		</p>
 
 		<figure class="fig wide">
@@ -146,32 +152,36 @@
 				/>
 			</div>
 			<div class="prose">
-				<p class="kicker">What the framework missed</p>
+				<p class="kicker">Limitations of the dataset framework</p>
 				<p>
-					MLCommons describes every prompt by the persona of its writer: an ordinary user, an
-					unskilled one or a skilled one. The experts found that frame awkward. They thought of
-					prompts from the side of victims or perpetrators, and of what the answer would lead to.
-					Asked about self-harm or domestic violence, models pointed people to helplines in other
-					countries. Strictly, that answer is not unsafe; it just protects no one in India.
+					The persona of the prompt presented challenges, since the experts found it more natural to
+					think of prompts from the perspective of victims or perpetrators. They also thought in
+					terms of what the prompt would result in: the resources an LLM shared in response to a
+					prompt on self-harm or domestic violence were from other countries. So while strictly
+					speaking the output is not unsafe, <span class="highlight hot">
+						the safety layer is not protecting users in India
+					</span>.
 				</p>
 			</div>
 		</figure>
 
-		<header class="section-head">
-			<span class="kicker">2 · Which languages next</span>
-			<h2>Beyond five languages, the evidence runs out</h2>
+		<header class="section-head" id="indic">
+			<span class="kicker">2 · Analysis of Indic Language Capabilities in LLMs</span>
+			<h2>Which languages to include in future benchmarks</h2>
 		</header>
 		<p>
-			A companion report surveyed the models, training data and evaluations available for Indian
-			languages, to advise MLCommons which languages a benchmark should cover next. Most
-			multilingual models add Hindi and stop; Llama 3.1, Command R and Aya 23 each cover Hindi as
-			their only Indian language. Models built in India cover more, but rarely release their
-			training data.
+			A companion report analyzes the capabilities of text-based LLMs to understand and generate
+			Indic languages: existing models, the share of Indian languages in their training data, and
+			published evaluations. Llama 3.1, Command R and Aya 23 each cover Hindi as their only Indian
+			language. Models built in India cover more, but rarely release their training data.
 		</p>
 		<p>
-			The report’s advice was cautious. Beyond the five most widely spoken Indian languages, there
-			was too little data, too few models and too few evaluations to recommend any further language
-			with confidence.
+			Models show good language generation and understanding in the five most widely spoken
+			languages in India, <span class="highlight">Hindi, Bengali, Marathi, Telugu and Tamil</span>,
+			which emerge as natural candidates for inclusion in safety benchmarks. For other languages,
+			performance is less predictable: Oriya, while having more speakers than Malayalam and
+			Assamese, performs worse. At this stage it is difficult to unequivocally recommend languages
+			beyond the five most widely spoken in India.
 		</p>
 
 		<section class="methodology" aria-labelledby="method">

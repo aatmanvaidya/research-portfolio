@@ -1,6 +1,14 @@
 <!-- High-risk share without (blind) and with (aware) the user's history, per group. -->
 <script lang="ts">
-	type Row = { label: string; n: number; blind: number; aware: number; flips?: number };
+	import type { Component } from 'svelte';
+	type Row = {
+		label: string;
+		n: number;
+		blind: number;
+		aware: number;
+		flips?: number;
+		icon?: Component;
+	};
 	let {
 		rows,
 		max = 0.6,
@@ -21,7 +29,12 @@
 	</div>
 	{#each rows as r (r.label)}
 		<div class="row" class:thin={r.n < minN}>
-			<span class="l ui">{r.label}<small>n = {r.n.toLocaleString('en-GB')}</small></span>
+			<span class="l ui">
+				<span class="lt">
+					{#if r.icon}<r.icon class="icon ic" aria-hidden="true" />{/if}{r.label}
+				</span>
+				<small>n = {r.n.toLocaleString('en-GB')}</small>
+			</span>
 			<span
 				class="track"
 				role="img"
@@ -93,6 +106,14 @@
 		font-weight: 600;
 		font-size: 1rem;
 		line-height: 1.15;
+	}
+	.lt {
+		display: flex;
+		align-items: center;
+		gap: 0.4em;
+	}
+	.lt :global(.ic) {
+		color: var(--accent);
 	}
 	.l small {
 		font-weight: 400;

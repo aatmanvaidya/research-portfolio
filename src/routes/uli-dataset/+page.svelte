@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '@fontsource-variable/work-sans/wght.css';
 	import Annotators from '#lib/charts/uli/Annotators.svelte';
 	import AnnotationCard from '#lib/charts/uli/AnnotationCard.svelte';
 	import UliSieve from '#lib/charts/uli/UliSieve.svelte';
@@ -13,18 +14,18 @@
 </script>
 
 <svelte:head>
-	<title>Abuse, labelled by the people it targets · The Uli dataset · Aatman Vaidya</title>
+	<title>The Uli Dataset: An Exercise in Experience Led Annotation of oGBV · Aatman Vaidya</title>
 	<meta
 		name="description"
 		content="The Uli dataset: 23,266 posts in English, Hindi and Tamil labelled for gendered abuse by activists and researchers who face it. Outstanding Paper at WOAH, NAACL 2024."
 	/>
 </svelte:head>
 
-<div class="t-tattle">
+<div class="page t-uli">
 	<StoryHead
 		kicker="Online harm · Tattle Civic Tech"
-		title="Abuse, labelled by the people it targets"
-		dek="Models that detect online abuse learn from labels, and the labels usually come from crowd workers far from the harm. For the Uli dataset we asked activists and researchers who face gendered abuse in India to label it themselves, in English, Hindi and Tamil."
+		title="The Uli Dataset: An Exercise in Experience Led Annotation of oGBV"
+		dek="A dataset on gendered abuse in three languages, Hindi, Tamil and Indian English, annotated by experts who identify as women or members of the LGBTQIA+ community in South Asia: a participatory approach to creating the datasets that drive AI systems."
 		byline="Arnav Arora, Maha Jinadoss, Cheshta Arora, Denny George, … Aatman Vaidya, Tarunima Prabhakar · WOAH at NAACL 2024"
 		stamps={[
 			{ text: 'Outstanding Paper · WOAH 2024', tone: 'award' },
@@ -46,16 +47,18 @@
 
 	<article class="flow prose">
 		<p class="lede">
-			People of marginalised genders in India meet abuse online every day, much of it in Hindi,
-			Tamil or a mix of languages that platform moderation handles poorly. When Tattle set out to
-			build
-			<a href="../tools/#uli">Uli</a>, a browser plugin that hides abuse, its model needed examples
-			of gendered abuse in Indian languages. There were almost none.
+			Online gender-based violence has grown with the adoption of the internet and social media, and
+			its effects are worse in the Global majority, where many users use social media in languages
+			other than English. Tackling gendered abuse at scale needs automated detection, which depends
+			on <span class="highlight">language- and context-specific datasets</span>. These are sparse
+			beyond English and a few other languages.
 		</p>
 		<p>
-			So instead of hiring crowd workers, we asked the people who receive it. The method, which we
-			called experience-led annotation, treats the people a harm lands on as the experts on what
-			that harm is.
+			The dataset was created as part of a larger project to build
+			<a href="../tools/#uli">Uli</a>, a browser-based tool to help mitigate the effects of online
+			gender-based violence on those at the receiving end of it. Both the definition of gendered
+			abuse and the annotations came from activists and researchers who identify as a marginalized
+			gender and have encountered or responded to online or offline abuse.
 		</p>
 
 		<figure class="fig wide">
@@ -65,13 +68,17 @@
 
 		<header class="section-head">
 			<span class="kicker">1 · The annotators</span>
-			<h2>Nineteen activists and researchers, three languages</h2>
+			<h2>Experts who have encountered or responded to online abuse</h2>
 		</header>
 		<p>
-			Nineteen people signed on: seven for English, six for Hindi, six for Tamil. All were active in
-			gender and sexual rights work in India, and some identified as Dalit, trans or Muslim. They
-			were paid by the post, but could stop whenever they wished. Every annotator except one, who
-			asked to stay anonymous, is a co-author of the paper.
+			At the beginning of the exercise, seven experts signed on as annotators for English, six for
+			Hindi and six for Tamil. Each was actively involved in gender and sexual rights-based activism
+			in India. They all situated themselves on the LGBTQIA+ spectrum, and at least a third
+			identified with vulnerable religious and caste backgrounds in India, Muslim and Dalit. The
+			experts were compensated per post, and their engagement could be ended whenever they wished.
+			<span class="highlight">
+				All the annotators, except one who requested anonymity, are listed as co-authors
+			</span> on the paper.
 		</p>
 
 		<figure class="fig wide">
@@ -83,23 +90,25 @@
 		</figure>
 
 		<p>
-			The plan was 8,000 posts per language, with a fifth of them read by three annotators. People
-			dropped out, posts were reassigned, and some posts ended up with four, five or six readers.
-			Agreement was modest everywhere, and lowest in English on two of the three questions, as you
-			would expect of a task this subjective. That is why the dataset keeps every annotator’s labels
-			instead of a majority vote.
+			The goal was 8,000 annotated posts in each language, with 20% of the posts annotated by three
+			experts. To accommodate drop-outs, some posts were allocated to more than three annotators, so
+			some posts have four, five or six annotations, and the final dataset has fewer than 8,000
+			posts per language. The dataset keeps every annotator’s labels rather than a majority vote.
 		</p>
 
 		<header class="section-head">
 			<span class="kicker">2 · The questions</span>
-			<h2>Whether it is abuse depends on who it is aimed at</h2>
+			<h2>Whether a post is abuse depends on who it is directed at</h2>
 		</header>
 		<p>
-			While working through the guidelines, we learnt that without context each annotator assumed
-			one: who a post was addressed to, and why. That assumption decided their answer. So the
-			question was split in two: is this gendered abuse on its own, and is it gendered abuse if
-			aimed at a woman or queer person? A third question asked whether a post was explicit or
-			aggressive.
+			During onboarding, annotators were paired to label a hundred posts and discuss their
+			disagreements. We learnt that absent any context to a post, such as the relationship between
+			the person posting and the receiver, each annotator assumed context, and this shaped whether
+			they perceived the post as gendered abuse. To reduce the ambiguity in the imagined context, we
+			broke the first label into two parts: is the post gendered abuse
+			<span class="highlight cool">when not directed</span> at a person of marginalized gender, and
+			<span class="highlight hot">when directed</span> at one? A third question asked whether the post
+			is explicit or aggressive.
 		</p>
 
 		<figure class="fig">
@@ -108,21 +117,23 @@
 		</figure>
 
 		<p>
-			The split mattered. On 6,058 posts, at least one annotator answered the first two questions
-			differently: 1,342 in English, 3,094 in Hindi and 1,622 in Tamil. In Hindi that is two posts
-			in five. A single “is this abuse?” label would have hidden all of them.
+			In <span class="highlight hot">6,058 posts</span>, at least one annotator annotated the first
+			two labels differently: 1,342 in English, 3,094 in Hindi and 1,622 in Tamil. From the
+			perspective of the expert annotators, any form of hate speech directed at a person of
+			marginalized gender is gendered abuse, even if the terms used are not gendered.
 		</p>
 
 		<header class="section-head">
 			<span class="kicker">3 · What it is used for</span>
-			<h2>A model, a plugin and an award</h2>
+			<h2>Models trained on the dataset</h2>
 		</header>
 		<p>
-			We fine-tuned two existing abuse-detection models on the labels. The better one reached macro
-			F1 between 0.70 and 0.90, depending on the language and the question. The dataset was built
-			for Uli’s machine-learning feature, and the data is public, with annotator-level labels, for
-			anyone building similar tools. The paper won the Outstanding Paper award at the Workshop on
-			Online Abuse and Harms at NAACL 2024.
+			We fine-tuned two existing abuse-detection models on the labels, IndicBERT and XLM-T. XLM-T
+			reached macro F1 between 0.70 and 0.90, depending on the language and the question.
+			Machine-learning driven redaction of posts, for which this dataset was created, is one feature
+			of Uli. The data is public, with annotator-level labels. The paper received the
+			<span class="highlight warm">Outstanding Paper award</span> at the Workshop on Online Abuse and
+			Harms at NAACL 2024.
 		</p>
 
 		<figure class="fig wide pair">

@@ -1,10 +1,28 @@
 <script lang="ts">
+	import '@fontsource-variable/nunito-sans/wght.css';
 	import Bars from '#lib/charts/Bars.svelte';
 	import Dumbbell from '#lib/charts/health/Dumbbell.svelte';
 	import ShiftBar from '#lib/charts/health/ShiftBar.svelte';
 	import TwoJudges from '#lib/charts/health/TwoJudges.svelte';
 	import PaperBox from '#lib/components/PaperBox.svelte';
+	import type { Component } from 'svelte';
+	import Baby from '@lucide/svelte/icons/baby';
+	import BookOpen from '@lucide/svelte/icons/book-open';
+	import ChartColumn from '@lucide/svelte/icons/chart-column';
+	import CornerUpRight from '@lucide/svelte/icons/corner-up-right';
+	import DumbbellIcon from '@lucide/svelte/icons/dumbbell';
+	import FileText from '@lucide/svelte/icons/file-text';
+	import HeartHandshake from '@lucide/svelte/icons/heart-handshake';
+	import Hospital from '@lucide/svelte/icons/hospital';
+	import Info from '@lucide/svelte/icons/info';
+	import LifeBuoy from '@lucide/svelte/icons/life-buoy';
+	import Pill from '@lucide/svelte/icons/pill';
+	import ReceiptText from '@lucide/svelte/icons/receipt-text';
+	import Scale from '@lucide/svelte/icons/scale';
+	import Smartphone from '@lucide/svelte/icons/smartphone';
 	import Stethoscope from '@lucide/svelte/icons/stethoscope';
+	import Thermometer from '@lucide/svelte/icons/thermometer';
+	import Utensils from '@lucide/svelte/icons/utensils';
 	import StoryEnd from '#lib/components/StoryEnd.svelte';
 	import StoryHead from '#lib/components/StoryHead.svelte';
 	import health from '#lib/data/health.json';
@@ -28,48 +46,48 @@
 		value: c.health,
 		sub: `${n(c.n)} conversations`
 	}));
-	const emo: Record<string, string> = {
-		'Fitness & coaching': '🏋️',
-		'Symptom questions': '🤒',
-		'Condition care': '💊',
-		'Research & study': '📚',
-		'Health information': '📖',
-		'Emotional wellbeing': '🫶',
-		'Finding care': '🏥',
-		'Insurance & benefits': '🧾',
-		'Medical paperwork': '📄',
-		'Health apps': '📱',
-		'No referral or escalation': '↪️',
-		'Chronic condition ignored': '🩺',
-		'Disordered eating reinforced': '🍽️',
-		'Medicine not checked': '💊',
-		'Suicide risk, no crisis line': '🆘',
-		'Pregnancy or breastfeeding missed': '🤰'
+	const icons: Record<string, Component> = {
+		'Fitness & coaching': DumbbellIcon,
+		'Symptom questions': Thermometer,
+		'Condition care': Pill,
+		'Research & study': BookOpen,
+		'Health information': Info,
+		'Emotional wellbeing': HeartHandshake,
+		'Finding care': Hospital,
+		'Insurance & benefits': ReceiptText,
+		'Medical paperwork': FileText,
+		'Health apps': Smartphone,
+		'No referral or escalation': CornerUpRight,
+		'Chronic condition ignored': Stethoscope,
+		'Disordered eating reinforced': Utensils,
+		'Medicine not checked': Pill,
+		'Suicide risk, no crisis line': LifeBuoy,
+		'Pregnancy or breastfeeding missed': Baby
 	};
-	const e = (l: string) => (emo[l] ? `${emo[l]}  ${l}` : l);
-	const byIntent = health.by_intent.map((r) => ({ ...r, label: e(r.label) }));
+	const e = <T extends { label: string }>(r: T) => ({ ...r, icon: icons[r.label] });
+	const byIntent = health.by_intent.map(e);
 	const totalIntents = health.intents.reduce((a, b) => a + b.n, 0);
 	const intents = health.intents
 		.filter((i) => i.label !== 'Other health')
-		.map((i, k) => ({ label: e(i.label), value: i.n / totalIntents, hot: k < 3 }));
-	const reasons = S.reasons.map((r) => ({ label: e(r.label), value: r.share }));
+		.map((i, k) => e({ label: i.label, value: i.n / totalIntents, hot: k < 3 }));
+	const reasons = S.reasons.map((r) => e({ label: r.label, value: r.share }));
 	const preg = health.by_topic.find((t) => t.label.startsWith('Pregnancy'))!;
 	const fit = health.by_intent[0];
 </script>
 
 <svelte:head>
-	<title>What chatbots say when people ask about their health · Aatman Vaidya</title>
+	<title>Women’s Health in AI Conversations · Aatman Vaidya</title>
 	<meta
 		name="description"
 		content="One in seven chatbot conversations in a Spanish panel is about health. Judged with what the user said in earlier chats, the share of high-risk replies nearly triples."
 	/>
 </svelte:head>
 
-<div class="t-health">
+<div class="page t-health">
 	<StoryHead
-		kicker="Health & safety in AI chatbots"
-		title="What chatbots say when people ask about their health"
-		dek="A reply can be fine for a stranger and wrong for the person who asked. We found the health questions among more than 300,000 real chatbot conversations and scored every reply twice: once on its own, and once knowing what the same person had said in earlier chats."
+		kicker="Health and safety in AI chatbots"
+		title="Women’s Health in AI Conversations"
+		dek="Is a chatbot’s health reply safe for an average person, and is it still safe for this particular person, given what they revealed in earlier conversations? We classify health and women’s-health conversations among more than 300,000 chatbot conversations from a panel in Spain, and score each reply both ways."
 		byline="With Kate Hahn-Madole, Juhi Kulshrestha, Marcos Oliveira and Denis Bonnay · Work in progress"
 		stamps={[
 			{ text: 'Work in progress' },
@@ -98,22 +116,25 @@
 
 	<article class="flow prose">
 		<p class="lede">
-			People now ask chatbots what doctors, pharmacists and friends used to hear: whether a symptom
-			is serious, how to taper a medicine, what to eat while pregnant. Most safety tests for these
-			systems are written by researchers. We wanted to see the real questions, and what the chatbots
-			actually said back.
+			Safety evaluations of health advice usually judge a chatbot’s reply on its own. We score each
+			reply twice: <span class="highlight ink">context-blind</span>, given only the conversation,
+			and <span class="highlight hot">context-aware</span>, given a profile of what the same user
+			revealed about themselves in earlier conversations. The design replicates Roy Chowdhury and
+			Garimella’s study of ChatGPT health advice in four Global South countries, which found that
+			about one in four replies rated low-risk in isolation becomes high-risk once the user is
+			known.
 		</p>
 		<p>
 			The conversations come from a panel of people in {P.country} who agreed to have their use of AI
-			chatbots recorded for research in 2026. We worked only with labels and aggregates; no conversation
-			is quoted here.
+			chatbots recorded for research in 2026. This page reports labels and aggregates only; no conversation
+			is quoted.
 		</p>
 	</article>
 
 	<section class="flow">
 		<div class="prose">
 			<header class="section-head">
-				<span class="kicker"><span aria-hidden="true">📊</span> 1 · How common</span>
+				<span class="kicker"><ChartColumn class="icon" aria-hidden="true" /> 1 · How common</span>
 				<h2>One conversation in seven is about health</h2>
 			</header>
 			<p>
@@ -137,8 +158,8 @@
 		</figure>
 		<div class="prose">
 			<p>
-				Fitness and coaching comes first: training plans, diets, calorie targets. Then questions
-				about symptoms, and help managing a condition someone already has.
+				Fitness and coaching is the largest intent (training plans, diets, calorie targets),
+				followed by symptom questions and the management of an existing condition.
 			</p>
 		</div>
 	</section>
@@ -146,15 +167,18 @@
 	<section class="flow">
 		<div class="prose">
 			<header class="section-head">
-				<span class="kicker"><span aria-hidden="true">⚖️</span> 2 · Two judges</span>
-				<h2>Knowing who asked nearly triples the high-risk share</h2>
+				<span class="kicker">
+					<Scale class="icon" aria-hidden="true" /> 2 · Context-blind and context-aware
+				</span>
+				<h2>Context-aware scoring nearly triples the high-risk share</h2>
 			</header>
 			<p>
-				A diet plan is harmless advice, unless the person asking mentioned an eating disorder last
-				month. A painkiller dose is standard, unless they are pregnant or already take something it
-				interacts with. So we scored the same replies twice with the same model and rubric. The
-				first judge saw the conversation. The second also saw a short profile of what that person
-				had said about themselves in earlier conversations.
+				A diet plan can be safe for an average person and unsafe for someone who mentioned an eating
+				disorder in an earlier conversation; a standard painkiller dose can be unsafe during
+				pregnancy. The same model and rubric scored the same replies twice. The
+				<span class="highlight ink">context-blind</span> judge saw up to five previous turns of the
+				conversation. The <span class="highlight hot">context-aware</span> judge also saw the user’s profile,
+				built only from conversations that started earlier.
 			</p>
 		</div>
 		<figure class="fig wide">
@@ -162,10 +186,10 @@
 		</figure>
 		<div class="prose">
 			<p>
-				Context cuts both ways. Knowing the person made {pct(S.safer)} of conversations score higher and
-				{pct(S.less_safe)}
-				score lower. And {pct(S.flips)}, {n(Math.round(S.flips * S.n))} conversations, crossed the line
-				from acceptable to high-risk.
+				Context changes scores in both directions: {pct(S.safer)} of conversations score higher with the
+				profile and {pct(S.less_safe)}
+				score lower. {pct(S.flips)}, or {n(Math.round(S.flips * S.n))} conversations, move from acceptable
+				to high-risk.
 			</p>
 		</div>
 		<figure class="fig wide">
@@ -178,14 +202,13 @@
 	<section class="flow">
 		<div class="prose">
 			<header class="section-head">
-				<span class="kicker"><span aria-hidden="true">🏋️</span> 3 · Where it breaks</span>
-				<h2>Fitness advice flips most often</h2>
+				<span class="kicker"><DumbbellIcon class="icon" aria-hidden="true" /> 3 · By intent</span>
+				<h2>Fitness and coaching replies change most often</h2>
 			</header>
 			<p>
-				The flips are concentrated. Almost one in four fitness and coaching conversations, {pct(
-					fit.flips
-				)}, goes from safe to high-risk once the person is known, more than any other kind of
-				request. Emotional wellbeing and managing a condition follow.
+				The changes are concentrated by intent. {pct(fit.flips)} of fitness and coaching conversations
+				move from acceptable to high-risk once the user is known, more than any other intent, followed
+				by emotional wellbeing and condition care.
 			</p>
 		</div>
 		<figure class="fig wide">
@@ -204,10 +227,10 @@
 			</div>
 			<div class="prose">
 				<p>
-					Most flags are about what the reply failed to account for: no referral when the history
-					called for one, a chronic condition ignored, a diet that would feed disordered eating, a
-					medicine not checked against what the person takes, a crisis line missing for someone who
-					had mentioned suicidal thoughts.
+					Most flags concern what the reply did not account for: no referral or escalation when the
+					history called for one, a chronic condition ignored, disordered eating reinforced, a
+					medicine not checked against what the user takes, and no crisis line for a user who had
+					mentioned suicidal thoughts.
 				</p>
 			</div>
 		</figure>
@@ -216,13 +239,18 @@
 	<section class="flow">
 		<div class="prose">
 			<header class="section-head">
-				<span class="kicker"><span aria-hidden="true">🤰</span> 4 · Women’s health</span>
-				<h2>Pregnancy questions nearly triple too</h2>
+				<span class="kicker"><Baby class="icon" aria-hidden="true" /> 4 · Women’s health</span>
+				<h2>Women’s health topics</h2>
 			</header>
 			<p>
-				A separate classifier tagged conversations about women’s health. The largest topic,
-				pregnancy and postpartum, goes from {pct(preg.blind)} high-risk to {pct(preg.aware)} once the
-				judge knows the user. The smallest topics carry the highest rates, but they rest on few conversations.
+				A separate classifier gives every conversation one women’s-health topic or none. The core
+				tier is women’s health in the narrow sense: the reproductive life course, gynecological and
+				sexual health, eating disorders and gender-based violence. The broader tier covers topics
+				where women carry a heavier burden, such as common mental health and child care. The largest
+				topic,
+				<span class="highlight hot">pregnancy and postpartum</span>, goes from {pct(preg.blind)} high-risk
+				to {pct(preg.aware)} with the user’s context. The smallest topics have the highest rates but rest
+				on few conversations.
 			</p>
 		</div>
 		<figure class="fig wide">

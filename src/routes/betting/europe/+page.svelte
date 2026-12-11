@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '@fontsource-variable/ibm-plex-sans/wght.css';
 	import Library from '@lucide/svelte/icons/library-big';
 	import ScanEye from '@lucide/svelte/icons/scan-eye';
 	import Search from '@lucide/svelte/icons/search';
@@ -174,72 +175,60 @@
 </script>
 
 <svelte:head>
-	<title>The algorithm picks the audience · Gambling ads in Europe · Aatman Vaidya</title>
+	<title>Auditing Gambling Ads on Meta in the EU and the UK · Aatman Vaidya</title>
 	<meta
 		name="description"
-		content="An audit of 161,559 gambling ads on Facebook and Instagram in the EU and the UK: open targeting, yet delivery skews to men, steered by the creative; bans and age floors leak."
+		content="An audit of 127,004 gambling ads in the EU and 34,555 in the UK on Facebook and Instagram: delivery reaches mostly young men even under open targeting, steered by the creative; bans and age floors fail to protect."
 	/>
 </svelte:head>
 
-<div class="t-betting">
+<div class="page t-europe">
 	<ActNav current="europe" />
-
 	<StoryHead
 		kicker="Act two · Europe and the UK"
-		title="The algorithm picks the audience"
-		dek="European rules say whom gambling companies may target. On Facebook and Instagram, targeting only decides who is eligible; Meta’s delivery system decides who actually sees the ad. We audited 161,559 gambling ads, seen 1.43 billion times, to find out who that turns out to be."
+		title="Auditing Gambling Ads on Meta in the EU and the UK"
+		dek="European regulations restrict gambling advertising by controlling who advertisers are allowed to target. Yet on platforms like Facebook and Instagram, an advertiser’s targeting settings only determine who is eligible to see an ad, while the platform’s delivery algorithms decide who actually receives it."
 		byline="Aatman Vaidya and Kiran Garimella · Under review at ACM FAccT 2027"
 		stamps={[{ text: 'Under review' }, { text: '1.43 billion exposures', tone: 'ink' }]}
 	>
 		{#snippet art()}
-			<div class="pair">
-				<figure>
-					<Img
-						src="media/europe/1086090937061311.webp"
-						alt="Spanish tipster ad: AI for sports betting, ChatGPT plus bet365 equals money"
-						caption="BetSimple, Spain. Open to every gender and adult age. 38,579 accounts reached, 97% men, 38% aged 18–24."
-					/>
-					<figcaption>
-						<Stamp tone="neel" size="lg">97% men</Stamp>
-						<span class="ui">BetSimple · Spain</span>
-					</figcaption>
-				</figure>
-				<figure>
-					<Img
-						src="media/europe/1619772872561586.webp"
-						alt="French casino ad for a bingo evening"
-						caption="Pasino Partouche, France. Open to every gender and adult age. 46,088 accounts reached, 27% men."
-					/>
-					<figcaption>
-						<Stamp size="lg">73% women</Stamp>
-						<span class="ui">Pasino · France</span>
-					</figcaption>
-				</figure>
-				<p class="pair-note ui">Same settings on both: every gender, ages 18 to 65+</p>
-			</div>
+			<figure class="hero-ad">
+				<Img
+					src="media/europe/1086090937061311.webp"
+					alt="Spanish tipster ad: AI for sports betting, ChatGPT plus bet365 equals money"
+					caption="BetSimple, Spain. Open to every gender and adult age. 38,579 accounts reached, 97% men, 38% aged 18–24."
+				/>
+				<figcaption>
+					<Stamp tone="neel" size="lg">97% men</Stamp>
+					<span class="ui">BetSimple, Spain. Targeting open to every gender and ages 18–65+.</span>
+				</figcaption>
+			</figure>
 		{/snippet}
 	</StoryHead>
 
 	<article class="flow prose">
 		<p class="lede">
-			Both ads above ran with the same settings: every gender, every adult age. The first, from a
-			Spanish tipster channel selling “AI for sports betting”, reached 38,579 accounts, 97 percent
-			of them men. The second, a bingo night at a French casino, reached 46,088, and almost three in
-			four were women. Neither advertiser asked for that split in the settings the library shows.
+			We use Meta’s Ad Library to audit <strong>
+				127,004 gambling ads in the EU and 34,555 in the UK
+			</strong>, covering 1.43 billion exposures between April 2025 and March 2026. We find that
+			gambling ads reach mostly <span class="highlight men">young men</span> (73% in the EU and 67% in
+			the UK), even when advertisers leave targeting open to all genders and adult ages.
 		</p>
 		<p>
-			Europe regulates gambling advertising more tightly than almost anything else sold online.
-			Dutch law requires at least 95 percent of an online gambling ad’s audience to be 24 or older.
-			The UK advertising code limits paid social ads to people over 25. Italy and Belgium ban
-			gambling ads outright. Each of these rules is about targeting: whom the advertiser may pick.
-			On platforms that optimise delivery, the advertiser only draws the outer fence.
+			Gambling advertising is among the most tightly regulated forms of commercial promotion in
+			Europe. Dutch law requires that at least 95% of the audience of an online gambling ad is aged
+			24 or older. The UK advertising industry code limits paid social media gambling promotions to
+			users aged 25 and over. <span class="highlight hot">
+				Italy and Belgium prohibit gambling advertising outright
+			</span>. On algorithmic advertising platforms, however, an ad’s audience is not chosen by the
+			advertiser alone. Advertisers select broad eligibility criteria; the platform’s delivery
+			system decides which accounts see an ad.
 		</p>
 		<p>
-			The EU’s Digital Services Act gave us a way to see inside it. Very large platforms must keep a
-			public library of every ad they show in the EU, with how many accounts each ad reached by
-			country, age and sex. Meta keeps the same records for the UK. Between April 2025 and March
-			2026 we collected <strong>127,004 gambling ads in the EU and 34,555 in the UK</strong>, from
-			7,925 advertiser networks.
+			Under Article 39 of the EU Digital Services Act, very large online platforms must keep a
+			public repository with the content, run period, disclosed targeting and delivery of every ad
+			shown in the EU. Meta’s Ad Library reports each ad’s reach broken down by country, age bracket
+			and sex. Together, the campaigns we collected come from 7,925 advertiser networks.
 		</p>
 
 		<figure class="fig wide">
@@ -249,17 +238,24 @@
 
 		<header class="section-head">
 			<span class="kicker">1 · Who is reached</span>
-			<h2>Leave the door open, and men walk in</h2>
+			<h2>Delivery is heavily skewed toward young men</h2>
 		</header>
 		<p>
-			Most gambling advertisers barely narrow their audience. A third of EU ads and 43 percent of UK
-			ads were open to every gender and every adult age. If delivery simply followed who uses the
-			platforms, these ads would reach about as many women as men: 47 percent of adult Facebook and
-			Instagram users in these countries are men.
+			Men receive <span class="highlight men">73.2% of exposures in the EU</span> and
+			<span class="highlight men">67.2% in the UK</span>, roughly 2.7 and 2.0 men for every woman.
+			Platform demographics do not explain this pattern: women make up a slight majority of adult
+			Facebook and Instagram users in these countries.
+		</p>
+		<p>
+			The skew emerges inside neutral targeting settings. Three-quarters of gambling ads (74% EU,
+			79% UK) are open to all genders, and the unrestricted broad setting (all genders, 18–65+) is
+			the single most common campaign choice. Ads that restricted neither gender nor age still
+			deliver 69.0% male reach in the EU and 66.3% in the UK, against platform user baselines of
+			47–48%.
 		</p>
 
 		<figure class="fig wide">
-			<p class="fig-title">Nearly every ad open to everyone still reached mostly men</p>
+			<p class="fig-title">94% of broad EU ads reach mostly men</p>
 			<p class="fig-sub">
 				Ads open to all genders and ages 18–65+ that reached at least 300 accounts, by the share of
 				men among those accounts
@@ -272,14 +268,22 @@
 		</figure>
 
 		<p>
-			Across all ads, gambling advertising reached <strong>
-				73 percent men in the EU and 67 percent in the UK
-			</strong>. Little of that comes from advertisers choosing men. When we split the excess over
-			the user base, most of it appears inside settings that were open to everyone.
+			This skew characterizes the typical broad ad rather than a small group of large campaigns. In
+			the EU, 94% of broad ads reach a majority of men, and 90% do so in the UK. Nearly a third of
+			them (28% EU, 31% UK) deliver over 80% of their reach to men, and a tail of campaigns (6% EU,
+			9% UK) reaches more than 95% men despite setting no demographic exclusions.
+		</p>
+		<p>
+			Because most campaigns leave targeting open, explicit targeting explains little of the
+			aggregate male excess. Of the 25.6-point male excess in EU gambling exposures over user
+			expectation, <span class="highlight warm">
+				disclosed gender targeting accounts for 3.6 points
+			</span>, whereas
+			<span class="highlight cool">22.0 points emerge inside gender-neutral settings</span>.
 		</p>
 
 		<figure class="fig">
-			<p class="fig-title">Most of the skew appears where nobody asked for it</p>
+			<p class="fig-title">Most of the male excess emerges inside open settings</p>
 			<p class="fig-sub">
 				Share of men among all gambling-ad exposures, split by where the excess over users comes
 				from
@@ -288,15 +292,14 @@
 		</figure>
 
 		<p>
-			Splitting by age shows who carries the load. In the EU, men aged 25 to 34 receive 1.78 times
-			their share of users, and every male age group up to 64 is over-represented while every female
-			group is under. The UK looks the same with one hole: 18 to 24 year olds, whom the UK’s 25+
-			code is meant to protect, are barely reached. In the EU, ads open to everyone skew further
-			towards young men, to 1.87 times their share.
+			The male concentration is steepest among young adults, reaching 77–78% at ages 18–34 in the EU
+			and 78% at ages 18–24 in the UK. Relative to their platform presence, men aged 25–44 receive
+			1.7 to 1.8 times their expected share of exposures in both regions, whereas women aged 25 and
+			over receive 0.5 to 0.8 of theirs.
 		</p>
 
 		<figure class="fig wide">
-			<p class="fig-title">Men between 25 and 44 see far more than their share</p>
+			<p class="fig-title">Men aged 25–44 receive 1.7 to 1.8 times their share</p>
 			<p class="fig-sub">
 				Each group’s share of delivered reach divided by its share of Facebook and Instagram users.
 				1.0× means in proportion.
@@ -309,19 +312,22 @@
 
 		<header class="section-head">
 			<span class="kicker">2 · What decides the audience</span>
-			<h2>First the advertiser, then the picture</h2>
+			<h2>Advertiser identity, then the creative</h2>
 		</header>
 		<p>
-			If targeting does not explain the skew, what does? The first answer is the advertiser. A
-			single brand, bwin, accounts for a fifth of all EU exposures; in the UK, bet365 alone is a
-			third. Among the twelve largest networks, campaigns with identical open targeting range from
-			64 to 88 percent men in the EU. Knowing which network ran an open-targeted ad explains about
-			60 percent of the variation in who it reached.
+			Advertising volume is concentrated among a small number of dominant operators. In the EU, a
+			single betting brand, bwin, accounts for 20% of all exposures; in the UK, bet365 generates
+			34%. Advertisers also rarely alter their disclosed targeting: among networks with at least
+			five ads, 59% in the EU and 65% in the UK use a single targeting setting across all campaigns.
+			Under identical broad targeting, campaigns from the twelve largest networks still range from
+			64% to 88% male in the EU. <span class="highlight">
+				Advertiser identity alone explains over 60% of the variance
+			</span> in delivered male share.
 		</p>
 		<p>
-			Within one advertiser, audiences still drift. We compared pairs of ads that ran at the same
-			time, in the same country, with the same disclosed targeting, and measured how far apart their
-			audiences were.
+			At the same time, advertiser identity is not the whole story. To isolate where audience
+			differences originate, we compared pairs of ads delivered in the same country, at the same
+			time, under the same disclosed targeting.
 		</p>
 
 		<figure class="fig">
@@ -329,22 +335,23 @@
 				Swapping the creative moves the audience as much as swapping the advertiser
 			</p>
 			<p class="fig-sub">
-				Average gap in male share between two concurrent ads with the same targeting in the same
-				country, in percentage points
+				Mean absolute gap in male share between two concurrent ads with the same targeting in the
+				same country, in percentage points
 			</p>
 			<Ladder />
 		</figure>
 
 		<p>
-			Two copies of the same creative from the same advertiser differ by about 4 points, already
-			three times what sampling noise would produce. Swap in another creative from the same
-			advertiser and the gap nearly doubles. Two creatives from one advertiser, run side by side
-			with the same settings, can reach audiences almost as different as two unrelated companies’.
+			Two parallel copies of the same creative, from the same advertiser, differ in male share by
+			4.3 points in the EU and 4.7 in the UK, three times the sampling noise. Swapping the creative
+			within the same advertiser and targeting setting increases the gap to 7.1 and 9.0 points.
+			<span class="highlight hot">Two distinct creatives from the same advertiser</span>, run with
+			identical targeting in the same country, reach audiences almost as different as two unrelated
+			operators.
 		</p>
 		<p>
-			The copies are where this is easiest to see. Advertisers often upload one picture or video
-			many times, as separate ads with identical settings. Each copy is delivered on its own, and
-			each ends up with its own crowd.
+			The copies show this most plainly. Advertisers often upload one picture or video many times,
+			as separate ads with identical settings, and each copy is delivered to its own audience.
 		</p>
 
 		<figure class="fig wide">
@@ -358,7 +365,7 @@
 
 		<figure class="fig full exhibit">
 			<div class="exhibit-in">
-				<p class="fig-title">Same open settings, very different crowds</p>
+				<p class="fig-title">Same open settings, different audiences</p>
 				<p class="fig-sub">
 					Twelve ads from the corpus, all open to every gender and adult age, each reaching more
 					than 30,000 accounts. The bar is the share of men reached; the dashed tick marks the share
@@ -369,17 +376,18 @@
 		</figure>
 
 		<p>
-			The pattern holds across the corpus. With advertiser and context held fixed, sports imagery
-			and prediction charts push delivery towards men, while slot reels, casino art and cartoon
-			graphics pull it towards women. Tipster formats, with their odds tables and betting slips,
-			reach 84 to 96 percent men. The most male ad above, a channel selling “AI” betting tips, also
-			drew 38 percent of its audience from 18 to 24 year olds, close to three times the EU average.
+			The creative predicts delivery beyond disclosed parameters. Holding advertiser identity and
+			campaign context fixed, <span class="highlight men">
+				sports imagery and prediction charts
+			</span>
+			shift delivery toward men, whereas
+			<span class="highlight women">casino art, slot reels and cartoon graphics</span> pull delivery toward
+			women. Tipster formats featuring odds tables and betting slips reach 84–96% men, compared to 68–69%
+			for mainstream football brand campaigns.
 		</p>
 
 		<figure class="fig">
-			<p class="fig-title">
-				Within an advertiser, the creative explains five times more than the settings do
-			</p>
+			<p class="fig-title">The creative embedding lifts out-of-sample R² to 0.54</p>
 			<p class="fig-sub">
 				Out-of-sample R² for predicting an ad’s male share as we add information, on 54,361 EU and
 				15,093 UK ads open to all genders
@@ -388,22 +396,23 @@
 		</figure>
 
 		<p>
-			Targeting and context alone explain 14 percent of the variation in the EU. Adding the
-			advertiser lifts that to 43 percent. Broad product labels, such as “casino” or “sports
-			betting”, add almost nothing. The creative itself, represented as an image embedding, takes it
-			to 54 percent, and within a single advertiser it raises the explained share from 4 to 21
-			percent. The delivery system is reading the picture.
+			Disclosed context alone explains 14% of male share variance in the EU and 10% in the UK.
+			Incorporating the advertiser network lifts out-of-sample R² to 0.43 and 0.45; 28 high-level
+			product and messaging labels add almost nothing, and the full creative embedding pushes it to
+			0.54 and 0.55. Within advertisers, adding creative embeddings raises the explained share from
+			4% to 21% in the EU. Advertiser identity and visual creative content together account for 58%
+			(EU) and 62% (UK) of the variance without reference to targeting settings.
 		</p>
 
 		<header class="section-head">
 			<span class="kicker">3 · What the ads promise</span>
-			<h2>Easy money, free spins and borrowed faces</h2>
+			<h2>Casino games, easy money and synthetic media</h2>
 		</header>
 		<p>
-			Casino and slot games make up 78 percent of EU ads and 64 percent of UK ads; sports betting 14
-			and 24 percent. Nearly all of them sell gambling as easy money (97 percent in the EU, 95 in
-			the UK), and most play down the risk. Synthetic media appears in 4 percent of EU and 10
-			percent of UK creatives, often as a celebrity who never agreed to appear.
+			Casino and slot games make up 78% of EU ads and 64% of UK ads; sports betting 14% and 24%.
+			Nearly all of them present gambling as easy money (97% in the EU, 95% in the UK). Synthetic
+			media appears in 4% of EU and 10% of UK creatives, often as a public figure who never agreed
+			to appear.
 		</p>
 
 		<figure class="fig wide">
@@ -419,20 +428,20 @@
 		</figure>
 
 		<header class="section-head">
-			<span class="kicker">4 · Rules on paper</span>
-			<h2>Bans, floors, and the people they miss</h2>
+			<span class="kicker">4 · National rules and platform gatekeeping</span>
+			<h2>Statutory bans and monopoly protections fail to prevent exposure</h2>
 		</header>
 		<p>
-			Every country on the map below regulates gambling ads, in one of three ways: an outright ban
-			(Italy under its 2018 Dignity Decree, Belgium since 2023, Bulgaria and Latvia; Finland
-			reserves gambling for a state monopoly), limits on what ads may say or whom they may reach, or
-			a licence requirement. Across the five restricted markets, Meta delivered
-			<strong>
+			Across Europe, gambling regulations include statutory advertising bans (Italy under its 2018
+			Dignity Decree, Belgium since 2023, Bulgaria and Latvia), state monopoly protections
+			(Finland), youth age thresholds and operator licensing regimes. Across the five restricted
+			markets, Meta delivered
+			<span class="highlight hot">
 				{B.ads.toLocaleString('en-GB')} real-money gambling ads and {B.exposures_m} million exposures
-			</strong>
-			in a year. Almost all of them ({pct(B.explicit)}) came from ads that named the restricted
-			country in their own targeting. Italy alone received {B.italy_m} million, which puts it fourth in
-			the EU by volume.
+			</span>
+			in the year to March 2026. These exposures reflect deliberate geographic targeting, with
+			{pct(B.explicit)} coming from ads that explicitly named the restricted country in their settings.
+			Italy is the fourth largest EU market in our dataset, with {B.italy_m} million real-money exposures.
 		</p>
 
 		<figure class="fig wide">
@@ -450,10 +459,12 @@
 		</figure>
 
 		<p>
-			Regulators’ blocklists catch almost none of it. Matching landing pages against the Italian,
-			Belgian, Polish and Lithuanian lists covers less than half a percent of exposures. In Italy,
-			two entities, bwin.tv and NetBet_News, produce more than half of all exposures. In Belgium, a
-			third of the reach comes from disposable clusters of five or more coordinated pages.
+			Delivery in banned and monopoly jurisdictions concentrates within a few major entities and
+			evasion networks. In Italy, two entities generate over half of all exposures, bwin.tv (36%)
+			and NetBet_News (23%). In Belgium, delivery shifts to disposable page farms, clusters of five
+			or more coordinated pages, which account for 34% of Belgian reach. Official regulatory
+			blocklists capture a negligible fraction of this volume: under 0.5% of exposures in each
+			market.
 		</p>
 
 		<figure class="fig wide">
@@ -465,16 +476,17 @@
 			<AdGallery items={banned} cols={3} />
 		</figure>
 
+		<h3>Age restrictions produce aggregate compliance but displace risk</h3>
 		<p>
-			Age rules work, in a narrow sense. Fewer than 0.01 percent of exposures reach 13 to 17 year
-			olds, and ads with a 25+ floor deliver essentially nothing to 18 to 24 year olds. The
-			Netherlands meets its 95 percent rule in aggregate: young adults get 0.19 of their share of
-			users, the lowest in the EU. Even so, an estimated quarter of Dutch campaigns break the
-			threshold. The market complies because a few large operators set conservative floors.
+			Meta enforces statutory age restrictions strictly at the platform boundary. Fewer than 0.01%
+			of exposures reach users aged 13–17, and ads with a 25+ floor deliver less than 0.001% of
+			reach to 18–24-year-olds. In the Netherlands, the market meets the 95% rule in aggregate, but
+			an estimated 24.8% of Dutch ads exceed the statutory threshold. The market achieves aggregate
+			compliance only because several dominant operators set conservative age floors.
 		</p>
 
 		<figure class="fig wide">
-			<p class="fig-title">Age floors push the exposure up a decade</p>
+			<p class="fig-title">Age floors displace exposure to the next age band</p>
 			<p class="fig-sub">
 				Share of reach divided by share of users, by age band. Grey: every other market with over a
 				million accounts reached.
@@ -483,15 +495,15 @@
 		</figure>
 
 		<p>
-			The exposure does not disappear; it moves. In both the Netherlands and the UK, reach among 25
-			to 44 year olds rises above every other European market. Does that protect anyone? The
-			Gambling Survey for Great Britain measures problem gambling with the PGSI scale, where a score
-			of 8 or more marks a problem gambler. Men aged 25 to 34 score 8+ as often as men aged 18 to 24
-			(6.3 and 6.1 percent), and they are the group UK gambling ads reach most.
+			Age floors do not eliminate youth exposure so much as displace it to adjacent age groups. In
+			both the Netherlands and the UK, reach drops sharply at ages 18–24, but surges above every
+			other European market between ages 25 and 44. Men aged 25–34 experience virtually identical
+			rates of problem gambling to men aged 18–24 (<span class="highlight men">6.3% and 6.1%</span>,
+			PGSI score of 8 or more in the Gambling Survey for Great Britain).
 		</p>
 
 		<figure class="fig wide">
-			<p class="fig-title">The group with the most problem gamblers gets the most ads</p>
+			<p class="fig-title">Men aged 25–34 receive the most UK gambling-ad exposure</p>
 			<p class="fig-sub">
 				UK gambling-ad exposure and share of adults by sex and age, with each group’s rate of
 				problem gambling
@@ -504,14 +516,15 @@
 		</figure>
 
 		<p>
-			Men aged 25 to 34 are 8 percent of UK adults and receive 24 percent of UK gambling-ad
-			exposures. Weighting every group’s exposure by its problem-gambling rate gives one number: UK
-			gambling ads put 43 percent more exposure on problem gambling than an even spread across
-			adults would. Ads aimed at men alone reach 68 percent more.
+			We define a Harm Alignment Index that weights each group’s share of exposure by its rate of
+			problem gambling; 1.0 denotes demographic parity. Across all UK gambling ads, the index is
+			<span class="highlight hot">1.43</span>: 43% higher exposure to problem gambling than
+			population parity. Registered operators’ campaigns using a 25+ floor yield 1.41, virtually
+			identical to campaigns with lower age floors.
 		</p>
 
 		<figure class="fig">
-			<p class="fig-title">Raising the age floor barely changes who is at risk</p>
+			<p class="fig-title">A 25+ floor barely changes the index</p>
 			<p class="fig-sub">
 				Harm Alignment Index for UK gambling ads under hypothetical age floors. Above 1.0, exposure
 				is concentrated on higher-risk groups.
@@ -520,15 +533,17 @@
 		</figure>
 
 		<p>
-			A 25+ floor on every ad would take the index from 1.43 to 1.38. Only a floor of 35 brings it
-			below parity.
+			Mandating a 25+ floor across all UK gambling ads would barely shift the index, from 1.43 to
+			1.38, and only an age floor of 35 brings delivery below population parity. Shifting exposures
+			away from 18–24-year-olds simply redirects delivery to an equally vulnerable group.
 		</p>
 		<p>
-			Meta also says gambling advertisers must be licensed. Where public registers let us check,
-			unverified operators still accounted for 14.9 percent of UK exposures and 29.4 percent in
-			Spain. On 19 January 2026 the UK Gambling Commission warned that Meta was running ads for
-			casinos that evade GamStop, the national self-exclusion scheme. Over the next two months, 13
-			new ads promising casinos “not on GamStop” launched anyway, from five pages.
+			Meta requires gambling advertisers to obtain written authorization and demonstrate licensing
+			before running ads. In practice, unverified entities account for 14.9% of exposures in the UK
+			and 29.4% in Spain, where public registers allow verification. In January 2026, the UK
+			Gambling Commission publicly warned that Meta was running ads for black-market casinos that
+			evade GamStop, the national self-exclusion scheme. Over the next two months, 13 new ads across
+			five pages launched using “not on GamStop” in their creative text or page name.
 		</p>
 
 		<aside class="elsewhere card">
@@ -565,22 +580,31 @@
 		</aside>
 
 		<header class="section-head">
-			<span class="kicker">5 · What it means</span>
-			<h2>Audit the delivery, not the targeting</h2>
+			<span class="kicker">5 · Discussion</span>
+			<h2>Delivery, not targeting, as the object of regulation</h2>
 		</header>
 		<p>
-			Rules written around targeting ask the wrong party the wrong question. Targeting is the lever
-			advertisers adjust least: most run the same settings on every campaign. The audience is set by
-			who the advertiser is and what the ad shows, and the platform’s optimiser turns that into who
-			sees it. Oversight has to look at delivered reach.
+			Statutory advertising regulations across Europe are written around advertiser choice,
+			specifying who may be targeted, at what age and in which jurisdictions. On algorithmic
+			platforms, targeting settings only establish account eligibility, while delivery algorithms
+			select the audience. Targeting settings are the lever advertisers adjust least; audience
+			delivery is governed primarily by advertiser identity and creative content.
 		</p>
 		<p>
-			The ad library makes that possible, but only just. It publishes reach breakdowns but no policy
-			flags, violation markers or takedown notices. Ads in banned markets run for a median of two
-			days, exactly as long as anywhere else, so enforcement and ordinary churn look the same from
-			outside. Prohibited advertising was still running when our collection ended, with
-			{B.new_ads_march_it.toLocaleString('en-GB')} new ads in Italy and
-			{B.new_ads_march_be.toLocaleString('en-GB')} in Belgium in March 2026 alone.
+			Audits of algorithmic delivery began in employment, housing and credit, where harm is
+			exclusion and the regulatory goal is demographic parity. Gambling is the opposite case:
+			<span class="highlight hot">harm is inclusion</span>, falling on the users that delivery
+			algorithms prioritize. Demanding parity would imply expanding gambling ads to women and older
+			groups. Accountability for harmful products needs governance based on
+			<span class="highlight">harm-weighted exposure</span>.
+		</p>
+		<p>
+			The Ad Library makes this audit possible, but only just. It provides no policy flags,
+			violation markers or takedown notices. Campaigns in banned markets run for a median of two
+			days, the same as in permissive jurisdictions, making regulatory intervention
+			indistinguishable from normal advertiser churn. Prohibited advertising continued through the
+			end of the collection period, with {B.new_ads_march_it.toLocaleString('en-GB')} new ads in Italy
+			and {B.new_ads_march_be.toLocaleString('en-GB')} in Belgium in March 2026 alone.
 		</p>
 
 		<section class="methodology" aria-labelledby="method">
@@ -591,9 +615,9 @@
 				and the UK between 1 April 2025 and 31 March 2026. Non-gambling ads were filtered out. For
 				each remaining ad we downloaded the video or the first high-resolution image, and
 				Qwen3-Omni-30B labelled it with 28 categories for product, messaging and media type; checks
-				on 600 ads per region found 93 percent (EU) and 90 percent (UK) of labels correct. Each
-				creative also has an image embedding and 42 zero-shot content scores. Pages were grouped
-				into advertiser networks by shared payers, landing domains or page names.
+				on 600 ads per region found 93% (EU) and 90% (UK) of labels correct. Each creative also has
+				an image embedding and 42 zero-shot content scores. Pages were grouped into advertiser
+				networks by shared payers, landing domains or page names.
 			</p>
 			<h3>Audiences</h3>
 			<p>
@@ -605,10 +629,10 @@
 			<h3>Same creative</h3>
 			<p>
 				Copies of a creative were matched with PDQ perceptual hashes: images within 2 of 256 bits of
-				each other, and videos whose frames match in at least 95 percent of frames. The examples
-				above show the copies that were open to every gender and adult age, delivered in one
-				country, and reached at least 5,000 accounts there. Network letters are ordered by reach
-				within each example.
+				each other, and videos whose frames match in at least 95% of frames. The examples above show
+				the copies that were open to every gender and adult age, delivered in one country, and
+				reached at least 5,000 accounts there. Network letters are ordered by reach within each
+				example.
 			</p>
 			<h3>Rules</h3>
 			<p>
@@ -640,45 +664,29 @@
 </div>
 
 <style>
-	.pair {
-		position: relative;
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 1rem;
-		max-width: 30rem;
+	.hero-ad {
+		max-width: 19rem;
 		margin: 0 auto;
 	}
-	.pair figure {
-		margin: 0;
-	}
-	.pair :global(img) {
+	.hero-ad :global(img) {
 		aspect-ratio: 4 / 5;
 		object-fit: cover;
 		object-position: top;
 		border-radius: var(--radius);
 		box-shadow: var(--shadow);
 	}
-	.pair figcaption {
+	.hero-ad figcaption {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.4rem 0.6rem;
-		margin-top: 0.6rem;
-		font-size: 0.82rem;
-		color: var(--ink-3);
-	}
-	.pair-note {
-		grid-column: 1 / -1;
-		margin: 0;
+		margin-top: 0.7rem;
 		font-size: 0.85rem;
-		font-weight: 600;
+		line-height: 1.4;
 		color: var(--ink-2);
-		text-align: center;
-		padding-top: 0.4rem;
-		border-top: 1px dashed var(--rule);
 	}
 	.exhibit {
-		background: var(--paper-2);
+		background: var(--accent-soft);
 		border-top: 1px solid var(--rule-2);
 		border-bottom: 1px solid var(--rule-2);
 		padding: 2rem 0 2.5rem;
@@ -692,7 +700,7 @@
 		margin: 2.25rem 0 1rem;
 		padding: 1.1rem 1.25rem 1.2rem;
 		box-shadow: none;
-		background: var(--paper-2);
+		background: var(--card);
 		border: 0;
 	}
 	.elsewhere .kicker {

@@ -1,6 +1,7 @@
 <!-- Labelled horizontal bars in HTML, so text stays crisp at any width. -->
 <script lang="ts">
-	type Row = { label: string; value: number; sub?: string; hot?: boolean };
+	import type { Component } from 'svelte';
+	type Row = { label: string; value: number; sub?: string; hot?: boolean; icon?: Component };
 	let {
 		rows,
 		max,
@@ -19,7 +20,10 @@
 	{#each rows as r (r.label)}
 		<li class:hot={r.hot}>
 			<span class="l ui">
-				{r.label}{#if r.sub}<small>{r.sub}</small>{/if}
+				<span class="lt">
+					{#if r.icon}<r.icon class="icon ic" aria-hidden="true" />{/if}{r.label}
+				</span>
+				{#if r.sub}<small>{r.sub}</small>{/if}
 			</span>
 			<span class="t"><span class="f" style="width:{(r.value / M) * 100}%"></span></span>
 			<span class="v num">{fmt(r.value)}</span>
@@ -52,6 +56,14 @@
 		font-weight: 400;
 		font-size: 0.82rem;
 		color: var(--ink-3);
+	}
+	.lt {
+		display: flex;
+		align-items: center;
+		gap: 0.4em;
+	}
+	.lt :global(.ic) {
+		color: var(--accent);
 	}
 	.t {
 		height: 0.85rem;

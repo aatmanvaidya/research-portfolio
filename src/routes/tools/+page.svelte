@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '@fontsource-variable/dm-sans/wght.css';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import ScanSearch from '@lucide/svelte/icons/scan-search';
 	import MessageSquareWarning from '@lucide/svelte/icons/message-square-warning';
@@ -43,18 +44,18 @@
 </script>
 
 <svelte:head>
-	<title>Tools to respond to online harms · Tattle Civic Tech · Aatman Vaidya</title>
+	<title>Tools to Respond to Online Harms · Aatman Vaidya</title>
 	<meta
 		name="description"
 		content="Open-source tools built at Tattle Civic Tech: Uli, a browser plugin that hides slurs in Indian languages; Feluda, a tool to analyse multilingual and multimodal content; and the platform behind a deepfake tipline."
 	/>
 </svelte:head>
 
-<div class="t-tattle">
+<div class="page t-tools">
 	<StoryHead
-		kicker="Tools to respond to online harms"
-		title="Things we built at Tattle"
-		dek="Before I measured online harm, I spent two years building against it. Tattle is a small civic-tech group in India that makes open-source tools for the people on the receiving end: a plugin that hides slurs, a tool to analyse multilingual and multimodal content, and the platform behind a deepfake tipline."
+		kicker="Tattle Civic Tech · 2023 to 2025"
+		title="Tools to Respond to Online Harms"
+		dek="Open-source tools built at Tattle Civic Tech in India for people at the receiving end of online harms: a browser plugin to respond to online gender-based violence, a tool to analyse multilingual and multimodal content, and the platform behind a deepfake tipline during India’s 2024 general election."
 		byline="Research engineer at Tattle Civic Tech, Aug 2023 to Sep 2025 · with Tarunima Prabhakar, Denny George and the Tattle team"
 		stamps={[
 			{ text: '2 Digital Public Goods', tone: 'ink' },
@@ -91,19 +92,19 @@
 		<div class="prose">
 			<header class="section-head">
 				<img src={media('media/tools/uli-logo.webp')} alt="Uli" class="sec-logo" />
-				<h2>A plugin that hides the slurs</h2>
+				<h2>A browser plugin to respond to online gender-based violence</h2>
 			</header>
 			<p>
-				People of marginalised genders in India meet abuse online every day, much of it in Hindi,
-				Tamil or a mix of languages that platform moderation handles poorly. Uli is a browser
-				extension that works on the user’s side of the screen. It hides slurs from a list
-				crowdsourced from gender-rights activists and researchers, lets people archive abuse aimed
-				at them, and flags abusive posts with a machine-learning model.
+				Uli is a browser-based tool to help mitigate the effects of online gender-based violence on
+				those at the receiving end of it. Moderation happens at the
+				<span class="highlight">user’s end</span> rather than the platform’s. It includes a machine-learning
+				feature for the redaction of abusive posts, as well as the redaction of problematic words and
+				tools for archiving abuse. The list of slurs and coded words in Indian languages is crowdsourced
+				from researchers and feminist and gender rights organisations in India.
 			</p>
 			<p>
-				Hiding a word sounds small. Slurs are so common that people stop registering them; replacing
-				them interrupts the scroll and makes the abuse visible again. Newer versions explain a word
-				on hover: how severe it is, and why it is a problem.
+				Newer versions show metadata for a flagged word on hover: its severity, whether it is casual
+				or appropriated, why it is a problem, and its categories.
 			</p>
 		</div>
 		<figure class="fig wide shots">
@@ -149,12 +150,11 @@
 				<h2>A tool to analyse multilingual and multimodal content</h2>
 			</header>
 			<p>
-				Misinformation and abuse in India travel as forwarded images, screenshots, voice notes and
-				short videos, in many languages at once. Feluda, which shares its name with Satyajit Ray’s
-				detective, is Tattle’s configurable engine for analysing that kind of content at scale. Its
-				parts are “operators”, plugins you mix and match: embed a video, hash an image, read the
-				text in a meme, cluster what looks alike. A newsroom on a budget can pick a cheap hash where
-				a lab would run a neural network.
+				Feluda is a configurable engine for analysing multilingual and multimodal content at scale
+				(text, images, audio and video) for fact-checkers and researchers in India. Its components
+				are <span class="highlight">operators</span>, plugins that are combined for a task: video
+				embeddings, perceptual hashing, optical character recognition and clustering. A newsroom
+				with limited compute can choose a perceptual hash where a lab would run a neural network.
 			</p>
 		</div>
 		<figure class="fig wide">
@@ -174,9 +174,9 @@
 		</figure>
 		<div class="prose">
 			<p>
-				I was one of Feluda’s maintainers. Among other things, I built the release tooling that lets
-				each operator ship as its own Python package, versioned automatically from commit messages,
-				so outside contributors can add operators without breaking anyone else’s.
+				I was one of Feluda’s maintainers, and built the release tooling that ships each operator as
+				its own Python package, versioned automatically from commit messages, so that outside
+				contributors can add operators independently.
 			</p>
 			<p class="aside-line ui">
 				<Stamp size="sm" tone="ink">Digital Public Good · 2023</Stamp>
@@ -193,13 +193,13 @@
 				<span class="kicker">
 					<MessageSquareWarning class="icon" aria-hidden="true" /> The tipline
 				</span>
-				<h2>Deepfakes during the world’s largest election</h2>
+				<h2>The Deepfakes Analysis Unit tipline</h2>
 			</header>
 			<p>
-				In March 2024, weeks before India’s general election, the Misinformation Combat Alliance
-				launched a Deepfakes Analysis Unit. Anyone could forward a suspicious video or audio clip to
-				a WhatsApp number. Tattle built the platform behind it, with Feluda doing the media
-				processing.
+				In March 2024, ahead of India’s general election, the Misinformation Combat Alliance
+				launched the Deepfakes Analysis Unit, with a WhatsApp tipline to which the public could
+				forward suspicious video and audio. Tattle built the platform behind the tipline, with
+				Feluda processing the media.
 			</p>
 		</div>
 		<figure class="fig wide">
@@ -209,8 +209,8 @@
 		<div class="prose">
 			<p>
 				By the end of 2024 the tipline worked in seven languages, and the media it analysed has
-				since been released as a dataset for research. Alongside the platform, I helped review
-				open-source deepfake detectors, to see what newsrooms could run without a paid service.
+				since been released as a dataset for research. Alongside the platform, I reviewed
+				open-source deepfake detectors that newsrooms could run without a paid service.
 			</p>
 		</div>
 		<figure class="fig wide split">
@@ -235,13 +235,15 @@
 
 	<article class="flow prose">
 		<header class="section-head">
-			<span class="kicker">What carried over</span>
-			<h2>Measurement starts with the people the harm lands on</h2>
+			<span class="kicker">Related research</span>
+			<h2>Datasets built with the people who face the harm</h2>
 		</header>
 		<p>
-			Building these tools taught me where measurement has to start: with the people the harm lands
-			on, in their languages, and with the context a label can hide. The research on the other pages
-			grew from that, from who betting ads reach to what chatbots tell people about their health.
+			The datasets behind these tools followed a participatory approach. For the
+			<a href={link('uli-dataset/')}>Uli dataset</a> and the
+			<a href={link('safety-benchmark/')}>Hindi AI safety benchmark prompts</a>, definitions and
+			labels came from activists, researchers and practitioners with lived or professional
+			experience of the harm, in the languages they use.
 		</p>
 		<p class="muted small">
 			I also contributed to a Pulitzer Center investigation of AI “nudifier” apps, tracing their

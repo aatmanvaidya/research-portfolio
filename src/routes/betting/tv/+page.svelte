@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '@fontsource-variable/archivo/wght.css';
 	import FrameWall from '#lib/charts/tv/FrameWall.svelte';
 	import Timeline from '#lib/charts/tv/Timeline.svelte';
 	import Scrolly from '#lib/components/Scrolly.svelte';
@@ -27,20 +28,20 @@
 </script>
 
 <svelte:head>
-	<title>Odds on the news · Prediction markets on CNN · Aatman Vaidya</title>
+	<title>Prediction Markets on US Cable News · Aatman Vaidya</title>
 	<meta
 		name="description"
 		content="Screening 4.1 million frames from 33,280 CNN broadcasts shows prediction-market odds moving from the ad breaks into CNN's own news graphics in 2026."
 	/>
 </svelte:head>
 
-<div class="t-tv">
+<div class="page t-tv">
 	<ActNav current="tv" />
 
 	<StoryHead
 		kicker="Act three · United States"
-		title="Odds on the news"
-		dek="Prediction markets such as Kalshi and Polymarket let Americans bet on elections, interest rates and almost anything else. In 2026 their odds stopped being something CNN ran ads for and became something CNN reported, under a branded “prediction tracker”. We screened every half-minute of four years of CNN to measure how fast that happened."
+		title="Prediction Markets on US Cable News"
+		dek="How often do Kalshi, Polymarket and other prediction markets appear on CNN, in its captions and on screen, from January 2023 to November 2026, and in what role: as advertising, or inside the network’s own news graphics?"
 		byline="Aatman Vaidya and Kiran Garimella · Ongoing; numbers are preliminary"
 		stamps={[
 			{ text: 'Work in progress' },
@@ -67,20 +68,21 @@
 
 	<article class="flow prose">
 		<p class="lede">
-			A prediction market sells contracts that pay a dollar if something happens: a candidate wins,
-			the Fed cuts rates, a team covers the spread. Because they are regulated federally as
-			financial contracts rather than as gambling, they have largely operated outside state betting
-			laws, including the usual 21+ age limit. The price of a contract reads like a probability, and
-			that is what makes it so easy to put on television.
+			A prediction market sells contracts that pay out if an event happens: a candidate wins, the
+			Fed cuts rates, a team covers the spread. Because they are regulated federally as financial
+			contracts rather than as gambling, they have largely operated outside state betting laws,
+			including the usual 21+ age limit. A contract’s price is read as a probability, and in 2026
+			CNN began quoting those prices in its own coverage.
 		</p>
 		<p>
-			We wanted to know how often, and in what role. The Internet Archive’s TV News Archive keeps a
-			thumbnail of every broadcast every 30 seconds. We took all {T.broadcasts.toLocaleString(
-				'en-GB'
-			)} CNN broadcasts from January 2023 to mid-November 2026, {(T.frames / 1e6).toFixed(1)} million
-			frames, and had a vision-language model screen each one for betting odds or prediction markets.
-			A second pass read the frames it flagged: which platform, where on screen, and whether it was an
-			ad, a sponsored segment or CNN’s own news graphic.
+			The Internet Archive’s TV News Archive keeps a thumbnail of every broadcast every 30 seconds.
+			We took all {T.broadcasts.toLocaleString('en-GB')} CNN broadcasts from January 2023 to mid-November
+			2026, {(T.frames / 1e6).toFixed(1)} million frames, and a vision-language model screened each one
+			for betting odds or prediction markets. A second pass described the frames it flagged: which platform,
+			where on screen, and whether it was an
+			<span class="highlight warm">ad or sponsored segment</span>
+			or
+			<span class="highlight hot">CNN’s own news graphic</span>.
 		</p>
 	</article>
 
@@ -103,10 +105,11 @@
 				<div class="step-card">
 					<p class="kicker">December 2025</p>
 					<p>
-						Then the odds move from the ad breaks into the news. Counted by frame, appearances
-						inside CNN’s own graphics jump from about ten a month to 92 in December 2025 and keep
-						rising, far ahead of the ads. By January 2026, CNN News Central was running graphics
-						branded “Kalshi Prediction Tracker”.
+						Counted by frame, appearances inside
+						<span class="highlight hot">CNN’s own news graphics</span> jump from about ten a month
+						to 92 in December 2025 and keep rising, far ahead of the
+						<span class="highlight warm">ads</span>. By January 2026, CNN News Central was running
+						graphics branded “Kalshi Prediction Tracker”.
 					</p>
 				</div>
 			</div>
@@ -136,15 +139,16 @@
 
 	<article class="flow prose">
 		<header class="section-head">
-			<span class="kicker">What it looks like</span>
-			<h2>The news, priced in cents</h2>
+			<span class="kicker">On screen</span>
+			<h2>Ads, sponsored segments and news graphics</h2>
 		</header>
 		<p>
-			The frames below are a sample of what the screen caught. Some are ads: Kalshi’s campaign with
-			Giannis Antetokounmpo, a contract on a March rate cut “paying 13.4x”, DraftKings’ “spend $5,
-			get $200”. Many more are CNN’s own graphics, quoting market prices as if they were polls, on
-			the Georgia governor’s race, Texas turnout, a NASA moon landing, and once on a California wage
-			rule for goat herders.
+			The frames below are a sample of what the screening flagged. Some are
+			<span class="highlight warm">ads</span>: Kalshi’s campaign with Giannis Antetokounmpo, a
+			contract on a March rate cut “paying 13.4x”, DraftKings’ “spend $5, get $200”. More are
+			<span class="highlight hot">CNN’s own graphics</span>, quoting market prices alongside polls,
+			on the Georgia governor’s race, Texas turnout, a NASA moon landing and a California wage rule
+			for goat herders.
 		</p>
 	</article>
 
@@ -158,23 +162,23 @@
 
 	<article class="flow prose">
 		<p>
-			The same channel also reports the downside. In the frames above, CNN covers a trader who made
+			The same network also reports on the risks. In the frames above, CNN covers a trader who made
 			more than $950,000 on “remarkably accurate” bets about Iran, asks whether prediction markets
 			are a “legal loophole” around state gambling law, and reports that adults under 21 had traded
-			$5 billion on Kalshi by August 2026. The tracker and the warnings now run on the same network,
-			sometimes the same show.
+			$5 billion on Kalshi by August 2026. The tracker and this coverage run on the same network,
+			sometimes on the same show.
 		</p>
 
 		<header class="section-head">
-			<span class="kicker">Where this is going</span>
-			<h2>Three markets, one story</h2>
+			<span class="kicker">Next steps</span>
+			<h2>Relation to the other two studies</h2>
 		</header>
 
 		<p>
-			This is the third market in the same story. In India, betting apps that Indian law largely
-			prohibits reach people through ads on Facebook and Instagram. In Europe, regulated operators
-			reach the people that delivery algorithms choose for them. In the United States, the odds have
-			become part of the news itself, which no ad library records and no gambling regulator covers.
+			In India, betting apps that Indian law largely prohibits recruit users through ads on Facebook
+			and Instagram. In Europe, regulated operators reach the audiences that Meta’s delivery
+			algorithms select. In the United States, prediction-market odds appear inside news coverage
+			itself, which no ad library records and no state gambling regulator covers.
 		</p>
 		<p>Next we are working on:</p>
 		<ul class="todo">

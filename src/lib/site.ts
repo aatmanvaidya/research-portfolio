@@ -21,7 +21,16 @@ export const statusLabel: Record<Status, string> = {
 	built: 'Built and shipped'
 };
 
-export type Theme = 't-betting' | 't-tv' | 't-info' | 't-health' | 't-tattle';
+export type Theme =
+	| 't-betting'
+	| 't-india'
+	| 't-europe'
+	| 't-tv'
+	| 't-info'
+	| 't-health'
+	| 't-uli'
+	| 't-bench'
+	| 't-tools';
 
 export type Story = {
 	slug: string;
@@ -40,7 +49,7 @@ export const stories = {
 		slug: 'betting/',
 		theme: 't-betting',
 		kicker: 'Betting and gambling ads',
-		title: 'Who gets sold the bet',
+		title: 'Gambling Ads in India, Europe and on US Television',
 		claim:
 			'Three studies of how gambling is promoted and whom it reaches: Meta ads and app reviews in India, ad delivery in Europe, and odds on American cable news.',
 		with: 'with Kiran Garimella',
@@ -49,11 +58,11 @@ export const stories = {
 	},
 	india: {
 		slug: 'betting/india/index.html',
-		theme: 't-betting',
+		theme: 't-india',
 		kicker: 'India',
-		title: 'The ecosystem of betting apps in India',
+		title: 'Quantifying the Illicit Ecosystem of Betting Apps in India',
 		claim:
-			'10,526 ads, 2,695 Instagram posts and 329,501 one-star reviews: what the apps promise, and what users report after they pay.',
+			'Paid ads frame betting as simple, quick and highly winnable, while reviews describe difficulty winning, blocked or delayed withdrawals, unclear rules and extractive design.',
 		with: 'with Kiran Garimella',
 		venue: 'ICWSM 2026',
 		status: 'published',
@@ -61,11 +70,11 @@ export const stories = {
 	},
 	europe: {
 		slug: 'betting/europe/',
-		theme: 't-betting',
+		theme: 't-europe',
 		kicker: 'Europe and the UK',
-		title: 'The algorithm picks the audience',
+		title: 'Auditing Gambling Ads on Meta in the EU and the UK',
 		claim:
-			'161,559 gambling ads on Meta. Advertisers leave targeting open, delivery still goes mostly to men, and bans do not stop it.',
+			'Gambling ads reach mostly young men (73% in the EU and 67% in the UK), even when advertisers leave targeting open to all genders and adult ages.',
 		with: 'with Kiran Garimella',
 		venue: 'Under review at ACM FAccT 2027',
 		status: 'review'
@@ -74,7 +83,7 @@ export const stories = {
 		slug: 'betting/tv/',
 		theme: 't-tv',
 		kicker: 'United States',
-		title: 'Odds on the news',
+		title: 'Prediction Markets on US Cable News',
 		claim:
 			'Prediction-market odds moved from CNN’s ad breaks into its news graphics. By October 2026, one in six broadcasts named Kalshi or Polymarket on screen.',
 		with: 'with Kiran Garimella',
@@ -83,11 +92,11 @@ export const stories = {
 	},
 	uliDataset: {
 		slug: 'uli-dataset/',
-		theme: 't-tattle',
+		theme: 't-uli',
 		kicker: 'Gendered abuse online',
-		title: 'Abuse, labelled by the people it targets',
+		title: 'The Uli Dataset: An Exercise in Experience Led Annotation of oGBV',
 		claim:
-			'Activists and researchers labelled 23,266 tweets in English, Hindi and Tamil. On 6,058, whether a post was abuse depended on who it was aimed at.',
+			'Tweets in Hindi, Tamil and Indian English, annotated for gendered abuse by experts who identify as women or members of the LGBTQIA+ community in South Asia.',
 		with: 'at Tattle Civic Tech',
 		venue: 'WOAH at NAACL 2024',
 		status: 'published',
@@ -97,9 +106,9 @@ export const stories = {
 		slug: 'health/',
 		theme: 't-health',
 		kicker: 'Health questions to chatbots',
-		title: 'What chatbots say when people ask about their health',
+		title: 'Women’s Health in AI Conversations',
 		claim:
-			'One in seven ChatGPT conversations is about health. Judged with what the user said earlier, the share of risky replies nearly triples.',
+			'One in seven ChatGPT conversations is about health. Judged with what the user said earlier, the share of high-risk replies nearly triples.',
 		with: 'with Juhi Kulshrestha',
 		venue: 'Work in progress',
 		status: 'wip'
@@ -108,29 +117,29 @@ export const stories = {
 		slug: 'information-seeking/',
 		theme: 't-info',
 		kicker: 'Search engines and chatbots',
-		title: 'Search for facts, chat for everything else',
+		title: 'Information Seeking Across ChatGPT, Google Search and YouTube',
 		claim:
-			'After adopting ChatGPT, people kept searching. Places and facts stayed with Google; advice and finished work went to the chatbot.',
+			'Platforms specialize by functional intent, not topic. After ChatGPT adoption, web search volume declines by about ten percent, but what people search for stays the same.',
 		with: 'with Kiran Garimella',
-		venue: 'In preparation for ACM TOCHI',
+		venue: 'In preparation',
 		status: 'prep'
 	},
 	benchmark: {
 		slug: 'safety-benchmark/',
-		theme: 't-tattle',
+		theme: 't-bench',
 		kicker: 'AI safety in Indian languages',
-		title: 'Safety tests in the languages people use',
+		title: 'AI Safety Benchmark Datasets in Hindi',
 		claim:
-			'2,000 Hindi prompts on hate and sex-related crimes, written with 24 experts for the MLCommons benchmark, and a survey of what Indian-language evaluation can test.',
+			'2,000 Hindi prompts on hate and sex-related crimes, written in workshops with Hindi-speaking experts for the MLCommons AI Safety Benchmark.',
 		with: 'at Tattle Civic Tech, for MLCommons',
-		venue: 'MLCommons dataset, 2024 · arXiv 2025',
+		venue: 'MLCommons project report, 2024',
 		status: 'published'
 	},
 	tools: {
 		slug: 'tools/',
-		theme: 't-tattle',
+		theme: 't-tools',
 		kicker: 'Tools against online harms',
-		title: 'Things we built at Tattle',
+		title: 'Tools to Respond to Online Harms',
 		claim:
 			'A browser plugin that hides slurs in Indian languages, a tool for analysing multilingual and multimodal content, and the platform behind a deepfake tipline.',
 		with: 'at Tattle Civic Tech',
@@ -141,15 +150,15 @@ export const stories = {
 
 export type StoryKey = keyof typeof stories;
 
-/** Entries under a direction on the home page: a story, or a section of the tools page. */
+/** Entries under a direction on the home page: a story, a paper or a section of the tools page. */
 export type Entry = {
 	key: string;
 	href: string;
 	title: string;
-	claim: string;
 	venue: string;
 	status: Status;
 	award?: string;
+	theme: Theme;
 	sub?: boolean;
 };
 
@@ -159,10 +168,10 @@ const entry = (k: StoryKey, sub = false): Entry => {
 		key: k,
 		href: s.slug,
 		title: s.title,
-		claim: s.claim,
 		venue: s.venue,
 		status: s.status,
 		award: s.award,
+		theme: s.theme,
 		sub
 	};
 };
@@ -171,17 +180,14 @@ export type Direction = {
 	id: string;
 	theme: Theme;
 	title: string;
-	blurb: string;
 	entries: Entry[];
 };
 
 export const directions: Direction[] = [
 	{
 		id: 'harm',
-		theme: 't-betting',
+		theme: 't-europe',
 		title: 'Online platforms and measuring harm',
-		blurb:
-			'Who platforms put harmful products and abuse in front of, measured from ad libraries, broadcasts, app stores and social media posts.',
 		entries: [
 			entry('betting'),
 			entry('india', true),
@@ -194,55 +200,75 @@ export const directions: Direction[] = [
 		id: 'safety',
 		theme: 't-info',
 		title: 'Safety in human–AI interactions',
-		blurb:
-			'What people ask chatbots, how that changes the way they search, and whether the answers are safe for them.',
-		entries: [entry('health'), entry('info'), entry('benchmark')]
+		entries: [
+			entry('health'),
+			entry('info'),
+			entry('benchmark'),
+			{
+				key: 'indic',
+				href: 'safety-benchmark/#indic',
+				title: 'Analysis of Indic Language Capabilities in LLMs',
+				venue: 'arXiv 2025',
+				status: 'published',
+				theme: 't-bench'
+			}
+		]
 	},
 	{
 		id: 'tools',
-		theme: 't-tattle',
+		theme: 't-tools',
 		title: 'Tools to respond to online harms',
-		blurb:
-			'Open-source software built at Tattle Civic Tech with the people who face the harm, in the languages they use.',
 		entries: [
 			{
 				key: 'uli',
 				href: 'tools/#uli',
-				title: 'Uli, a plugin that hides slurs',
-				claim:
-					'A browser extension that replaces slurs in English, Hindi and Tamil, from a list crowdsourced from activists, and lets people archive abuse aimed at them.',
+				title: 'Uli, a browser plugin against online gender-based violence',
 				venue: 'Digital Public Good',
-				status: 'built'
+				status: 'built',
+				theme: 't-tools'
 			},
 			{
 				key: 'feluda',
 				href: 'tools/#feluda',
 				title: 'Feluda, for multilingual and multimodal content',
-				claim:
-					'Analyses text, images and video in Indian languages for fact-checkers and researchers: OCR, embeddings, hashing and clustering.',
 				venue: 'Digital Public Good',
-				status: 'built'
+				status: 'built',
+				theme: 't-tools'
 			},
 			{
 				key: 'tipline',
 				href: 'tools/#tipline',
-				title: 'A deepfake tipline for an election',
-				claim:
-					'The platform behind the Deepfakes Analysis Unit’s WhatsApp tipline during India’s 2024 general election.',
-				venue: 'Misinformation Combat Alliance, 2024',
-				status: 'built'
+				title: 'The Deepfakes Analysis Unit tipline',
+				venue: 'India’s 2024 general election',
+				status: 'built',
+				theme: 't-tools'
 			}
 		]
 	}
 ];
 
-export const coverage = [
+export type Coverage = {
+	outlet: string;
+	/** Wordmark in static/; without one the outlet's name is set in type. */
+	logo?: string;
+	title: string;
+	date: string;
+	href: string;
+};
+
+export const coverage: Coverage[] = [
 	{
 		outlet: 'Pulitzer Center',
 		logo: 'media/logos/pulitzer-center.svg',
 		title: 'Desi Faces, Foreign Servers: Inside the AI Economy Undressing Women',
 		date: 'June 2026',
 		href: 'https://pulitzercenter.org/stories/desi-faces-foreign-servers-inside-ai-economy-undressing-women'
+	},
+	{
+		outlet: 'Center for Democracy & Technology',
+		title: 'Moderating Tamil Content on Social Media',
+		date: 'May 2025',
+		href: 'https://cdt.org/insights/moderating-tamil-content-on-social-media/'
 	},
 	{
 		outlet: 'The New York Times',
@@ -274,14 +300,14 @@ export const publications: Pub[] = [
 	{
 		title: 'Women’s Health in AI Conversations',
 		authors: 'Aatman Vaidya, Kate Hahn-Madole, Juhi Kulshrestha, Marcos Oliveira, Denis Bonnay',
-		venue: 'In preparation',
+		venue: 'Work in progress',
 		status: 'wip',
 		story: 'health/'
 	},
 	{
 		title: 'Information Seeking Across ChatGPT, Google Search and YouTube',
 		authors: 'Aatman Vaidya, Kiran Garimella',
-		venue: 'In preparation for ACM TOCHI',
+		venue: 'In preparation',
 		status: 'prep',
 		href: 'https://gvrkiran.github.io/content/Information_Seeking_ChatGPT_GoogleSearch.pdf',
 		story: 'information-seeking/'

@@ -6,9 +6,11 @@
 	const others = Object.entries(curves).filter(([k]) => !['NL', 'GB', 'pooled'].includes(k));
 	let W = $state(620);
 	const H = 320;
-	const m = { t: 20, r: 110, b: 34, l: 40 };
+	// Short end labels on phones, so the right margin fits in a 375px screen.
+	const narrow = $derived(W < 480);
+	const m = $derived({ t: 20, r: narrow ? 64 : 110, b: 34, l: 40 });
 	const iw = $derived(W - m.l - m.r);
-	const ih = H - m.t - m.b;
+	const ih = $derived(H - m.t - m.b);
 	const yMax = 1.6;
 	const x = (i: number) => m.l + (i / (ages.length - 1)) * iw;
 	const y = (v: number) => m.t + ih - (v / yMax) * ih;
@@ -50,9 +52,15 @@
 				{(vs as number[])[0].toFixed(2)}
 			</text>
 		{/each}
-		<text x={x(5) + 8} y={y(curves.NL[5])} dy="0.3em" class="lab nl-t">Netherlands (24+ rule)</text>
-		<text x={x(5) + 8} y={y(curves.GB[5])} dy="0.3em" class="lab gb-t">UK (25+ code)</text>
-		<text x={x(5) + 8} y={y(curves.pooled[5])} dy="0.3em" class="lab">other EU, pooled</text>
+		<text x={x(5) + 8} y={y(curves.NL[5])} dy="0.3em" class="lab nl-t">
+			{narrow ? 'NL (24+)' : 'Netherlands (24+ rule)'}
+		</text>
+		<text x={x(5) + 8} y={y(curves.GB[5])} dy="0.3em" class="lab gb-t">
+			{narrow ? 'UK (25+)' : 'UK (25+ code)'}
+		</text>
+		<text x={x(5) + 8} y={y(curves.pooled[5])} dy="0.3em" class="lab">
+			{narrow ? 'other EU' : 'other EU, pooled'}
+		</text>
 		<text x={x(3)} y={y(1) - 8} text-anchor="middle" class="hand par">
 			1.0 = in proportion to users
 		</text>

@@ -37,8 +37,9 @@ long-form data story.
 - Charts are hand-written SVG or HTML in Svelte components that measure their box with
   `bind:clientWidth`. No chart library. The Europe map's paths are precomputed (see below), so d3 is
   only a build-time dependency of `scripts/build_map.mjs`.
-- **Fonts:** Atkinson Hyperlegible for body text, Noto Sans (variable) for headings, labels and
-  numbers, both from `@fontsource`. No web-font CDNs on the Svelte pages.
+- **Fonts:** Atkinson Hyperlegible for body text everywhere. Headings, labels and numbers use one
+  sans-serif per page (table below), from `@fontsource-variable`: each route imports its own
+  (`import '@fontsource-variable/ibm-plex-sans/wght.css'`). No web-font CDNs.
 - **Icons:** Lucide, imported one icon at a time (`import FileText from '@lucide/svelte/icons/file-text'`).
   Brand marks (GitHub, Google Scholar) are simple-icons paths in `src/lib/brands.ts`, drawn by
   `BrandIcon.svelte`.
@@ -72,19 +73,39 @@ static/betting/india/      the India story: a static copy of the published blog 
 static/media/<story>/      every other image and video the site uses (built by scripts/, committed)
 ```
 
-### Palettes
+### Palettes, grounds and heading fonts
 
-The home page is plain white and ink. Each story sets its palette with a theme class on its wrapper;
-components read role variables (`--accent`, `--accent-text`, `--accent-soft`, `--hot`, `--cool`,
-`--cool-2`, `--good`, `--warm`, `--hl`, `--men`, `--women`), never hex codes.
+The home page is ink on #f4f4f4 (the ground Diagram Chasing uses) with Noto Sans headings. Each
+story wraps its content in `<div class="page t-x">`. The theme class sets the role variables
+(`--accent`, `--accent-text`, `--accent-soft`, `--hot`, `--cool`, `--cool-2`, `--good`, `--warm`,
+`--hl`, `--men`, `--women`); components read these, never hex codes. A `:root:has(.page.t-x)` rule in
+`global.css` sets the page ground (`--bg`) and heading font (`--f-head`) for the whole window,
+header included. `--paper-2` (bands, empty map cells) is mixed from `--bg`, so it follows the ground.
 
-| Class        | Used by                                            | Source                                     |
-| ------------ | -------------------------------------------------- | ------------------------------------------ |
-| `.t-betting` | betting overview, Europe                           | Coolors e63946 f1faee a8dadc 457b9d 1d3557 |
-| `.t-tv`      | US television                                      | Coolors 00296b 003f88 00509d fdc500 ffd500 |
-| `.t-info`    | information seeking                                | Coolors 006d77 83c5be edf6f9 ffddd2 e29578 |
-| `.t-health`  | health                                             | Coolors f4f1de e07a5f 3d405b 81b29a f2cc8f |
-| `.t-tattle`  | tools, Uli dataset, safety benchmark (Tattle work) | tattle.co.in/theme                         |
+| Class        | Page                | Palette source                             | Ground  | Headings      |
+| ------------ | ------------------- | ------------------------------------------ | ------- | ------------- |
+| `.t-betting` | betting overview    | Coolors 2b2d42 8d99ae edf2f4 ef233c d90429 | #edf2f4 | Public Sans   |
+| `.t-india`   | India (static page) | Coolors 780000 c1121f fdf0d5 003049 669bbc | #fdf0d5 | Mukta         |
+| `.t-europe`  | EU and UK           | Coolors e63946 f1faee a8dadc 457b9d 1d3557 | #f1faee | IBM Plex Sans |
+| `.t-tv`      | US television       | Coolors 00296b 003f88 00509d fdc500 ffd500 | #f1f5fa | Archivo       |
+| `.t-info`    | information seeking | Coolors 006d77 83c5be edf6f9 ffddd2 e29578 | #edf6f9 | Source Sans 3 |
+| `.t-health`  | health              | Coolors f4f1de e07a5f 3d405b 81b29a f2cc8f | #f4f1de | Nunito Sans   |
+| `.t-uli`     | Uli dataset         | tattle.co.in/theme (plum, pink)            | #fbf1f5 | Work Sans     |
+| `.t-bench`   | safety benchmark    | tattle.co.in/theme (indigo, yellow)        | #f3f2f9 | Figtree       |
+| `.t-tools`   | tools               | tattle.co.in/theme (coral, cream)          | #fff7ea | DM Sans       |
+
+Home page entries carry their story's theme class too, so each card's thumbnail and arrow pick up
+that story's accent. Thumbnails are ad stills or Tattle illustrations; where there is no picture,
+`src/routes/Thumb.svelte` draws a small SVG tile. The CDT coverage card has no logo file (the
+download was blocked), so `Coverage.logo` is optional and the card falls back to a text wordmark.
+
+**Highlights** in the prose follow Diagram Chasing: `<span class="highlight hot">young men</span>`,
+a bold word on a tinted pill (`hot`, `cool`, `cool-2`, `good`, `warm`, `men`, `women`, `ink`, or no
+modifier for the accent; add `solid` for white on the full colour). Use them for the few words a
+reader should carry away, in the colours the page's charts use for the same thing.
+
+**Text** on the project pages is taken from the papers (in `docs/papers/`) wherever possible: titles
+are the paper titles, deks come from the abstracts, and section prose from the paper's own sentences.
 
 Older chart code may still use the first-draft names (`--sindoor`, `--neel`, `--marigold`…); they are
 aliases of the role variables in `global.css`.
@@ -97,14 +118,22 @@ with `h2` "Methodology" and `h3` per topic), `.caveat`, `.toggle` (buttons with 
 ## The India story is a static copy
 
 `static/betting/india/index.html` and its `assets/` are a copy of the published betting-apps blog
-(`~/Aatman/code/betting-apps-blog`), rendered by `build_media.py --only india`. The script adds a
-strip at the top and a "Keep reading" block at the end that link back into the portfolio, and
-refuses to write if it finds an unmasked page name or an Indian phone number. Do not edit the copy
-by hand; change the blog or the injected strips in `build_media.py` and rebuild.
+(`~/Aatman/code/betting-apps-blog`), rendered by `build_media.py --only india`. The data, text,
+charts and flow are the blog's; the look is the portfolio's. The script:
 
-It is the one page with exceptions to the rules below: it loads its own Google Fonts and d3 from
-cdnjs, keeps the blog's Hindi display lines, and keeps its own look. Link to it as
-`link('betting/india/index.html')`: the dev server does not serve the folder URL.
+- replaces the blog's lottery-ticket hero with a story head (paper title, dek, byline, ICWSM 2026 and
+  Best Paper Runner-Up badges, one ad) and adds the site header and a "Keep reading" block;
+- drops Google Fonts and copies Mukta and Atkinson Hyperlegible from `node_modules/@fontsource` into
+  `assets/fonts/` (run `pnpm install` first);
+- maps the blog's colours to the Fiery Ocean palette, removes the hand-drawn wobble filters, tilts
+  and offset shadows, and drops the Hindi kicker lines;
+- refuses to write if it finds an unmasked page name or an Indian phone number, before and after
+  these changes, and stops if a piece of blog markup it rewrites has changed.
+
+Do not edit the copy by hand; change the blog or `group_india()` and the `INDIA_*` strings in
+`build_media.py`, and rebuild. The page still loads d3 from cdnjs, and Hindi inside ad text and
+quotes stays, with its translations. Link to it as `link('betting/india/index.html')`: the dev
+server does not serve the folder URL.
 
 ## Rebuilding data and media (rarely needed)
 

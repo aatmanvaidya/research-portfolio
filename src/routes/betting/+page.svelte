@@ -1,5 +1,6 @@
 <!-- Overview of the betting work: one question asked in three markets, with a way into each act. -->
 <script lang="ts">
+	import '@fontsource-variable/public-sans/wght.css';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import Database from '@lucide/svelte/icons/database';
 	import AdGallery, { type GalleryItem } from '#lib/components/AdGallery.svelte';
@@ -32,8 +33,8 @@
 			caption:
 				'Meta ad for the Aviator crash game, India, May 2025. Reproduced from the Meta Ad Library.',
 			big: '99.4%',
-			bigLabel: 'of the paid ads we coded sold easy money',
-			body: 'Betting apps recruit Indian users through Facebook and Instagram ads, surrogate “sports” pages and Instagram promoters. We read the ads, the posts and the one-star reviews that follow, and found the same mismatch everywhere: quick, safe wins in the pitch; blocked withdrawals and losses in the complaints.',
+			bigLabel: 'of annotated Meta ads carry the “Easy Money” narrative',
+			body: 'Users are often acquired through social media promotion, while harms become visible later inside apps and in user complaints. Paid ads frame betting as simple, quick and highly winnable, while Google Play reviews describe difficulty winning, blocked or delayed withdrawals, unclear rules and extractive design.',
 			data: ['10,526 Meta ads', '2,695 Instagram posts', '329,501 Play Store reviews'],
 			stamps: [{ text: 'ICWSM 2026' }, { text: 'Best Paper Runner-Up', tone: 'award' as const }]
 		},
@@ -45,8 +46,8 @@
 			caption:
 				'BetSimple, Spain. Targeted at every gender and adult age; 97% of the people it reached were men.',
 			big: `${Math.round(europe.hist.EU.majority_men * 100)}%`,
-			bigLabel: 'of ads open to everyone still reached mostly men',
-			body: 'In the EU and the UK, Meta must report who saw every gambling ad. Advertisers mostly leave targeting open, yet delivery skews to men and to the young, steered by what the picture shows. Bans and age floors leak at the edges.',
+			bigLabel: 'of EU ads open to all genders and ages reach mostly men',
+			body: 'An advertiser’s targeting settings only determine who is eligible to see an ad; the platform’s delivery algorithms decide who receives it. Gambling ads reach mostly young men, even under open targeting, and the skew is driven by the ad’s creative content. In Italy and Belgium, which ban gambling ads, Meta still delivered over 94 million exposures.',
 			data: ['161,559 ads', '1.43 billion exposures', '27 markets'],
 			stamps: [{ text: 'Under review', tone: 'ink' as const }]
 		},
@@ -57,8 +58,8 @@
 			alt: 'CNN graphic: prediction market odds for the Georgia governor race, source Kalshi',
 			caption: 'CNN News Central, 16 October 2026. CNN via the Internet Archive TV News Archive.',
 			big: `1 in ${Math.round(100 / oct.named_pct)}`,
-			bigLabel: 'CNN broadcasts named a prediction market on screen, October 2026',
-			body: 'Prediction markets turned elections and interest rates into bets. Screening every half-minute of four years of CNN shows their odds moving from the ad breaks into the network’s own news graphics.',
+			bigLabel: 'CNN broadcasts named a prediction market on screen in October 2026',
+			body: 'How often do Kalshi, Polymarket and other prediction markets appear on CNN, and in what role? Screening one frame every 30 seconds from January 2023 to November 2026 shows their odds moving from advertising into the network’s own news graphics.',
 			data: [
 				`${(tv.totals.broadcasts / 1000).toFixed(1)}K broadcasts`,
 				`${(tv.totals.frames / 1e6).toFixed(1)}M frames`,
@@ -149,20 +150,20 @@
 </script>
 
 <svelte:head>
-	<title>Who gets sold the bet · Betting and gambling research · Aatman Vaidya</title>
+	<title>Gambling Ads in India, Europe and on US Television · Aatman Vaidya</title>
 	<meta
 		name="description"
 		content="One question in three markets: how betting and gambling are promoted in India, Europe and on US television, and who that promotion reaches."
 	/>
 </svelte:head>
 
-<div class="t-betting">
+<div class="page t-betting">
 	<ActNav current="all" />
 
 	<StoryHead
 		kicker="Online platforms and measuring harm · three acts"
-		title="Who gets sold the bet"
-		dek="Gambling is among the most restricted things a platform can advertise. I study what happens anyway: which channels the promotion takes, whom it reaches, and what people say happens after they sign up. The same question, asked in three markets with three different rulebooks."
+		title="Gambling Ads in India, Europe and on US Television"
+		dek="Three studies of how betting and gambling are promoted on mainstream platforms, whom that promotion reaches, and what users report afterwards, in three markets with different rules."
 		byline="With Kiran Garimella · 2024 to now"
 		stamps={[
 			{ text: 'Best Paper Runner-Up · ICWSM 2026', tone: 'award' },
@@ -189,15 +190,18 @@
 
 	<article class="flow prose">
 		<p class="lede">
-			A betting ad is a small thing: a phone screen, a multiplier, a promise. Its effects are not
-			small, and they are hard to see from outside. Platforms publish some of their ads but not who
-			saw them; apps publish their downloads but not their losses; broadcasters do not publish
-			anything at all.
+			Online betting and gambling are linked to <span class="highlight hot">
+				financial loss, debt stress and addictive use
+			</span>. The ecosystem is difficult to quantify because recruitment and harm are observed in
+			different places: users are acquired through promotion on social media and television, while
+			harms become visible later, inside apps and in user complaints.
 		</p>
 		<p>
-			Each act below takes one of those blind spots and finds a way in: linking ads to the
-			complaints that follow in India, using Europe’s transparency rules to see whom the delivery
-			algorithm chose, and reading cable news frame by frame in the United States.
+			Each study uses a different public record. In India, we link Meta ads and organic Instagram
+			posts to Google Play reviews. In the EU and the UK, the
+			<span class="highlight cool">Digital Services Act ad repository</span> reports who each ad reached.
+			In the United States, the Internet Archive’s TV News Archive keeps a frame of every CNN broadcast
+			every 30 seconds.
 		</p>
 	</article>
 
@@ -235,12 +239,11 @@
 
 	<section class="flow pitch">
 		<header class="section-head prose">
-			<span class="kicker">The pitch</span>
-			<h2>Easy money, in every market</h2>
+			<span class="kicker">Persuasive frames</span>
+			<h2>Betting presented as easy money</h2>
 			<p>
-				Different laws, different languages, the same promise. In India, 99.4% of the paid ads we
-				coded sold easy money; in the EU and UK sample it was 97% and 95%. Click any ad to enlarge
-				it.
+				The “Easy Money” narrative is present in over 99% of annotated Meta ads in India, and in 97%
+				of EU and 95% of UK gambling ads. Click any ad to enlarge it.
 			</p>
 		</header>
 		<div class="wide">
@@ -256,19 +259,20 @@
 	<article class="flow prose">
 		<header class="section-head">
 			<span class="kicker">Across the three</span>
-			<h2>Three rulebooks, one blind spot</h2>
+			<h2>Rules, data sources and what each can see</h2>
 		</header>
 		<p>
-			The rules differ completely. India’s betting apps work at the edge of the law and of Meta’s
-			own policies. Europe’s operators are licensed, and each country sets its own limits on whom
-			they may target. America’s prediction markets are regulated as financial contracts, outside
-			most gambling law.
+			In India, gambling is regulated primarily at the state level, many platforms position
+			themselves as “games of skill”, and offshore operators target Indian users from outside
+			jurisdiction. In Europe, operators are licensed and each country sets its own limits on
+			advertising. In the United States, prediction markets are regulated federally as financial
+			contracts, outside most state gambling law.
 		</p>
 		<p>
-			Yet in each market the rules govern the wrong place. Platform policies govern what an
-			advertiser asks for, while the delivery system decides who sees the ad. Ad rules govern ads,
-			while promotion moves into fan pages, tipster channels and the news itself. Measuring where
-			promotion actually lands, and for whom, is what this work is about.
+			In each market, the rules address a different point from where exposure happens. Platform
+			policies govern what an advertiser selects, while the delivery system decides who sees the ad.
+			Advertising rules govern ads, while promotion shifts to surrogate pages, tipster channels and
+			news coverage.
 		</p>
 	</article>
 
@@ -312,7 +316,7 @@
 	<section class="flow prose">
 		<header class="section-head">
 			<span class="kicker">Papers</span>
-			<h2>Where the work is written up</h2>
+			<h2>Publications</h2>
 		</header>
 		<ul class="pubs">
 			{#each pubs as p (p.title)}

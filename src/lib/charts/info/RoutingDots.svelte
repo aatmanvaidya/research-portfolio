@@ -2,7 +2,7 @@
      with the median within-person lift beside it. -->
 <script lang="ts">
 	import info from '#lib/data/info.json';
-	import { intentEmoji, intents } from './intents.ts';
+	import { intentIcon, intents } from './intents.ts';
 
 	let { focus = null }: { focus?: string[] | null } = $props();
 	const liftKey: Record<string, keyof typeof info.lift> = {
@@ -34,9 +34,13 @@
 		<span class="lh">weight on ChatGPT vs Google</span>
 	</div>
 	{#each rows as r (r.key)}
+		{@const I = intentIcon(r.intent)}
 		<div class="row" class:dim={focus && !focus.includes(r.intent)}>
 			<span class="lab ui">
-				<b><span aria-hidden="true">{intentEmoji(r.intent)}</span> {r.intent}</b><small>
+				<b>
+					{#if I}<I class="icon ic" aria-hidden="true" />{/if}
+					{r.intent}
+				</b><small>
 					{r.gloss}
 				</small>
 			</span>
@@ -110,6 +114,10 @@
 	}
 	.lab b {
 		font-size: 1.05rem;
+	}
+	.lab b :global(.ic) {
+		color: var(--accent);
+		margin-right: 0.15em;
 	}
 	.lab small {
 		font-size: 0.85rem;

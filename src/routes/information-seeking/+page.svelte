@@ -1,5 +1,11 @@
 <script lang="ts">
+	import '@fontsource-variable/source-sans-3/wght.css';
 	import Bot from '@lucide/svelte/icons/bot';
+	import LayoutGrid from '@lucide/svelte/icons/layout-grid';
+	import Puzzle from '@lucide/svelte/icons/puzzle';
+	import Repeat from '@lucide/svelte/icons/repeat';
+	import Shuffle from '@lucide/svelte/icons/shuffle';
+	import TrendingDown from '@lucide/svelte/icons/trending-down';
 	import Search from '@lucide/svelte/icons/search';
 	import EventStudy from '#lib/charts/info/EventStudy.svelte';
 	import ToolLoop from '#lib/charts/info/ToolLoop.svelte';
@@ -18,19 +24,19 @@
 </script>
 
 <svelte:head>
-	<title>Search for facts, chat for everything else · Aatman Vaidya</title>
+	<title>Information Seeking Across ChatGPT, Google Search and YouTube · Aatman Vaidya</title>
 	<meta
 		name="description"
-		content="Donated ChatGPT and Google histories from 389 people in India show that people did not swap search for chatbots. They split the work by what they want."
+		content="Donated ChatGPT, Gemini, Google Search and YouTube histories from people in India: platforms specialize by functional intent, not topic, and generative AI absorbs new expressive capabilities rather than substituting traditional search."
 	/>
 </svelte:head>
 
-<div class="t-info">
+<div class="page t-info">
 	<StoryHead
 		kicker="How people seek information"
-		title="Search for facts, chat for everything else"
-		dek="Will chatbots replace search? We asked people in India to donate their complete ChatGPT, Google and YouTube histories, and read what they actually asked where. They kept both, and gave each a different job."
-		byline="Aatman Vaidya and Kiran Garimella · In preparation for ACM TOCHI"
+		title="Information Seeking Across ChatGPT, Google Search and YouTube"
+		dek="We investigate how people distribute information-seeking tasks across generative AI and web search, using complete account histories donated by users in India across ChatGPT, Gemini, Google Search and YouTube."
+		byline="Aatman Vaidya and Kiran Garimella · In preparation"
 		stamps={[{ text: 'In preparation' }, { text: `${n(C.requests)} requests`, tone: 'ink' }]}
 	>
 		{#snippet art()}
@@ -60,19 +66,23 @@
 
 	<article class="flow prose">
 		<p class="lede">
-			Since ChatGPT arrived, the forecast has been the same: chatbots will eat search. Most of the
-			evidence comes from surveys, from traffic data, or from a single platform’s logs. Little of it
-			follows the same person moving between tools from one day to the next.
+			Public and academic debates question whether generative AI will displace, cannibalize or
+			complement web search. Server-side log studies analyze prompts or queries at scale but are
+			blind to off-platform behavior; browsing panels log domain visits rather than query text; and
+			surveys are limited by recall. Little of this evidence follows the same person across tools.
 		</p>
 		<p>
-			So we asked for the full record. Through a crowdwork platform, {C.donors} people in India exported
-			and donated their ChatGPT conversation histories and their Google activity archives, covering Google
-			Search, YouTube and Gemini. That is
+			We analyze complete, user-donated account histories from the same individuals in India,
+			capturing the exact text and timestamps of every interaction. {C.donors} people exported and donated
+			their ChatGPT histories and their Google activity archives, covering Google Search, YouTube and
+			Gemini. That is
 			{n(C.records.google_search)} Google searches, {n(C.records.chatgpt)} ChatGPT conversations and {n(
 				C.records.youtube_search
 			)} YouTube searches. Most comparisons below use the {C.paired} people who donated both ChatGPT and
-			Google, across January 2023 to February 2026. A language model, checked against hand labels, sorted
-			each request by its topic and by what the person wanted from it.
+			Google, across January 2023 to February 2026. A unified taxonomy classifies every request by
+			<span class="highlight cool">topic</span> (ten domains) and by
+			<span class="highlight hot">functional intent</span> (eight categories), so that routing can be
+			compared across systems and within individual users.
 		</p>
 	</article>
 
@@ -95,25 +105,29 @@
 		<div class="prose">
 			<header class="section-head">
 				<span class="kicker">
-					<span aria-hidden="true">🗂️</span> 1 · Topics overlap, jobs do not
+					<LayoutGrid class="icon" aria-hidden="true" /> 1 · Topic and intent
 				</span>
-				<h2>Same subjects, different work</h2>
+				<h2>Platforms differ by functional intent, not topic</h2>
 			</header>
 			<p>
-				If you sort requests by subject, the platforms look much alike. Technology and computing is
-				the largest topic on ChatGPT, on Gemini and on Google; finance, education and health appear
-				everywhere. Only YouTube stands apart, with entertainment.
+				The platforms overlap extensively in subject matter. Technology &amp; Computing is the
+				single largest topic across ChatGPT (37.5%), Gemini (35.2%) and Google Search (25.1%).
+				Entertainment dominates YouTube, and content drafting appears frequently on conversational
+				AI, but no
+				<span class="highlight cool">topic</span> is exclusive to a single interface.
 			</p>
 			<p>
-				Sort them instead by what the person wants, and they come apart. Searches are short and name
-				a destination or a fact: a streaming service, an employer, a product, today’s gold price.
-				Prompts are long, conversational, often in Hinglish, and ask for something to be made or for
-				advice about the person’s own situation.
+				Instead, platforms diverge sharply in the
+				<span class="highlight hot">functional move</span> requested. On ChatGPT, requests focus on creation
+				and problem-solving: programming code, formal correspondence, document formatting, and personalized
+				situational advice. On Google, users search for destinations and facts, such as a banking portal
+				or today’s gold rate. On YouTube, Access dominates (59.4%), followed by instructional queries
+				for physical tasks and tutorials.
 			</p>
 		</div>
 		<figure class="fig wide">
 			<p class="fig-title">What people ask each platform for</p>
-			<p class="fig-sub">Flip between topic and intent. The bars stop agreeing.</p>
+			<p class="fig-sub">Switch between topic and intent to compare the two classifications.</p>
 			<ShareGrid />
 		</figure>
 	</section>
@@ -122,20 +136,22 @@
 		<div class="prose">
 			<header class="section-head">
 				<span class="kicker">
-					<span aria-hidden="true">🔀</span> 2 · Every person keeps the split
+					<Shuffle class="icon" aria-hidden="true" /> 2 · Within individual users
 				</span>
-				<h2>Advice goes to the chatbot. Places stay with search.</h2>
+				<h2>The functional division holds within each user</h2>
 			</header>
 			<p>
-				Platform averages could hide two kinds of people, heavy chatbot users and heavy searchers.
-				So we looked within each person: of all the times someone wanted personal advice, what share
-				did they take to ChatGPT rather than Google?
+				Platform averages could reflect different users rather than different uses. We therefore
+				compute, for each user and intent, the share of requests routed to ChatGPT rather than
+				Google Search.
 			</p>
 			<p>
-				People search roughly twenty times for every ChatGPT conversation. Even so, the median
-				person sent half of their requests for personal advice to ChatGPT, a quarter of their
-				requests for something to be made, and almost none of their requests to reach a site or
-				check something local.
+				Participants issue roughly twenty Google queries for every ChatGPT conversation. Even so,
+				the routing share is highest for <span class="highlight hot">Strategic guidance</span>
+				(median 49%), followed by Deliverable (25%), Instructional guidance (21%) and Conceptual knowledge
+				(12%), while dropping near zero for Evaluative guidance, Concrete knowledge, Access and Contextual
+				knowledge. Relative to a Concrete fact lookup, the odds that a user directs a request to ChatGPT
+				rather than Google are {info.odds.strategic} times higher for Strategic guidance.
 			</p>
 		</div>
 		<figure class="fig wide">
@@ -145,11 +161,14 @@
 		</figure>
 		<div class="prose">
 			<p>
-				People differ in how much they use the assistant: the middle half of people send anywhere
-				from 15 to 77 percent of their personal-advice requests to it. They agree on the order.
-				Ranking the eight intents person by person gives a concordance of {info.kendall.w} on a scale
-				where 1 is perfect agreement, and for {Math.round(info.kendall.top_two * 100)}
-				percent of people the intent they most often take to ChatGPT is personal advice or making something.
+				Participants vary in their degree of adoption: the interquartile range for Strategic
+				guidance routing spans from 15% to 77%. The directional ordering is shared. Ranking the
+				eight intents for each individual gives Kendall’s W = {info.kendall.w}, and for {Math.round(
+					info.kendall.top_two * 100
+				)}% of users the single most assistant-directed intent is either Strategic guidance or
+				Deliverable. When individuals seek personal advice or finished artifacts, they turn to
+				conversational assistants; when they seek verifiable facts or web resources, they remain
+				with search.
 			</p>
 		</div>
 	</section>
@@ -157,14 +176,17 @@
 	<section class="flow">
 		<div class="prose">
 			<header class="section-head">
-				<span class="kicker"><span aria-hidden="true">🔁</span> 3 · One task, two tools</span>
-				<h2>The plan comes from the chatbot. The pieces come from search.</h2>
+				<span class="kicker"><Repeat class="icon" aria-hidden="true" /> 3 · Across platforms</span>
+				<h2>Single information tasks span multiple platforms</h2>
 			</header>
 			<p>
-				The numbers say where requests land, not how they connect. For that we read fifteen people’s
-				histories in full, in order, from their first ChatGPT conversation on. The same sequence
-				kept recurring. A need goes to the assistant as a situation and comes back as a plan, a
-				draft or a list of named things. The person then goes to Google to find those things.
+				Quantitative distributions show where categories of requests land, but not how a user
+				coordinates multiple systems during a single task. We read fifteen participants’ complete
+				histories chronologically from their first ChatGPT conversation. Participants routinely used
+				ChatGPT to formulate plans and generate drafts, while using Google Search to locate specific
+				tools, primary sources or documentation to execute those plans. Because current interfaces
+				lack cross-tool integration, users manage this coordination through
+				<span class="highlight">manual handoffs</span>.
 			</p>
 		</div>
 		<figure class="fig wide">
@@ -176,15 +198,16 @@
 		<div class="prose">
 			<header class="section-head">
 				<span class="kicker">
-					<span aria-hidden="true">📉</span> 4 · Did the chatbot eat search?
+					<TrendingDown class="icon" aria-hidden="true" /> 4 · Around adoption
 				</span>
-				<h2>A little less searching, and the same kind</h2>
+				<h2>Search volume declines; search composition does not change</h2>
 			</header>
 			<p>
-				If chatbots replace search, adopting one should do two things: cut how much a person
-				searches, and take away the searches a chatbot handles best, the explanations and the
-				advice. For {info.event.adopters} people whose Google history reaches back far enough, we compared
-				each one with their own past in the half year before and after their first ChatGPT conversation.
+				Under the substitution hypothesis, adopting an assistant should depress overall search
+				traffic and specifically siphon away the queries that chatbots handle best: conceptual
+				explanations and personal advice. We conduct an event study tracking {info.event.adopters} adopters
+				relative to their own pre-adoption baseline, 26 weeks before to 26 weeks after each user’s first
+				ChatGPT conversation.
 			</p>
 		</div>
 		<figure class="fig wide">
@@ -192,33 +215,45 @@
 		</figure>
 		<div class="prose">
 			<p>
-				Searching dipped by about a tenth, and even that is not firmly distinguishable from no
-				change. What people searched for did not move at all: before adoption, 12 percent of their
-				searches were the kind a chatbot could serve, and afterwards it was the same within half a
-				point. The chatbot added a new kind of request, the made thing and the personal question
-				asked in full, rather than taking over the old ones.
+				Prior to adoption, 12.0% of an adopter’s Google queries were for categories a chatbot could
+				serve. Following adoption, this share moved by only −0.4 percentage points, with no
+				detectable pre-trend. Overall search volume experienced a modest downward drift, with query
+				counts falling by approximately 11%. <span class="highlight">
+					Generative AI absorbs new expressive capabilities rather than substituting traditional
+					search.
+				</span>
 			</p>
 		</div>
 	</section>
 
 	<article class="flow prose">
 		<header class="section-head">
-			<span class="kicker"><span aria-hidden="true">🧩</span> 5 · What it means</span>
-			<h2>Design for the whole task</h2>
+			<span class="kicker"><Puzzle class="icon" aria-hidden="true" /> 5 · Discussion</span>
+			<h2>Conversational AI serves unmet needs</h2>
 		</header>
 		<p>
-			For anyone designing or regulating these tools, the useful unit is the task, and a task often
-			spans both tools. People already treat a chatbot and a search engine as two halves of one
-			workflow, and they carry text between them by hand. That is where errors, unverified advice
-			and lost context can slip in, and where better design could help.
+			The two largest categories on ChatGPT are finished artifacts and personal advice. Neither
+			category had a home in search: deliverables reach Google almost exclusively as download
+			queries, and requests for situated advice account for less than one percent of Google traffic.
+			For this cohort, the center of search is reaching named places and checking facts, and the
+			assistant contests its edge.
+		</p>
+		<p>
+			The stakes of these platform choices are high. A search engine returns sources and leaves
+			synthesis and credibility judgments to the user. An assistant returns a single authoritative
+			voice and shows little of where it came from. People send
+			<span class="highlight hot">personal advice and explanation requests</span> to the single voice.
+			Rather than merging the two systems, each could support the handoffs: an assistant’s plan could
+			be exported as a set of editable web searches, and any system that merges the two functions should
+			keep verification visible.
 		</p>
 		<div class="caveat">
 			<p class="ui"><b>Who this is, and isn’t.</b></p>
 			<p>
 				The donors are platform users in India recruited through a crowdwork site: young (median age {C.median_age})
-				and mostly men ({Math.round(C.men * 100)} percent). Google’s generative search features were not
-				broadly available in India during the study, so these are classic web searches. Labels come from
-				a language-model classifier that agreed with hand labels 85 percent of the time; its mistakes
+				and mostly men ({Math.round(C.men * 100)}%). Google’s generative search features were not
+				broadly available in India during the study, so these are classic web searches. Labels come
+				from a language-model classifier that agreed with hand labels 85% of the time; its mistakes
 				cluster on the line between facts and explanations. All example requests are rephrased.
 			</p>
 		</div>

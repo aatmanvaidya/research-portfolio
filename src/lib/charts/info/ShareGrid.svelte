@@ -2,7 +2,7 @@
      by topic the platforms look alike, by intent they split. -->
 <script lang="ts">
 	import info from '#lib/data/info.json';
-	import { intentEmoji, intents, platforms, topicEmoji } from './intents.ts';
+	import { intentIcon, intents, platforms, topicIcon } from './intents.ts';
 
 	type Shares = Record<string, Record<string, number>>;
 	let mode = $state<'topic' | 'intent'>('topic');
@@ -49,13 +49,14 @@
 		</thead>
 		<tbody>
 			{#each rows as r, i (r.k)}
+				{@const I = mode === 'topic' ? topicIcon[r.k] : intentIcon(r.k)}
 				{#if r.family && r.family !== rows[i - 1]?.family}
 					<tr class="fam"><th colspan="5" scope="rowgroup">{r.family}</th></tr>
 				{/if}
 				<tr>
 					<th scope="row">
-						<span class="emo" aria-hidden="true">
-							{mode === 'topic' ? topicEmoji[r.k] : intentEmoji(r.k)}
+						<span class="emo">
+							{#if I}<I class="icon" aria-hidden="true" />{/if}
 						</span>{r.k}
 					</th>
 					{#each platforms as p (p.k)}
@@ -178,5 +179,6 @@
 	.emo {
 		display: inline-block;
 		width: 1.6em;
+		color: var(--accent);
 	}
 </style>
