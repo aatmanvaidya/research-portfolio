@@ -5,6 +5,8 @@
 	import '@fontsource-variable/noto-sans/wght.css';
 	import '#lib/styles/global.css';
 
+	import { afterNavigate } from '$app/navigation';
+	import { tick } from 'svelte';
 	import { media } from '#lib/paths.ts';
 	import InkDefs from '#lib/components/InkDefs.svelte';
 	import Lightbox from '#lib/components/Lightbox.svelte';
@@ -12,6 +14,21 @@
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+
+	function scrollToHash() {
+		const hash = window.location.hash;
+		if (!hash || hash.length < 2) return;
+		const id = decodeURIComponent(hash.slice(1));
+		const el = document.getElementById(id);
+		if (el) el.scrollIntoView({ block: 'start' });
+	}
+
+	afterNavigate(async () => {
+		if (!window.location.hash) return;
+		await tick();
+		scrollToHash();
+		requestAnimationFrame(() => setTimeout(scrollToHash, 80));
+	});
 </script>
 
 <svelte:head>

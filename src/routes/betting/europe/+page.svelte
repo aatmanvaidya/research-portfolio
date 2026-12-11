@@ -18,6 +18,7 @@
 	import SameCreative from '#lib/charts/europe/SameCreative.svelte';
 	import AdGallery, { type GalleryItem } from '#lib/components/AdGallery.svelte';
 	import Img from '#lib/components/Img.svelte';
+	import InkScenes from '#lib/components/InkScenes.svelte';
 	import PaperBox from '#lib/components/PaperBox.svelte';
 	import Stamp from '#lib/components/Stamp.svelte';
 	import StepFlow from '#lib/components/StepFlow.svelte';
@@ -172,6 +173,15 @@
 		{ k: 'Brazil', ...E.br }
 	];
 	const pct = (v: number) => `${Math.round(v * 100)}%`;
+
+	const toc = [
+		{ href: '#s-who', label: '1 · Who is reached' },
+		{ href: '#s-what', label: '2 · What decides' },
+		{ href: '#s-promises', label: '3 · What ads promise' },
+		{ href: '#s-bans', label: '4 · Bans & age floors' },
+		{ href: '#s-discuss', label: '5 · Discussion' },
+		{ href: '#method', label: 'Methodology' }
+	];
 </script>
 
 <svelte:head>
@@ -188,14 +198,27 @@
 		kicker="Act two · Europe and the UK"
 		title="Auditing Gambling Ads on Meta in the EU and the UK"
 		dek="European regulations restrict gambling advertising by controlling who advertisers are allowed to target. Yet on platforms like Facebook and Instagram, an advertiser’s targeting settings only determine who is eligible to see an ad, while the platform’s delivery algorithms decide who actually receives it."
-		byline="Aatman Vaidya and Kiran Garimella · Under review at ACM FAccT 2027"
-		stamps={[{ text: 'Under review' }, { text: '1.43 billion exposures', tone: 'ink' }]}
+		byline="Aatman Vaidya and Kiran Garimella"
+		stamps={[
+			{ text: 'Under review · ACM FAccT 2027' },
+			{ text: '1.43 billion exposures', tone: 'ink' }
+		]}
+		links={[
+			{ label: 'Read the paper', href: pub.href!, kind: 'paper' },
+			{
+				label: 'Dataset (Hugging Face)',
+				href: 'https://huggingface.co/datasets/aatman/gambling-ads',
+				kind: 'data'
+			}
+		]}
 	>
 		{#snippet art()}
 			<figure class="hero-ad">
 				<div class="ink-card">
 					<Img
 						src="media/europe/1086090937061311.webp"
+						width={600}
+						height={600}
 						alt="Spanish tipster ad: AI for sports betting, ChatGPT plus bet365 equals money"
 						caption="BetSimple, Spain. Open to every gender and adult age. 38,579 accounts reached, 97% men, 38% aged 18–24."
 					/>
@@ -208,21 +231,28 @@
 		{/snippet}
 	</StoryHead>
 
+	<nav class="toc ui no-print" aria-label="On this page">
+		{#each toc as t (t.href)}
+			<a href={t.href}>{t.label}</a>
+		{/each}
+	</nav>
+
 	<article class="flow prose">
 		<p class="lede">
-			We use Meta’s Ad Library to audit <strong>
-				127,004 gambling ads in the EU and 34,555 in the UK
-			</strong>, covering 1.43 billion exposures between April 2025 and March 2026. We find that
-			gambling ads reach mostly <span class="highlight men">young men</span> (73% in the EU and 67% in
-			the UK), even when advertisers leave targeting open to all genders and adult ages.
+			We use Meta’s Ad Library to audit
+			<strong>127,004 gambling ads in the EU and 34,555 in the UK</strong>, covering 1.43 billion
+			exposures between April 2025 and March 2026. We find that gambling ads reach mostly
+			<span class="highlight men">young men</span> (73% in the EU and 67% in the UK), even when advertisers
+			leave targeting open to all genders and adult ages.
 		</p>
 		<p>
 			Gambling advertising is among the most tightly regulated forms of commercial promotion in
 			Europe. Dutch law requires that at least 95% of the audience of an online gambling ad is aged
 			24 or older. The UK advertising industry code limits paid social media gambling promotions to
-			users aged 25 and over. <span class="highlight hot">
-				Italy and Belgium prohibit gambling advertising outright
-			</span>. On algorithmic advertising platforms, however, an ad’s audience is not chosen by the
+			users aged 25 and over.
+			<!-- prettier-ignore -->
+			<span class="highlight hot">Italy and Belgium prohibit gambling advertising outright</span>.
+			On algorithmic advertising platforms, however, an ad’s audience is not chosen by the
 			advertiser alone. Advertisers select broad eligibility criteria; the platform’s delivery
 			system decides which accounts see an ad.
 		</p>
@@ -238,7 +268,7 @@
 			<StepFlow steps={pipeline} />
 		</figure>
 
-		<header class="section-head">
+		<header class="section-head" id="s-who">
 			<span class="kicker">1 · Who is reached</span>
 			<h2>Delivery is heavily skewed toward young men</h2>
 		</header>
@@ -255,6 +285,10 @@
 			deliver 69.0% male reach in the EU and 66.3% in the UK, against platform user baselines of
 			47–48%.
 		</p>
+
+		<div class="wide">
+			<InkScenes scene="delivery-gate" />
+		</div>
 
 		<figure class="fig wide">
 			<p class="fig-title">94% of broad EU ads reach mostly men</p>
@@ -278,9 +312,11 @@
 		<p>
 			Because most campaigns leave targeting open, explicit targeting explains little of the
 			aggregate male excess. Of the 25.6-point male excess in EU gambling exposures over user
-			expectation, <span class="highlight warm">
-				disclosed gender targeting accounts for 3.6 points
-			</span>, whereas
+			expectation,
+			<!-- prettier-ignore -->
+			<span class="highlight warm">disclosed gender targeting accounts for 3.6 points</span>,
+			whereas
+			<!-- prettier-ignore -->
 			<span class="highlight cool">22.0 points emerge inside gender-neutral settings</span>.
 		</p>
 
@@ -312,7 +348,7 @@
 			</p>
 		</figure>
 
-		<header class="section-head">
+		<header class="section-head" id="s-what">
 			<span class="kicker">2 · What decides the audience</span>
 			<h2>Advertiser identity, then the creative</h2>
 		</header>
@@ -322,9 +358,10 @@
 			34%. Advertisers also rarely alter their disclosed targeting: among networks with at least
 			five ads, 59% in the EU and 65% in the UK use a single targeting setting across all campaigns.
 			Under identical broad targeting, campaigns from the twelve largest networks still range from
-			64% to 88% male in the EU. <span class="highlight">
-				Advertiser identity alone explains over 60% of the variance
-			</span> in delivered male share.
+			64% to 88% male in the EU.
+			<!-- prettier-ignore -->
+			<span class="highlight">Advertiser identity alone explains over 60% of the variance</span> in delivered
+			male share.
 		</p>
 		<p>
 			At the same time, advertiser identity is not the whole story. To isolate where audience
@@ -347,6 +384,7 @@
 			Two parallel copies of the same creative, from the same advertiser, differ in male share by
 			4.3 points in the EU and 4.7 in the UK, three times the sampling noise. Swapping the creative
 			within the same advertiser and targeting setting increases the gap to 7.1 and 9.0 points.
+			<!-- prettier-ignore -->
 			<span class="highlight hot">Two distinct creatives from the same advertiser</span>, run with
 			identical targeting in the same country, reach audiences almost as different as two unrelated
 			operators.
@@ -379,9 +417,8 @@
 
 		<p>
 			The creative predicts delivery beyond disclosed parameters. Holding advertiser identity and
-			campaign context fixed, <span class="highlight men">
-				sports imagery and prediction charts
-			</span>
+			<!-- prettier-ignore -->
+			campaign context fixed,  <span class="highlight men">sports imagery and prediction charts</span>
 			shift delivery toward men, whereas
 			<span class="highlight women">casino art, slot reels and cartoon graphics</span> pull delivery toward
 			women. Tipster formats featuring odds tables and betting slips reach 84–96% men, compared to 68–69%
@@ -406,7 +443,7 @@
 			(EU) and 62% (UK) of the variance without reference to targeting settings.
 		</p>
 
-		<header class="section-head">
+		<header class="section-head" id="s-promises">
 			<span class="kicker">3 · What the ads promise</span>
 			<h2>Casino games, easy money and synthetic media</h2>
 		</header>
@@ -429,7 +466,7 @@
 			</p>
 		</figure>
 
-		<header class="section-head">
+		<header class="section-head" id="s-bans">
 			<span class="kicker">4 · National rules and platform gatekeeping</span>
 			<h2>Statutory bans and monopoly protections fail to prevent exposure</h2>
 		</header>
@@ -438,9 +475,8 @@
 			Dignity Decree, Belgium since 2023, Bulgaria and Latvia), state monopoly protections
 			(Finland), youth age thresholds and operator licensing regimes. Across the five restricted
 			markets, Meta delivered
-			<span class="highlight hot">
-				{B.ads.toLocaleString('en-GB')} real-money gambling ads and {B.exposures_m} million exposures
-			</span>
+			<!-- prettier-ignore -->
+			<span class="highlight hot">{B.ads.toLocaleString('en-GB')} real-money gambling ads and {B.exposures_m} million exposures</span>
 			in the year to March 2026. These exposures reflect deliberate geographic targeting, with
 			{pct(B.explicit)} coming from ads that explicitly named the restricted country in their settings.
 			Italy is the fourth largest EU market in our dataset, with {B.italy_m} million real-money exposures.
@@ -500,8 +536,9 @@
 			Age floors do not eliminate youth exposure so much as displace it to adjacent age groups. In
 			both the Netherlands and the UK, reach drops sharply at ages 18–24, but surges above every
 			other European market between ages 25 and 44. Men aged 25–34 experience virtually identical
-			rates of problem gambling to men aged 18–24 (<span class="highlight men">6.3% and 6.1%</span>,
-			PGSI score of 8 or more in the Gambling Survey for Great Britain).
+			<!-- prettier-ignore -->
+			rates of problem gambling to men aged 18–24 (<span class="highlight men">6.3% and 6.1%</span>, PGSI
+			score of 8 or more in the Gambling Survey for Great Britain).
 		</p>
 
 		<figure class="fig wide">
@@ -520,6 +557,7 @@
 		<p>
 			We define a Harm Alignment Index that weights each group’s share of exposure by its rate of
 			problem gambling; 1.0 denotes demographic parity. Across all UK gambling ads, the index is
+			<!-- prettier-ignore -->
 			<span class="highlight hot">1.43</span>: 43% higher exposure to problem gambling than
 			population parity. Registered operators’ campaigns using a 25+ floor yield 1.41, virtually
 			identical to campaigns with lower age floors.
@@ -581,7 +619,7 @@
 			</div>
 		</aside>
 
-		<header class="section-head">
+		<header class="section-head" id="s-discuss">
 			<span class="kicker">5 · Discussion</span>
 			<h2>Delivery, not targeting, as the object of regulation</h2>
 		</header>
@@ -595,9 +633,11 @@
 		<p>
 			Audits of algorithmic delivery began in employment, housing and credit, where harm is
 			exclusion and the regulatory goal is demographic parity. Gambling is the opposite case:
+			<!-- prettier-ignore -->
 			<span class="highlight hot">harm is inclusion</span>, falling on the users that delivery
 			algorithms prioritize. Demanding parity would imply expanding gambling ads to women and older
 			groups. Accountability for harmful products needs governance based on
+			<!-- prettier-ignore -->
 			<span class="highlight">harm-weighted exposure</span>.
 		</p>
 		<p>
@@ -667,13 +707,10 @@
 
 <style>
 	.hero-ad {
-		max-width: 19rem;
+		max-width: 19.5rem;
 		margin: 0 auto;
 	}
 	.hero-ad :global(img) {
-		aspect-ratio: 4 / 5;
-		object-fit: cover;
-		object-position: top;
 		border-radius: 6px;
 	}
 	.hero-ad figcaption {
@@ -681,10 +718,36 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.4rem 0.6rem;
-		margin-top: 0.7rem;
+		margin-top: 0.75rem;
 		font-size: 0.85rem;
 		line-height: 1.4;
 		color: var(--ink-2);
+	}
+	.toc {
+		max-width: 72rem;
+		margin: 0 auto 1.25rem;
+		padding: 0.55rem clamp(1.25rem, 4vw, 2.5rem);
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 0.55rem;
+	}
+	.toc a {
+		font-size: 0.8rem;
+		font-weight: 700;
+		text-decoration: none;
+		padding: 0.3em 0.7em;
+		border-radius: 999px;
+		background: var(--card);
+		border: 1px solid var(--rule);
+		color: var(--ink-2);
+	}
+	.toc a:hover {
+		border-color: var(--accent);
+		color: var(--ink);
+	}
+	.section-head,
+	.methodology h2 {
+		scroll-margin-top: 1.25rem;
 	}
 	.exhibit {
 		background: var(--accent-soft);
@@ -702,7 +765,7 @@
 		padding: 1.1rem 1.25rem 1.2rem;
 		box-shadow: none;
 		background: var(--card);
-		border: 0;
+		border: 1px solid var(--rule);
 	}
 	.elsewhere .kicker {
 		display: flex;

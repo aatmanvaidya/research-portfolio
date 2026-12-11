@@ -38,9 +38,11 @@
 			<button class="pic" onclick={() => open(it)} aria-label="Enlarge: {it.alt}">
 				<img src={media(it.src)} alt={it.alt} loading="lazy" decoding="async" />
 				{#if it.video}<span class="play"><Play class="icon" aria-hidden="true" /></span>{/if}
-				{#if it.tag}<span class="tag ui {it.tagTone ?? 'hot'}">{it.tag}</span>{/if}
 			</button>
-			<p class="who ui">{it.who}</p>
+			<div class="head-line">
+				{#if it.tag}<span class="tag ui {it.tagTone ?? 'hot'}">{it.tag}</span>{/if}
+				<p class="who ui">{it.who}</p>
+			</div>
 			<p class="meta ui">{it.meta}</p>
 			{#if it.english}
 				<p class="en"><Languages class="icon" aria-hidden="true" />{it.english}</p>
@@ -56,7 +58,7 @@
 		padding: 0;
 		display: grid;
 		grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-		gap: 1.4rem 1rem;
+		gap: 1.5rem 1rem;
 	}
 	@media (max-width: 52rem) {
 		.gallery {
@@ -68,8 +70,8 @@
 		display: block;
 		width: 100%;
 		padding: 0;
-		border: 0;
-		background: var(--paper-2);
+		border: 1px solid var(--rule);
+		background: #16191e;
 		border-radius: var(--radius);
 		overflow: hidden;
 		cursor: zoom-in;
@@ -78,13 +80,12 @@
 	.pic img {
 		display: block;
 		width: 100%;
-		aspect-ratio: 1;
-		object-fit: cover;
-		object-position: top;
+		aspect-ratio: 4 / 5;
+		object-fit: contain;
 		transition: transform 0.25s;
 	}
 	.pic:hover img {
-		transform: scale(1.03);
+		transform: scale(1.02);
 	}
 	.play {
 		position: absolute;
@@ -95,20 +96,25 @@
 		width: 3rem;
 		height: 3rem;
 		border-radius: 50%;
-		background: rgb(15 18 22 / 0.7);
+		background: rgb(15 18 22 / 0.72);
 		color: white;
 		font-size: 1.3rem;
 	}
+	.head-line {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.35rem 0.45rem;
+		margin: 0.55rem 0 0.15rem;
+	}
 	.tag {
-		position: absolute;
-		left: 0.5rem;
-		top: 0.5rem;
-		font-size: 0.7rem;
+		font-size: 0.68rem;
 		font-weight: 800;
 		letter-spacing: 0.04em;
-		padding: 0.3em 0.55em;
+		padding: 0.22em 0.55em;
 		border-radius: 999px;
 		color: white;
+		line-height: 1.2;
 	}
 	.tag.hot {
 		background: var(--hot);
@@ -119,7 +125,7 @@
 	.who {
 		font-weight: 750;
 		font-size: 0.9rem;
-		margin: 0.55rem 0 0.1rem;
+		margin: 0;
 	}
 	.meta {
 		font-size: 0.8rem;

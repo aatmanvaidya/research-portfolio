@@ -7,6 +7,7 @@
 	import PaperBox from '#lib/components/PaperBox.svelte';
 	import StoryEnd from '#lib/components/StoryEnd.svelte';
 	import StoryHead from '#lib/components/StoryHead.svelte';
+	import { link } from '#lib/paths.ts';
 	import { publications } from '#lib/site.ts';
 
 	const pub = publications.find((p) => p.story === 'uli-dataset/')!;
@@ -26,11 +27,15 @@
 		kicker="Online harm · Tattle Civic Tech"
 		title="The Uli Dataset: An Exercise in Experience Led Annotation of oGBV"
 		dek="A dataset on gendered abuse in three languages, Hindi, Tamil and Indian English, annotated by experts who identify as women or members of the LGBTQIA+ community in South Asia: a participatory approach to creating the datasets that drive AI systems."
-		byline="Arnav Arora, Maha Jinadoss, Cheshta Arora, Denny George, … Aatman Vaidya, Tarunima Prabhakar · WOAH at NAACL 2024"
+		byline="Arnav Arora, Maha Jinadoss, Cheshta Arora, Denny George, … Aatman Vaidya, Tarunima Prabhakar"
 		stamps={[
-			{ text: 'Outstanding Paper · WOAH 2024', tone: 'award' },
+			{ text: 'Outstanding Paper · WOAH, NAACL 2024', tone: 'award' },
 			{ text: '23,266 posts', tone: 'ink' },
 			{ text: 'CC BY 4.0', tone: 'ink' }
+		]}
+		links={[
+			{ label: 'Read the paper', href: pub.href!, kind: 'paper' },
+			{ label: 'GitHub & dataset', href: 'https://github.com/tattle-made/Uli', kind: 'github' }
 		]}
 	>
 		{#snippet art()}
@@ -38,6 +43,8 @@
 				<div class="ink-card">
 					<Img
 						src="media/tools/uli-silencing.webp"
+						width={1229}
+						height={699}
 						alt="Illustration: a woman covers her mouth while a phone screen fills with faces"
 						caption="Illustration from Tattle’s work on the silencing effect of online abuse. {credit}."
 					/>
@@ -52,15 +59,16 @@
 			Online gender-based violence has grown with the adoption of the internet and social media, and
 			its effects are worse in the Global majority, where many users use social media in languages
 			other than English. Tackling gendered abuse at scale needs automated detection, which depends
-			on <span class="highlight">language- and context-specific datasets</span>. These are sparse
-			beyond English and a few other languages.
+			<!-- prettier-ignore -->
+			on   <span class="highlight">language- and context-specific datasets</span>. These are sparse beyond
+			English and a few other languages.
 		</p>
 		<p>
 			The dataset was created as part of a larger project to build
-			<a href="../tools/#uli">Uli</a>, a browser-based tool to help mitigate the effects of online
-			gender-based violence on those at the receiving end of it. Both the definition of gendered
-			abuse and the annotations came from activists and researchers who identify as a marginalized
-			gender and have encountered or responded to online or offline abuse.
+			<a href={link('tools/#uli')}>Uli</a>, a browser-based tool to help mitigate the effects of
+			online gender-based violence on those at the receiving end of it. Both the definition of
+			gendered abuse and the annotations came from activists and researchers who identify as a
+			marginalized gender and have encountered or responded to online or offline abuse.
 		</p>
 
 		<figure class="fig wide">
@@ -78,9 +86,9 @@
 			in India. They all situated themselves on the LGBTQIA+ spectrum, and at least a third
 			identified with vulnerable religious and caste backgrounds in India, Muslim and Dalit. The
 			experts were compensated per post, and their engagement could be ended whenever they wished.
-			<span class="highlight">
-				All the annotators, except one who requested anonymity, are listed as co-authors
-			</span> on the paper.
+			<!-- prettier-ignore -->
+			<span class="highlight">All the annotators, except one who requested anonymity, are listed as co-authors</span>
+			on the paper.
 		</p>
 
 		<figure class="fig wide">
@@ -119,10 +127,11 @@
 		</figure>
 
 		<p>
-			In <span class="highlight hot">6,058 posts</span>, at least one annotator annotated the first
-			two labels differently: 1,342 in English, 3,094 in Hindi and 1,622 in Tamil. From the
-			perspective of the expert annotators, any form of hate speech directed at a person of
-			marginalized gender is gendered abuse, even if the terms used are not gendered.
+			<!-- prettier-ignore -->
+			In   <span class="highlight hot">6,058 posts</span>, at least one annotator annotated the first two
+			labels differently: 1,342 in English, 3,094 in Hindi and 1,622 in Tamil. From the perspective
+			of the expert annotators, any form of hate speech directed at a person of marginalized gender
+			is gendered abuse, even if the terms used are not gendered.
 		</p>
 
 		<header class="section-head">
@@ -141,6 +150,8 @@
 		<figure class="fig wide solo">
 			<Img
 				src="media/tools/woah-award.webp"
+				width={1050}
+				height={1400}
 				alt="The Uli dataset presentation on a large screen in a conference hall, with remote presenters in video tiles"
 				caption="Presenting the Uli dataset at WOAH, NAACL 2024. Photo, {credit}."
 			/>
@@ -187,7 +198,7 @@
 	.hero figcaption {
 		font-size: 0.78rem;
 		color: var(--ink-3);
-		margin-top: 0.4rem;
+		margin-top: 0.55rem;
 	}
 	.solo {
 		width: 100%;

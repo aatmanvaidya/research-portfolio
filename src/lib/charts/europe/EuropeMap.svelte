@@ -146,7 +146,7 @@
 					</div>
 					<div>
 						<dt>Per adult user</dt>
-						<dd>{info.per_user.toFixed(2)}</dd>
+						<dd>{info.per_user.toFixed(1)}</dd>
 					</div>
 				</dl>
 				<p class="vs ui">

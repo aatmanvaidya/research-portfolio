@@ -26,7 +26,7 @@
 			: conv(info.event.share_ai, (b) => b * 100)
 	);
 	const pooled = $derived(mode === 'volume' ? pctChange(C.volume) : C.beta * 100);
-	const yr = $derived(mode === 'volume' ? [-40, 40] : [-5, 5]);
+	const yr = $derived(mode === 'volume' ? [-46, 46] : [-5, 5]);
 	const ticks = $derived(mode === 'volume' ? [-40, -20, 0, 20, 40] : [-4, -2, 0, 2, 4]);
 
 	const x = (t: number) => m.l + ((t + 13.5) / 27) * (W - m.l - m.r);
@@ -97,7 +97,12 @@
 			<circle cx={x(p.t)} cy={y(p.y)} r={p.t === -1 ? 4 : 3.6} class:ref={p.t === -1} />
 		{/each}
 		<line x1={x(-0.5)} x2={x(13.5)} y1={y(pooled)} y2={y(pooled)} class="pooled" />
-		<text x={x(13.4)} y={y(pooled) + (pooled < 0 ? 16 : -8)} text-anchor="end" class="hand lab">
+		<text
+			x={x(13.3)}
+			y={y(pooled) + (mode === 'volume' ? -12 : -10)}
+			text-anchor="end"
+			class="hand lab halo"
+		>
 			average after: {fmt(pooled)}{unit}
 		</text>
 		<line x1={x(-0.5)} x2={x(-0.5)} y1={m.t - 6} y2={H - m.b} class="adopt" />
@@ -181,7 +186,14 @@
 		stroke-width: 1.5;
 	}
 	.lab {
-		font-size: 15px;
+		font-size: 14.5px;
+		font-weight: 650;
 		fill: var(--ink);
+	}
+	.halo {
+		paint-order: stroke;
+		stroke: var(--bg);
+		stroke-width: 4px;
+		stroke-linejoin: round;
 	}
 </style>

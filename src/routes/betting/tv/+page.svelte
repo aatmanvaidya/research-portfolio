@@ -42,10 +42,17 @@
 		kicker="Act three · United States"
 		title="Prediction Markets on US Cable News"
 		dek="How often do Kalshi, Polymarket and other prediction markets appear on CNN, in its captions and on screen, from January 2023 to November 2026, and in what role: as advertising, or inside the network’s own news graphics?"
-		byline="Aatman Vaidya and Kiran Garimella · Ongoing; numbers are preliminary"
+		byline="Aatman Vaidya and Kiran Garimella"
 		stamps={[
-			{ text: 'Work in progress' },
+			{ text: 'Work in progress · preliminary' },
 			{ text: `${(T.frames / 1e6).toFixed(1)}M frames screened`, tone: 'ink' }
+		]}
+		links={[
+			{
+				label: 'CNN dataset (Hugging Face)',
+				href: 'https://huggingface.co/datasets/aatman/us-cable-news',
+				kind: 'data'
+			}
 		]}
 	>
 		{#snippet art()}
@@ -53,7 +60,13 @@
 				<div class="bezel ink-card">
 					<div class="screen">
 						{#each channels as c, i (c)}
-							<img src={media(`media/tv/${c}.webp`)} alt="" class:on={i === ch} />
+							<img
+								src={media(`media/tv/${c}.webp`)}
+								alt=""
+								width="720"
+								height="402"
+								class:on={i === ch}
+							/>
 						{/each}
 						<span class="live ui">CH {ch + 1}</span>
 					</div>
@@ -80,8 +93,8 @@
 			2026, {(T.frames / 1e6).toFixed(1)} million frames, and a vision-language model screened each one
 			for betting odds or prediction markets. A second pass described the frames it flagged: which platform,
 			where on screen, and whether it was an
-			<span class="highlight warm">ad or sponsored segment</span>
-			or
+			<span class="highlight warm">ad or sponsored segment</span> or
+			<!-- prettier-ignore -->
 			<span class="highlight hot">CNN’s own news graphic</span>.
 		</p>
 	</article>
@@ -108,6 +121,7 @@
 						Counted by frame, appearances inside
 						<span class="highlight hot">CNN’s own news graphics</span> jump from about ten a month
 						to 92 in December 2025 and keep rising, far ahead of the
+						<!-- prettier-ignore -->
 						<span class="highlight warm">ads</span>. By January 2026, CNN News Central was running
 						graphics branded “Kalshi Prediction Tracker”.
 					</p>
@@ -144,8 +158,10 @@
 		</header>
 		<p>
 			The frames below are a sample of what the screening flagged. Some are
+			<!-- prettier-ignore -->
 			<span class="highlight warm">ads</span>: Kalshi’s campaign with Giannis Antetokounmpo, a
 			contract on a March rate cut “paying 13.4x”, DraftKings’ “spend $5, get $200”. More are
+			<!-- prettier-ignore -->
 			<span class="highlight hot">CNN’s own graphics</span>, quoting market prices alongside polls,
 			on the Georgia governor’s race, Texas turnout, a NASA moon landing and a California wage rule
 			for goat herders.
@@ -230,6 +246,11 @@
 	.graphic-in {
 		width: 100%;
 		padding: 1rem 1.2rem 0.6rem;
+	}
+	@media (max-width: 60rem) {
+		.graphic-in {
+			padding: 0.7rem 0.75rem 0.4rem;
+		}
 	}
 	.step-card p:last-child {
 		margin-bottom: 0.5rem;

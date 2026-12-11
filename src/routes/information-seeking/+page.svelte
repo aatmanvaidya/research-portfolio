@@ -22,7 +22,6 @@
 	const C = info.cohort;
 	const n = (v: number) => v.toLocaleString('en-GB');
 
-	// The four donated histories, with units and spans from Table 1 of the paper.
 	const sources = [
 		{
 			brand: 'chatgpt',
@@ -53,6 +52,15 @@
 			span: 'Dec 2010 – Feb 2026'
 		}
 	] as const;
+
+	const toc = [
+		{ href: '#s-intent', label: '1 · Topic vs. intent' },
+		{ href: '#s-within', label: '2 · Within users' },
+		{ href: '#s-handoffs', label: '3 · Manual handoffs' },
+		{ href: '#s-adoption', label: '4 · Around adoption' },
+		{ href: '#s-discuss', label: '5 · Discussion' },
+		{ href: '#method', label: 'Methodology' }
+	];
 </script>
 
 <svelte:head>
@@ -68,8 +76,12 @@
 		kicker="How people seek information"
 		title="Information Seeking Across ChatGPT, Google Search and YouTube"
 		dek="We investigate how people distribute information-seeking tasks across generative AI and web search, using complete account histories donated by users in India across ChatGPT, Gemini, Google Search and YouTube."
-		byline="Aatman Vaidya and Kiran Garimella · In preparation"
-		stamps={[{ text: 'In preparation' }, { text: `${n(C.requests)} requests`, tone: 'ink' }]}
+		byline="Aatman Vaidya and Kiran Garimella"
+		stamps={[
+			{ text: 'In preparation · ACM TOCHI' },
+			{ text: `${n(C.requests)} requests`, tone: 'ink' }
+		]}
+		links={[{ label: 'Read the paper', href: pub.href!, kind: 'paper' }]}
 	>
 		{#snippet art()}
 			<div class="desk" aria-hidden="true">
@@ -95,6 +107,12 @@
 			</div>
 		{/snippet}
 	</StoryHead>
+
+	<nav class="toc ui no-print" aria-label="On this page">
+		{#each toc as t (t.href)}
+			<a href={t.href}>{t.label}</a>
+		{/each}
+	</nav>
 
 	<article class="flow prose">
 		<p class="lede">
@@ -154,7 +172,7 @@
 
 	<section class="flow">
 		<div class="prose">
-			<header class="section-head">
+			<header class="section-head" id="s-intent">
 				<span class="kicker">
 					<LayoutGrid class="icon" aria-hidden="true" /> 1 · Topic and intent
 				</span>
@@ -164,8 +182,7 @@
 				The platforms overlap extensively in subject matter. Technology &amp; Computing is the
 				single largest topic across ChatGPT (37.5%), Gemini (35.2%) and Google Search (25.1%).
 				Entertainment dominates YouTube, and content drafting appears frequently on conversational
-				AI, but no
-				<span class="highlight cool">topic</span> is exclusive to a single interface.
+				AI, but no <span class="highlight cool">topic</span> is exclusive to a single interface.
 			</p>
 			<p>
 				Instead, platforms diverge sharply in the
@@ -185,7 +202,7 @@
 
 	<section class="flow">
 		<div class="prose">
-			<header class="section-head">
+			<header class="section-head" id="s-within">
 				<span class="kicker">
 					<Shuffle class="icon" aria-hidden="true" /> 2 · Within individual users
 				</span>
@@ -226,7 +243,7 @@
 
 	<section class="flow">
 		<div class="prose">
-			<header class="section-head">
+			<header class="section-head" id="s-handoffs">
 				<span class="kicker"><Repeat class="icon" aria-hidden="true" /> 3 · Across platforms</span>
 				<h2>Single information tasks span multiple platforms</h2>
 			</header>
@@ -237,6 +254,7 @@
 				ChatGPT to formulate plans and generate drafts, while using Google Search to locate specific
 				tools, primary sources or documentation to execute those plans. Because current interfaces
 				lack cross-tool integration, users manage this coordination through
+				<!-- prettier-ignore -->
 				<span class="highlight">manual handoffs</span>.
 			</p>
 		</div>
@@ -247,7 +265,7 @@
 
 	<section class="flow">
 		<div class="prose">
-			<header class="section-head">
+			<header class="section-head" id="s-adoption">
 				<span class="kicker">
 					<TrendingDown class="icon" aria-hidden="true" /> 4 · Around adoption
 				</span>
@@ -269,16 +287,15 @@
 				Prior to adoption, 12.0% of an adopter’s Google queries were for categories a chatbot could
 				serve. Following adoption, this share moved by only −0.4 percentage points, with no
 				detectable pre-trend. Overall search volume experienced a modest downward drift, with query
-				counts falling by approximately 11%. <span class="highlight">
-					Generative AI absorbs new expressive capabilities rather than substituting traditional
-					search.
-				</span>
+				counts falling by approximately 11%.
+				<!-- prettier-ignore -->
+				<span class="highlight">Generative AI absorbs new expressive capabilities rather than substituting traditional search.</span>
 			</p>
 		</div>
 	</section>
 
 	<article class="flow prose">
-		<header class="section-head">
+		<header class="section-head" id="s-discuss">
 			<span class="kicker"><Puzzle class="icon" aria-hidden="true" /> 5 · Discussion</span>
 			<h2>Conversational AI serves unmet needs</h2>
 		</header>
@@ -357,6 +374,32 @@
 	}
 	section.flow {
 		margin: 0;
+	}
+	.toc {
+		max-width: 72rem;
+		margin: 0 auto 1.25rem;
+		padding: 0.55rem clamp(1.25rem, 4vw, 2.5rem);
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 0.55rem;
+	}
+	.toc a {
+		font-size: 0.8rem;
+		font-weight: 700;
+		text-decoration: none;
+		padding: 0.3em 0.7em;
+		border-radius: 999px;
+		background: var(--card);
+		border: 1px solid var(--rule);
+		color: var(--ink-2);
+	}
+	.toc a:hover {
+		border-color: var(--accent);
+		color: var(--ink);
+	}
+	.section-head,
+	.methodology h2 {
+		scroll-margin-top: 1.25rem;
 	}
 	.caveat b {
 		font-size: 1.05rem;

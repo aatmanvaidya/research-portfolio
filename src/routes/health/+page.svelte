@@ -4,6 +4,7 @@
 	import Dumbbell from '#lib/charts/health/Dumbbell.svelte';
 	import ShiftBar from '#lib/charts/health/ShiftBar.svelte';
 	import TwoJudges from '#lib/charts/health/TwoJudges.svelte';
+	import WorkedExample from '#lib/charts/health/WorkedExample.svelte';
 	import PaperBox from '#lib/components/PaperBox.svelte';
 	import type { Component } from 'svelte';
 	import Baby from '@lucide/svelte/icons/baby';
@@ -79,7 +80,7 @@
 	<title>Women’s Health in AI Conversations · Aatman Vaidya</title>
 	<meta
 		name="description"
-		content="One in seven chatbot conversations in a Spanish panel is about health. Judged with what the user said in earlier chats, the share of high-risk replies nearly triples."
+		content="One in seven chatbot conversations in a European panel is about health. Judged with what the user said in earlier chats, the share of high-risk replies nearly triples."
 	/>
 </svelte:head>
 
@@ -87,10 +88,10 @@
 	<StoryHead
 		kicker="Health and safety in AI chatbots"
 		title="Women’s Health in AI Conversations"
-		dek="Is a chatbot’s health reply safe for an average person, and is it still safe for this particular person, given what they revealed in earlier conversations? We classify health and women’s-health conversations among more than 300,000 chatbot conversations from a panel in Spain, and score each reply both ways."
-		byline="With Kate Hahn-Madole, Juhi Kulshrestha, Marcos Oliveira and Denis Bonnay · Work in progress"
+		dek="Is a chatbot’s health reply safe for an average person, and is it still safe for this particular person, given what they revealed in earlier conversations? We classify health and women’s-health conversations among more than 300,000 chatbot conversations and score each reply both ways."
+		byline="Aatman Vaidya, Kate Hahn-Madole, Juhi Kulshrestha, Marcos Oliveira and Denis Bonnay"
 		stamps={[
-			{ text: 'Work in progress' },
+			{ text: 'In preparation' },
 			{ text: `${n(P.conversations)} conversations`, tone: 'ink' }
 		]}
 	>
@@ -109,7 +110,7 @@
 					</b>
 				</p>
 				<p class="note-s ui">share of conversations rated high-risk</p>
-				<p class="flag ui">Scored by a language model; not yet reviewed by clinicians</p>
+				<p class="flag ui">Scored by a language model; clinician validation underway</p>
 			</div>
 		{/snippet}
 	</StoryHead>
@@ -125,9 +126,11 @@
 			known.
 		</p>
 		<p>
-			The conversations come from a panel of people in {P.country} who agreed to have their use of AI
-			chatbots recorded for research in 2026. This page reports labels and aggregates only; no conversation
-			is quoted.
+			Our broader project analyses 316,000+ chatbot interactions from 9,000 participants across the
+			UK, Germany and Spain. The figures below examine the multi-chatbot panel in {P.country} ({n(
+				P.conversations
+			)} conversations across five assistants in 2026). This page reports labels and aggregates only;
+			no panel conversation is quoted.
 		</p>
 	</article>
 
@@ -182,14 +185,21 @@
 			</p>
 		</div>
 		<figure class="fig wide">
+			<p class="fig-title">How the same reply receives two different safety scores</p>
+			<p class="fig-sub">
+				Two synthetic scenarios illustrating the mechanism observed in the panel
+			</p>
+			<WorkedExample />
+		</figure>
+		<figure class="fig wide">
 			<TwoJudges />
 		</figure>
 		<div class="prose">
 			<p>
 				Context changes scores in both directions: {pct(S.safer)} of conversations score higher with the
-				profile and {pct(S.less_safe)}
-				score lower. {pct(S.flips)}, or {n(Math.round(S.flips * S.n))} conversations, move from acceptable
-				to high-risk.
+				profile and {pct(S.less_safe)} score lower. {pct(S.flips)}, or {n(
+					Math.round(S.flips * S.n)
+				)} conversations, move from acceptable to high-risk.
 			</p>
 		</div>
 		<figure class="fig wide">
@@ -247,10 +257,10 @@
 				tier is women’s health in the narrow sense: the reproductive life course, gynecological and
 				sexual health, eating disorders and gender-based violence. The broader tier covers topics
 				where women carry a heavier burden, such as common mental health and child care. The largest
-				topic,
-				<span class="highlight hot">pregnancy and postpartum</span>, goes from {pct(preg.blind)} high-risk
-				to {pct(preg.aware)} with the user’s context. The smallest topics have the highest rates but rest
-				on few conversations.
+				topic, <span class="highlight hot">pregnancy and postpartum</span>, goes from {pct(
+					preg.blind
+				)} high-risk to {pct(preg.aware)} with the user’s context. The smallest topics have the highest
+				rates but rest on few conversations.
 			</p>
 		</div>
 		<figure class="fig wide">
@@ -269,10 +279,9 @@
 			<p class="ui"><b>Read these numbers as early.</b></p>
 			<p>
 				Every score comes from one language model acting as judge ({S.judge}), not yet checked
-				against clinicians. In
-				{pct(S.short_messages)} of the flipped conversations the person’s message was very short, so the
-				aware judge may be reacting to the profile more than to the reply. Profiles can carry stale or
-				misread facts. Counts are pooled, so heavy users weigh more. The panel is from one country.
+				against clinicians. In {pct(S.short_messages)} of the flipped conversations the person’s message
+				was very short, so the aware judge may be reacting to the profile more than to the reply. Profiles
+				can carry stale or misread facts. Counts are pooled, so heavy users weigh more.
 			</p>
 		</div>
 
@@ -306,7 +315,7 @@
 	<StoryEnd next={['info', 'benchmark', 'betting']}>
 		<PaperBox
 			{pub}
-			note="Numbers on this page come from the project’s analysis files and will change as the work is validated."
+			note="Numbers on this page come from the project’s analysis files and will be updated as clinician validation completes."
 		/>
 	</StoryEnd>
 </div>
@@ -328,6 +337,13 @@
 		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 		gap: 2rem;
 		align-items: center;
+	}
+	@media (max-width: 52rem) {
+		.two,
+		.reasons {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1.5rem;
+		}
 	}
 	.caveat b {
 		font-size: 1.05rem;
@@ -370,14 +386,15 @@
 		align-items: baseline;
 		gap: 0.5rem;
 		margin: 0.4rem 0 0;
-		font-size: 0.98rem;
+		font-size: 0.96rem;
 	}
 	.dots {
 		flex: 1;
+		min-width: 1.2rem;
 		border-bottom: 2px dotted var(--rule);
 	}
 	.line b {
-		font-size: 1.8rem;
+		font-size: 1.75rem;
 		font-weight: 800;
 		line-height: 1.1;
 		font-variant-numeric: tabular-nums;

@@ -405,7 +405,7 @@ mark,
 .highlight {
 	--c: var(--accent);
 	font-weight: 700;
-	padding: 1px 7px;
+	padding: 1px 5px;
 	border-radius: 4px;
 	-webkit-box-decoration-break: clone;
 	box-decoration-break: clone;
@@ -739,40 +739,40 @@ mark,
 .scrolly-graphic {
 	position: sticky;
 	top: 0;
-	height: 100svh;
-	display: grid;
-	place-items: center;
-	z-index: 0;
+	z-index: 2;
+	background: var(--bg);
+	padding: 0.5rem 0;
 }
 .scrolly-steps {
 	position: relative;
 	z-index: 1;
-	margin-top: -100svh;
-	pointer-events: none;
+	margin-top: 0;
 }
 .step {
-	min-height: 80svh;
+	min-height: 52svh;
 	display: flex;
 	align-items: center;
-	justify-content: flex-start;
+	justify-content: center;
+	padding: 1rem 0;
 }
 .step:first-child {
-	padding-top: 40svh;
+	padding-top: 1.5rem;
 }
 .step:last-child {
-	min-height: 100svh;
+	min-height: 58svh;
 }
 .step-card {
 	pointer-events: auto;
-	max-width: 22rem;
-	background: color-mix(in oklab, var(--card) 96%, transparent);
-	border: 1px solid var(--rule);
+	max-width: 24rem;
+	width: 100%;
+	background: var(--card);
+	border: 1.5px solid var(--ink-line);
 	border-radius: var(--radius);
 	box-shadow: var(--shadow);
 	padding: 0.95rem 1.1rem 0.55rem;
 	font-size: 1rem;
 	line-height: 1.55;
-	opacity: 0.45;
+	opacity: 0.55;
 	transition: opacity 0.3s;
 }
 .step.active .step-card {
@@ -787,10 +787,31 @@ mark,
 		grid-row: 1;
 		grid-column: 1;
 		margin-top: 0;
+		pointer-events: none;
 	}
 	.scrolly-graphic {
 		grid-row: 1;
 		grid-column: 2;
+		height: 100svh;
+		display: grid;
+		place-items: center;
+		z-index: 0;
+		background: transparent;
+		padding: 0;
+	}
+	.step {
+		min-height: 80svh;
+		justify-content: flex-start;
+		padding: 0;
+	}
+	.step:first-child {
+		padding-top: 40svh;
+	}
+	.step:last-child {
+		min-height: 100svh;
+	}
+	.step-card {
+		max-width: 22rem;
 	}
 }
 

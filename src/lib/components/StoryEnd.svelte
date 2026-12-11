@@ -38,6 +38,8 @@
 	.paper {
 		max-width: 40rem;
 		margin: 0 auto;
+		display: grid;
+		gap: 1rem;
 	}
 	.next {
 		display: grid;

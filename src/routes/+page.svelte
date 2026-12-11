@@ -13,7 +13,11 @@
 	import Thumb, { type Art } from './Thumb.svelte';
 
 	const dirIcons: Record<string, Component> = { harm: Radar, safety: Bot, tools: Wrench };
-	const sub: Record<string, string> = { india: 'India', europe: 'EU & UK', tv: 'US' };
+	const sub: Record<string, string> = {
+		india: 'Act 1 · India',
+		europe: 'Act 2 · EU & UK',
+		tv: 'Act 3 · US TV'
+	};
 
 	/** A picture from the project, or a drawn tile (Thumb.svelte) where there is none. */
 	const thumbs: Record<string, string | Art> = {
@@ -56,13 +60,14 @@
 			</p>
 			<p class="lead">
 				My research focuses on harms in <span class="highlight t-europe">online platforms</span> and
+				<!-- prettier-ignore -->
 				<span class="highlight t-info">AI chatbots</span>, combining
-				<span class="tone">large-scale</span>
-				empirical audits, analysis of <span class="tone">real-world</span> user interactions, and
-				<span class="tone">community-informed</span>
-				research. Through this work, I seek to understand how harms perpetuate, how people experience
-				and navigate them, and how these insights can inform the
-				<span class="highlight t-tools">design</span> of safer and more accountable systems.
+				<span class="tone">large-scale</span> empirical audits, analysis of
+				<span class="tone">real-world</span> user interactions, and
+				<span class="tone">community-informed</span> research. Through this work, I seek to
+				understand how harms perpetuate, how people experience and navigate them, and how these
+				insights can inform the <span class="highlight t-tools">design</span> of safer and more accountable
+				systems.
 			</p>
 			<p class="how">
 				This portfolio presents a selection of my work. Each project opens into a data story with
@@ -94,7 +99,7 @@
 									{#if t && isArt(t)}
 										<Thumb kind={t} />
 									{:else if t}
-										<img src={media(t)} alt="" loading="lazy" />
+										<img src={media(t)} alt="" width="120" height="120" decoding="async" />
 									{/if}
 								</span>
 								<span class="body">
@@ -102,6 +107,7 @@
 									<span class="t">{e.title}</span>
 									<span class="meta ui">
 										<span class="venue">{e.venue}</span>
+										{#if e.scale}<span class="scale">· {e.scale}</span>{/if}
 										{#if e.award}<Stamp tone="award" size="sm">{e.award}</Stamp>{/if}
 									</span>
 								</span>
@@ -270,7 +276,7 @@
 		padding: 1.2rem 1.1rem 0.8rem;
 		border-top: 5px solid var(--accent);
 		box-shadow: 0 1px 2px rgb(16 24 40 / 0.05);
-		scroll-margin-top: 1rem;
+		scroll-margin-top: 1.25rem;
 	}
 	.dir header {
 		padding-bottom: 0.8rem;
@@ -299,10 +305,10 @@
 	}
 	.dir li a {
 		display: grid;
-		grid-template-columns: 3.6rem minmax(0, 1fr) auto;
-		gap: 0.8rem;
+		grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+		gap: 0.75rem;
 		align-items: center;
-		padding: 0.6rem 0.5rem;
+		padding: 0.55rem 0.5rem;
 		margin: 0 -0.5rem;
 		border-radius: 10px;
 		text-decoration: none;
@@ -312,10 +318,10 @@
 		color: inherit;
 	}
 	.dir li.sub a {
-		grid-template-columns: 2.8rem minmax(0, 1fr) auto;
-		margin-left: 1rem;
-		padding-top: 0.45rem;
-		padding-bottom: 0.45rem;
+		grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+		margin-left: 0.85rem;
+		padding-top: 0.35rem;
+		padding-bottom: 0.35rem;
 	}
 	.dir li.sub {
 		position: relative;
@@ -323,7 +329,7 @@
 	.dir li.sub::before {
 		content: '';
 		position: absolute;
-		left: 0.3rem;
+		left: 0.25rem;
 		top: 0;
 		bottom: 0;
 		border-left: 2px solid var(--rule);
@@ -345,21 +351,21 @@
 	.body {
 		display: flex;
 		flex-direction: column;
-		gap: 0.25rem;
+		gap: 0.2rem;
 		min-width: 0;
 	}
 	.t {
 		font-family: var(--f-head);
 		font-weight: 700;
-		font-size: 0.98rem;
-		line-height: 1.3;
+		font-size: 0.96rem;
+		line-height: 1.28;
 		text-wrap: pretty;
 	}
 	.sub .t {
-		font-size: 0.92rem;
+		font-size: 0.89rem;
 	}
 	.place {
-		font-size: 0.66rem;
+		font-size: 0.65rem;
 		font-weight: 800;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
@@ -369,10 +375,14 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.3rem 0.5rem;
-		font-size: 0.78rem;
+		gap: 0.25rem 0.4rem;
+		font-size: 0.76rem;
 		font-weight: 600;
 		color: var(--ink-3);
+	}
+	.scale {
+		color: var(--ink-2);
+		font-weight: 650;
 	}
 	.dir li a :global(.go) {
 		color: var(--accent);
@@ -386,7 +396,7 @@
 
 	.band {
 		margin-top: 3rem;
-		scroll-margin-top: 1rem;
+		scroll-margin-top: 1.25rem;
 	}
 	.label {
 		font-size: 0.8rem;

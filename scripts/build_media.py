@@ -55,18 +55,53 @@ def webp(src: Path, dest: Path, max_side: int = 1400, quality: int = 80) -> None
 # and flat cards instead of the hand-drawn, lottery-ticket styling. Hindi kicker lines are dropped
 # (the site's UI is in English); Hindi inside ad text and quotes stays, with its translations.
 INDIA_TITLE = "Quantifying the Illicit Ecosystem of Betting Apps in India"
-INDIA_TOP = """<header id="pf-top"><a class="mark" href="../../"><span class="name">Aatman Vaidya</span><span class="sub">Research portfolio</span></a><nav aria-label="Site"><a href="../../#harm">Platforms and harm</a><a href="../../#safety">Human–AI safety</a><a href="../../#tools">Tools</a><a href="../../#pubs">Publications</a></nav></header>"""
+INDIA_PAPER_URL = "https://aatmanvaidya.github.io/assets/papers/betting_apps.pdf"
+INDIA_GITHUB_URL = "https://github.com/aatmanvaidya/Quantifying-the-Illicit-Ecosystem-of-Betting-Apps-in-India"
+INDIA_FILE_ICON = '<svg class="pf-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>'
+INDIA_SCHOLAR_ICON = '<svg class="pf-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>'
+INDIA_GH_ICON = '<svg class="pf-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>'
+INDIA_BACK_ICON = '<svg class="pf-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>'
+INDIA_TOP = (
+    '<header id="pf-top">'
+    '<a class="mark" href="../../"><span class="name">Aatman Vaidya</span><span class="sub">Research portfolio</span></a>'
+    '<nav aria-label="Site">'
+    f'<a class="pf-back" href="../../">{INDIA_BACK_ICON}<span>All projects</span></a>'
+    '<span class="pf-dirs">'
+    '<a href="../../#harm">Platforms &amp; harm</a>'
+    '<a href="../../#safety">Human–AI safety</a>'
+    '<a href="../../#tools">Tools</a>'
+    '<a href="../../#pubs">Publications</a>'
+    '</span>'
+    '<span class="pf-ext">'
+    f'<a href="https://aatmanvaidya.github.io/assets/cv.pdf" title="CV (PDF)">{INDIA_FILE_ICON}<span>CV</span></a>'
+    f'<a href="https://scholar.google.com/citations?user=ohaxgwoAAAAJ" title="Google Scholar">{INDIA_SCHOLAR_ICON}<span class="pf-lbl">Scholar</span></a>'
+    f'<a href="https://github.com/aatmanvaidya" title="GitHub">{INDIA_GH_ICON}<span class="pf-lbl">GitHub</span></a>'
+    '</span>'
+    '</nav>'
+    '</header>'
+    '<nav class="pf-acts" aria-label="Betting and gambling: three acts">'
+    '<a class="all" href="../">Betting &amp; gambling</a>'
+    '<ol>'
+    '<li><a href="index.html" aria-current="page"><span class="num n">1</span><span class="l">India<small>ads, Instagram, app reviews</small></span></a></li>'
+    '<li><a href="../europe/"><span class="num n">2</span><span class="l">Europe &amp; UK<small>who Meta delivers to</small></span></a></li>'
+    '<li><a href="../tv/"><span class="num n">3</span><span class="l">US television<small>odds on the news</small></span></a></li>'
+    '</ol>'
+    '</nav>'
+)
 INDIA_HERO = """<header class="hero pf-hero wrap" aria-labelledby="h1">
   <div class="pf-grid">
     <div class="pf-words">
-      <p class="pf-kicker"><a href="../">Gambling ads</a> · India</p>
+      <p class="pf-kicker">Act one · India</p>
       <h1 id="h1">{title}</h1>
       {dek}
       {by}
       <div class="pf-stamps"><span class="pf-stamp">ICWSM 2026</span><span class="pf-stamp award"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg>Best Paper Runner-Up</span></div>
+      <div class="pf-actions"><a class="pf-act-btn" href="{paper_url}">{file_icon}<span>Read the paper</span></a><a class="pf-act-btn" href="{github_url}">{gh_icon}<span>GitHub &amp; dataset</span></a></div>
     </div>
     <figure class="pf-art">
-      <img src="assets/ads/aviator_97.webp" alt="A crash-game betting ad: a red plane and the line 97% players win every day" width="500" height="500">
+      <div class="pf-ink-card">
+        <img src="assets/ads/aviator_97.webp" alt="A crash-game betting ad: a red plane and the line 97% players win every day" width="500" height="500">
+      </div>
       <figcaption>An ad from Meta’s Ad Library that ran for two days in May 2025. In English in the original.</figcaption>
     </figure>
   </div>
@@ -116,15 +151,32 @@ mark{background:color-mix(in oklab,var(--red) 20%,white);color:#5c0a12;font-weig
 .lb-in{border:1px solid var(--rule);border-radius:12px}
 .arrowline{font:600 1rem/1 var(--f-ui);letter-spacing:.02em}
 .distress .small p,.phone .pcap,.bub small{font-style:italic}
-#pf-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem 2rem;flex-wrap:wrap;max-width:76rem;margin:0 auto;padding:1rem clamp(1.25rem,4vw,2.5rem);font-family:var(--f-ui);position:relative;z-index:60}
-#pf-top .mark{display:flex;align-items:baseline;gap:.6rem;text-decoration:none;color:var(--ink)}
-#pf-top .name{font-weight:800;font-size:1.12rem;letter-spacing:-.01em}
-#pf-top .sub{font-size:.85rem;color:var(--ink-3)}
-#pf-top nav{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;font-size:.92rem;font-weight:600}
-#pf-top nav a{color:var(--ink-2);text-decoration:none}
-#pf-top nav a:hover{color:var(--ink);text-decoration:underline}
-@media (max-width:52rem){#pf-top nav{display:none}}
-@media (max-width:26rem){#pf-top .sub{display:none}}
+#pf-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1.25rem;flex-wrap:nowrap;max-width:76rem;margin:0 auto;padding:.95rem clamp(1.25rem,4vw,2.5rem);font-family:var(--f-ui);position:relative;z-index:60}
+#pf-top .mark{display:inline-flex;align-items:baseline;gap:.55rem;text-decoration:none;color:var(--ink);white-space:nowrap;flex:none}
+#pf-top .name{font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+#pf-top .sub{font-size:.84rem;color:var(--ink-3)}
+#pf-top nav{display:flex;align-items:center;gap:.4rem 1.15rem;font-size:.87rem;font-weight:600;min-width:0}
+#pf-top nav a{display:inline-flex;align-items:center;gap:.32em;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+#pf-top nav a:hover{color:var(--ink)}
+#pf-top .pf-ic{width:1em;height:1em;flex:none;vertical-align:-.14em}
+#pf-top .pf-back{display:none;color:var(--rani);font-weight:700}
+#pf-top .pf-dirs,#pf-top .pf-ext{display:flex;align-items:center;gap:.25rem .9rem}
+#pf-top .pf-ext a{color:var(--ink)}
+@media (max-width:64rem){#pf-top .sub{display:none}}
+@media (max-width:54rem){#pf-top .pf-dirs{display:none}#pf-top .pf-back{display:inline-flex}}
+@media (max-width:34rem){#pf-top .pf-lbl{display:none}#pf-top nav{gap:.35rem .75rem}#pf-top .pf-ext{gap:.25rem .65rem}}
+.pf-acts{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.2rem;max-width:72rem;margin:0 auto;padding:.9rem clamp(1.25rem,4vw,2.5rem) 0;font-family:var(--f-ui)}
+.pf-acts .all{font-weight:750;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rani);text-decoration:none}
+.pf-acts .all:hover{text-decoration:underline}
+.pf-acts ol{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
+.pf-acts li a{display:flex;align-items:center;gap:.5rem;text-decoration:none;padding:.3rem .8rem .3rem .35rem;border:1px solid var(--rule);border-radius:999px;background:var(--card);color:var(--ink);transition:border-color .15s}
+.pf-acts li a:hover{border-color:var(--red);color:var(--ink)}
+.pf-acts li a[aria-current="page"]{border-color:var(--red);background:#fbe4bd}
+.pf-acts .n{display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper-2);font-size:.85rem;font-weight:800}
+.pf-acts li a[aria-current="page"] .n{background:var(--red);color:#fff}
+.pf-acts .l{display:flex;flex-direction:column;font-weight:650;font-size:.88rem;line-height:1.1}
+.pf-acts small{font-weight:400;font-size:.72rem;color:var(--ink-3)}
+@media (max-width:40rem){.pf-acts small{display:none}}
 .hero.pf-hero{text-align:left;padding-block:clamp(1.5rem,4vw,3rem) clamp(1.5rem,3vw,2.5rem)}
 .pf-grid{max-width:72rem;margin:0 auto;display:grid;gap:2rem;align-items:center}
 @media (min-width:62rem){.pf-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
@@ -134,13 +186,19 @@ mark{background:color-mix(in oklab,var(--red) 20%,white);color:#5c0a12;font-weig
 .pf-hero h1{font:800 clamp(2.1rem,4.8vw,3.5rem)/1.05 var(--f-display);letter-spacing:-.025em;margin:.5rem 0 1rem;color:var(--ink)}
 .pf-hero .dek{margin:0 0 1rem;max-width:38rem;font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.55;color:var(--ink-2)}
 .pf-hero .by{font:500 .95rem/1.4 var(--f-ui)}
-.pf-stamps{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.pf-stamps,.pf-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-top:.75rem}
+.pf-actions{margin-top:.65rem}
+.pf-act-btn{display:inline-flex;align-items:center;gap:.4em;font:700 .84rem/1 var(--f-ui);text-decoration:none;padding:.48em .9em;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);transition:background .15s,color .15s}
+.pf-act-btn:hover{background:var(--ink);color:var(--paper)}
+.pf-act-btn .pf-ic{width:1em;height:1em;flex:none}
 .pf-stamp{display:inline-flex;align-items:center;gap:.35em;font:650 .8rem/1 var(--f-ui);color:#780000;background:color-mix(in oklab,#780000 9%,white);border-radius:999px;padding:.42em .75em .36em}
 .pf-stamp.award{color:#8a5a00;background:#fff3d1}
 .pf-stamp svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pf-art{margin:0;justify-self:center;width:min(100%,21rem)}
-.pf-art img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--rule);box-shadow:0 22px 44px -28px rgba(0,48,73,.6)}
-.pf-art figcaption{font:500 .85rem/1.4 var(--f-ui);color:var(--ink-3);margin-top:.6rem}
+.pf-ink-card{position:relative;isolation:isolate;border:2px solid #1c1b19;border-radius:8px;background:#fffdf8}
+.pf-ink-card::before{content:"";position:absolute;inset:-2px;translate:6px 6px;border-radius:inherit;background:repeating-linear-gradient(-45deg,#1c1b19 0 1.1px,transparent 1.1px 4.5px);z-index:-1;pointer-events:none}
+.pf-art img{display:block;width:100%;height:auto;border-radius:6px}
+.pf-art figcaption{font:500 .85rem/1.4 var(--f-ui);color:var(--ink-3);margin-top:.7rem}
 .pf-hero .tally{max-width:72rem;justify-content:flex-start;margin:2.4rem auto 0;padding-top:1.4rem;border-top:1px solid var(--rule);gap:1rem 3rem}
 .pf-hero .tally div{text-align:left;max-width:15rem}
 .pf-hero .tally .ic{margin:0 0 .45rem}
@@ -226,7 +284,21 @@ def group_india() -> None:
     dek = re.search(r'<p class="dek">.*?</p>', hero, re.S).group(0)
     by = re.search(r'<p class="by">.*?</p>', hero, re.S).group(0)
     tally = hero[hero.index('<div class="tally">') : hero.rindex("</header>")].rstrip()
-    html = html[:h0] + INDIA_HERO.format(title=INDIA_TITLE, dek=dek, by=by, tally=tally) + "\n" + html[h1:]
+    html = (
+        html[:h0]
+        + INDIA_HERO.format(
+            title=INDIA_TITLE,
+            dek=dek,
+            by=by,
+            tally=tally,
+            paper_url=INDIA_PAPER_URL,
+            github_url=INDIA_GITHUB_URL,
+            file_icon=INDIA_FILE_ICON,
+            gh_icon=INDIA_GH_ICON,
+        )
+        + "\n"
+        + html[h1:]
+    )
 
     # English-only kickers; no hand-drawn wobble; the site palette.
     html = re.sub(r'<span class="hi" lang="hi">[^<]*</span>', "", html)
@@ -239,6 +311,15 @@ def group_india() -> None:
     # Overrides go after the blog's stylesheet so they win; the header and keep-reading block wrap the page.
     css_end = html.index("</style>", html.index("--f-display:")) + len("</style>")
     html = html[:css_end] + _india_fonts(out) + INDIA_CSS + html[css_end:]
+    # Move <title> and <meta name="description"> into <head> if the source document placed them after <body>.
+    for tag_pat in (r"<title>[^<]*</title>\s*", r'<meta name="description"[^>]*>\s*'):
+        m = re.search(tag_pat, html)
+        if m and m.start() > html.index("</head>"):
+            tag_str = m.group(0).strip()
+            html = html[: m.start()] + html[m.end() :]
+            head_end = html.index("</head>")
+            html = html[:head_end] + tag_str + html[head_end:]
+    html = html.replace("%</b><span>of players", "%</b><span> of players")
     body = html.index("<body>") + len("<body>")
     html = html[:body] + INDIA_TOP + html[body:]
     html = _sub(html, "</main>", "</main>\n" + INDIA_END, 1)

@@ -6,15 +6,18 @@
 	import Layers from '@lucide/svelte/icons/layers';
 	import PackageCheck from '@lucide/svelte/icons/package-check';
 	import Benchmark from '#lib/charts/benchmark/Benchmark.svelte';
+	import IndicTable from '#lib/charts/benchmark/IndicTable.svelte';
 	import LangGap from '#lib/charts/benchmark/LangGap.svelte';
 	import Img from '#lib/components/Img.svelte';
+	import InkScenes from '#lib/components/InkScenes.svelte';
 	import PaperBox from '#lib/components/PaperBox.svelte';
 	import StepFlow from '#lib/components/StepFlow.svelte';
 	import StoryEnd from '#lib/components/StoryEnd.svelte';
 	import StoryHead from '#lib/components/StoryHead.svelte';
+	import { link } from '#lib/paths.ts';
 	import { publications } from '#lib/site.ts';
 
-	const pubs = publications.filter((p) => p.story === 'safety-benchmark/');
+	const pubs = publications.filter((p) => p.story?.startsWith('safety-benchmark/'));
 
 	const steps = [
 		{
@@ -68,12 +71,26 @@
 			{ text: 'arXiv 2025', tone: 'ink' },
 			{ text: 'CC BY 4.0' }
 		]}
+		links={[
+			{
+				label: 'MLCommons report',
+				href: 'https://tattle.co.in/products/ml-commons-safety-benchmark/',
+				kind: 'paper'
+			},
+			{
+				label: 'Indic LLMs paper (arXiv)',
+				href: 'https://arxiv.org/abs/2501.13912',
+				kind: 'arxiv'
+			}
+		]}
 	>
 		{#snippet art()}
 			<figure class="hero">
 				<div class="ink-card">
 					<Img
 						src="media/tools/mlcommons-casestudy.webp"
+						width={1400}
+						height={888}
 						alt="Illustration: hands sorting red, scribbled cards from green, tidy ones"
 						caption="Illustration from Tattle’s case study of the MLCommons project. Tattle Civic Tech, CC BY 4.0."
 					/>
@@ -93,23 +110,23 @@
 		</p>
 		<p>
 			The number of real-world speakers of a language does not directly correlate with its
-			popularity on the internet. <span class="highlight hot">
-				Hindi, the language with the third highest number of speakers in the world, ranks
-				sixty-second
-			</span> in terms of number of Wikipedia articles.
+			popularity on the internet.
+			<!-- prettier-ignore -->
+			<span class="highlight hot">Hindi, the third most spoken language in the world, ranks 62nd</span>
+			in terms of number of Wikipedia articles.
 		</p>
 
 		<figure class="fig wide">
 			<p class="fig-title">Indian languages are a sliver of the open web</p>
 			<p class="fig-sub">
-				Share of all Wikipedia articles written in each of ten Indian languages; each square is one
-				in a thousand articles
+				Share of Common Crawl web pages written in ten Indian languages; each square is one in a
+				thousand pages
 			</p>
 			<LangGap />
 			<p class="fig-note">
-				Source: Table 1 of Vaidya et al., Analysis of Indic Language Capabilities in LLMs (2025). In
-				Common Crawl, Hindi, Tamil, Bengali, Telugu, Marathi and Gujarati together make up about 0.5
-				percent of the data.
+				Source: Table 2 of Vaidya et al., Analysis of Indic Language Capabilities in LLMs (2025).
+				Across all 25 Indian languages on Wikipedia (Table 1), Indian-language articles together
+				account for 2.05% of Wikipedia.
 			</p>
 		</figure>
 
@@ -121,10 +138,14 @@
 			From June to July 2024, MLCommons ran a global expression of interest for prompt generation
 			pilots. Out of more than 20 submissions, Tattle Civic Tech was selected to develop a dataset
 			of 2,000 Hindi-language prompts spanning two hazards. We extended the participatory approach
-			of the <a href="../uli-dataset/">Uli dataset</a>: the prompts were sourced from Hindi-speaking
-			experts in India who either identify as or have substantial experience working with survivors
-			of identity-based targeting online.
+			of the <a href={link('uli-dataset/')}>Uli dataset</a>: the prompts were sourced from
+			Hindi-speaking experts in India who either identify as or have substantial experience working
+			with survivors of identity-based targeting online.
 		</p>
+
+		<div class="wide">
+			<InkScenes scene="workshop-table" />
+		</div>
 
 		<figure class="fig wide">
 			<p class="fig-title">How the prompts were made</p>
@@ -149,6 +170,8 @@
 			<div class="pic">
 				<Img
 					src="media/tools/ai-safety-social.webp"
+					width={1400}
+					height={857}
 					alt="Illustration of a spreadsheet of prompts, some marked red and some green"
 					caption="Illustration from Tattle’s write-up of the project. Tattle Civic Tech, CC BY 4.0."
 				/>
@@ -160,9 +183,8 @@
 					think of prompts from the perspective of victims or perpetrators. They also thought in
 					terms of what the prompt would result in: the resources an LLM shared in response to a
 					prompt on self-harm or domestic violence were from other countries. So while strictly
-					speaking the output is not unsafe, <span class="highlight hot">
-						the safety layer is not protecting users in India
-					</span>.
+					speaking the output is not unsafe,
+					<span class="highlight hot">the safety layer fails to protect users in India</span>.
 				</p>
 			</div>
 		</figure>
@@ -178,13 +200,20 @@
 			language. Models built in India cover more, but rarely release their training data.
 		</p>
 		<p>
-			Models show good language generation and understanding in the five most widely spoken
-			languages in India, <span class="highlight">Hindi, Bengali, Marathi, Telugu and Tamil</span>,
-			which emerge as natural candidates for inclusion in safety benchmarks. For other languages,
-			performance is less predictable: Oriya, while having more speakers than Malayalam and
-			Assamese, performs worse. At this stage it is difficult to unequivocally recommend languages
-			beyond the five most widely spoken in India.
+			Models show strong generation and understanding in the five most widely spoken languages in
+			India — <span class="highlight">Hindi, Bengali, Marathi, Telugu and Tamil</span> — which emerge
+			as natural candidates for inclusion in safety benchmarks. Beyond those five, capability no longer
+			tracks speaker population: Oriya, despite having more speakers than Malayalam and Assamese, performs
+			worse.
 		</p>
+
+		<figure class="fig wide">
+			<p class="fig-title">Speaker population vs. web presence and LLM capability</p>
+			<p class="fig-sub">
+				The twelve Indian languages covered across evaluation studies, ordered by speakers in India
+			</p>
+			<IndicTable />
+		</figure>
 
 		<section class="methodology" aria-labelledby="method">
 			<h2 id="method">Methodology</h2>
@@ -223,7 +252,10 @@
 	.hero figcaption {
 		font-size: 0.78rem;
 		color: var(--ink-3);
-		margin-top: 0.4rem;
+		margin-top: 0.55rem;
+	}
+	.section-head {
+		scroll-margin-top: 1.5rem;
 	}
 	.split {
 		display: grid;

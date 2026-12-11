@@ -64,8 +64,9 @@
 		border-right: 1.5px dashed var(--ink);
 		display: flex;
 		align-items: center;
-		padding-left: 0.7rem;
+		padding: 0 0.45rem 0 0.65rem;
 		font-family: var(--f-ui);
+		font-size: clamp(0.76rem, 2.3vw, 0.95rem);
 		font-weight: 600;
 		color: var(--ink-2);
 		white-space: nowrap;

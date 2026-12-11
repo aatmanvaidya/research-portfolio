@@ -160,8 +160,11 @@
 		position: absolute;
 		top: -0.55rem;
 		transform: translateX(0.55rem);
-		font-size: 1.05rem;
+		font-size: 1.02rem;
 		color: var(--neel);
+		background: var(--card);
+		padding: 0 2px;
+		border-radius: 2px;
 	}
 	.lift {
 		text-align: right;

@@ -33,28 +33,30 @@
 <style>
 	.bar {
 		display: flex;
-		height: 4.4rem;
-		border: 1px solid var(--ink);
+		min-height: 4.5rem;
+		border: 1.5px solid var(--ink-line);
+		border-radius: 6px;
+		overflow: hidden;
 	}
 	.seg {
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		padding: 0 0.7rem;
-		overflow: hidden;
-		white-space: nowrap;
+		padding: 0.45rem 0.65rem;
+		min-width: 0;
 	}
 	.seg + .seg {
-		border-left: 1px solid var(--ink);
+		border-left: 1.5px solid var(--ink-line);
 	}
 	.seg b {
-		font-size: 1.9rem;
-		line-height: 1;
-		font-weight: 500;
+		font-size: clamp(1.35rem, 3vw, 1.85rem);
+		line-height: 1.05;
+		font-weight: 800;
 	}
 	.seg .ui {
-		font-size: 0.9rem;
-		font-weight: 600;
+		font-size: 0.86rem;
+		font-weight: 650;
+		line-height: 1.15;
 	}
 	.down {
 		background: color-mix(in oklab, var(--sindoor) 25%, var(--card));
@@ -69,19 +71,26 @@
 	}
 	.flip {
 		position: relative;
-		margin-top: 0.35rem;
+		margin-top: 0.4rem;
 		border-top: 3px solid var(--sindoor);
 		padding-top: 0.35rem;
-		min-width: 15rem;
+		min-width: min(100%, 16rem);
 	}
 	.flip .ui {
-		font-size: 0.95rem;
-		font-weight: 600;
+		font-size: 0.94rem;
+		font-weight: 650;
 		color: var(--sindoor);
-		white-space: nowrap;
 	}
 	.flip b {
-		font-size: 1.4rem;
-		font-weight: 500;
+		font-size: 1.35rem;
+		font-weight: 800;
+	}
+	@media (max-width: 34rem) {
+		.seg {
+			padding: 0.45rem 0.45rem;
+		}
+		.seg .ui {
+			font-size: 0.76rem;
+		}
 	}
 </style>

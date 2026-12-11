@@ -38,6 +38,7 @@ export type Story = {
 	kicker: string;
 	title: string;
 	claim: string;
+	scale?: string;
 	with: string;
 	venue: string;
 	status: Status;
@@ -52,6 +53,7 @@ export const stories = {
 		title: 'Gambling Ads in India, Europe and on US Television',
 		claim:
 			'Three studies of how gambling is promoted and whom it reaches: Meta ads and app reviews in India, ad delivery in Europe, and odds on American cable news.',
+		scale: '3 markets · ads, reviews, TV',
 		with: 'with Kiran Garimella',
 		venue: 'Overview of three studies',
 		status: 'published'
@@ -63,6 +65,7 @@ export const stories = {
 		title: 'Quantifying the Illicit Ecosystem of Betting Apps in India',
 		claim:
 			'Paid ads frame betting as simple, quick and highly winnable, while reviews describe difficulty winning, blocked or delayed withdrawals, unclear rules and extractive design.',
+		scale: '10.5K ads · 330K reviews',
 		with: 'with Kiran Garimella',
 		venue: 'ICWSM 2026',
 		status: 'published',
@@ -75,6 +78,7 @@ export const stories = {
 		title: 'Auditing Gambling Ads on Meta in the EU and the UK',
 		claim:
 			'Gambling ads reach mostly young men (73% in the EU and 67% in the UK), even when advertisers leave targeting open to all genders and adult ages.',
+		scale: '161.6K ads · 1.43B exposures',
 		with: 'with Kiran Garimella',
 		venue: 'Under review at ACM FAccT 2027',
 		status: 'review'
@@ -86,6 +90,7 @@ export const stories = {
 		title: 'Prediction Markets on US Cable News',
 		claim:
 			'Prediction-market odds moved from CNN’s ad breaks into its news graphics. By October 2026, one in six broadcasts named Kalshi or Polymarket on screen.',
+		scale: '33.3K broadcasts · 4.1M frames',
 		with: 'with Kiran Garimella',
 		venue: 'Work in progress',
 		status: 'wip'
@@ -97,6 +102,7 @@ export const stories = {
 		title: 'The Uli Dataset: An Exercise in Experience Led Annotation of oGBV',
 		claim:
 			'Tweets in Hindi, Tamil and Indian English, annotated for gendered abuse by experts who identify as women or members of the LGBTQIA+ community in South Asia.',
+		scale: '23.3K posts · 3 languages',
 		with: 'at Tattle Civic Tech',
 		venue: 'WOAH at NAACL 2024',
 		status: 'published',
@@ -109,8 +115,9 @@ export const stories = {
 		title: 'Women’s Health in AI Conversations',
 		claim:
 			'One in seven ChatGPT conversations is about health. Judged with what the user said earlier, the share of high-risk replies nearly triples.',
+		scale: '300K+ chats · 5 chatbots',
 		with: 'with Juhi Kulshrestha',
-		venue: 'Work in progress',
+		venue: 'In preparation',
 		status: 'wip'
 	},
 	info: {
@@ -120,6 +127,7 @@ export const stories = {
 		title: 'Information Seeking Across ChatGPT, Google Search and YouTube',
 		claim:
 			'Platforms specialize by functional intent, not topic. After ChatGPT adoption, web search volume declines by about ten percent, but what people search for stays the same.',
+		scale: '194 donors · 4.1M requests',
 		with: 'with Kiran Garimella',
 		venue: 'In preparation',
 		status: 'prep'
@@ -131,6 +139,7 @@ export const stories = {
 		title: 'AI Safety Benchmark Datasets in Hindi',
 		claim:
 			'2,000 Hindi prompts on hate and sex-related crimes, written in workshops with Hindi-speaking experts for the MLCommons AI Safety Benchmark.',
+		scale: '2,000 Hindi prompts · 24 experts',
 		with: 'at Tattle Civic Tech, for MLCommons',
 		venue: 'MLCommons project report, 2024',
 		status: 'published'
@@ -142,6 +151,7 @@ export const stories = {
 		title: 'Tools to Respond to Online Harms',
 		claim:
 			'A browser plugin that hides slurs in Indian languages, a tool for analysing multilingual and multimodal content, and the platform behind a deepfake tipline.',
+		scale: '3 open-source systems',
 		with: 'at Tattle Civic Tech',
 		venue: 'Open source · two Digital Public Goods',
 		status: 'built'
@@ -156,6 +166,7 @@ export type Entry = {
 	href: string;
 	title: string;
 	venue: string;
+	scale?: string;
 	status: Status;
 	award?: string;
 	theme: Theme;
@@ -169,6 +180,7 @@ const entry = (k: StoryKey, sub = false): Entry => {
 		href: s.slug,
 		title: s.title,
 		venue: s.venue,
+		scale: s.scale,
 		status: s.status,
 		award: s.award,
 		theme: s.theme,
@@ -209,6 +221,7 @@ export const directions: Direction[] = [
 				href: 'safety-benchmark/#indic',
 				title: 'Analysis of Indic Language Capabilities in LLMs',
 				venue: 'arXiv 2025',
+				scale: '28 LLMs · 12 languages',
 				status: 'published',
 				theme: 't-bench'
 			}
@@ -224,6 +237,7 @@ export const directions: Direction[] = [
 				href: 'tools/#uli',
 				title: 'Uli, a browser plugin against online gender-based violence',
 				venue: 'Digital Public Good',
+				scale: 'Hindi, Tamil & English',
 				status: 'built',
 				theme: 't-tools'
 			},
@@ -232,6 +246,7 @@ export const directions: Direction[] = [
 				href: 'tools/#feluda',
 				title: 'Feluda, for multilingual and multimodal content',
 				venue: 'Digital Public Good',
+				scale: 'Text, image, audio, video',
 				status: 'built',
 				theme: 't-tools'
 			},
@@ -240,6 +255,7 @@ export const directions: Direction[] = [
 				href: 'tools/#tipline',
 				title: 'The Deepfakes Analysis Unit tipline',
 				venue: 'India’s 2024 general election',
+				scale: 'WhatsApp tipline · 7 languages',
 				status: 'built',
 				theme: 't-tools'
 			}
@@ -266,6 +282,7 @@ export const coverage: Coverage[] = [
 	},
 	{
 		outlet: 'Center for Democracy & Technology',
+		logo: 'media/logos/cdt.svg',
 		title: 'Moderating Tamil Content on Social Media',
 		date: 'May 2025',
 		href: 'https://cdt.org/insights/moderating-tamil-content-on-social-media/'
@@ -293,6 +310,7 @@ export type Pub = {
 	status: Status;
 	award?: string;
 	href?: string;
+	code?: string;
 	story?: string;
 };
 
@@ -300,14 +318,14 @@ export const publications: Pub[] = [
 	{
 		title: 'Women’s Health in AI Conversations',
 		authors: 'Aatman Vaidya, Kate Hahn-Madole, Juhi Kulshrestha, Marcos Oliveira, Denis Bonnay',
-		venue: 'Work in progress',
+		venue: 'In preparation',
 		status: 'wip',
 		story: 'health/'
 	},
 	{
 		title: 'Information Seeking Across ChatGPT, Google Search and YouTube',
 		authors: 'Aatman Vaidya, Kiran Garimella',
-		venue: 'In preparation',
+		venue: 'In preparation for ACM TOCHI',
 		status: 'prep',
 		href: 'https://gvrkiran.github.io/content/Information_Seeking_ChatGPT_GoogleSearch.pdf',
 		story: 'information-seeking/'
@@ -318,6 +336,7 @@ export const publications: Pub[] = [
 		venue: 'Under review at ACM FAccT 2027',
 		status: 'review',
 		href: 'https://gvrkiran.github.io/content/betting_apps_EU_UK.pdf',
+		code: 'https://huggingface.co/datasets/aatman/gambling-ads',
 		story: 'betting/europe/'
 	},
 	{
@@ -327,7 +346,21 @@ export const publications: Pub[] = [
 		status: 'published',
 		award: 'Best Paper Runner-Up',
 		href: 'https://aatmanvaidya.github.io/assets/papers/betting_apps.pdf',
+		code: 'https://github.com/aatmanvaidya/Quantifying-the-Illicit-Ecosystem-of-Betting-Apps-in-India',
 		story: 'betting/india/index.html'
+	},
+	{
+		title: 'Transfer Learning for Multilingual Polarization Detection',
+		authors: 'Aatman Vaidya',
+		venue: 'Workshop on Semantic Evaluation at ACL 2026',
+		status: 'published'
+	},
+	{
+		title: 'Modelling the Spread of Toxicity',
+		authors: 'Aatman Vaidya, Harsh Bhagat, Seema Nagar, Amit Nanavati',
+		venue: 'arXiv 2511.20546 (extended from ACM CODS-COMAD 2024)',
+		status: 'published',
+		href: 'https://arxiv.org/abs/2511.20546'
 	},
 	{
 		title: 'Analysis of Indic Language Capabilities in LLMs',
@@ -335,13 +368,14 @@ export const publications: Pub[] = [
 		venue: 'arXiv 2501.13912',
 		status: 'published',
 		href: 'https://arxiv.org/abs/2501.13912',
-		story: 'safety-benchmark/'
+		story: 'safety-benchmark/#indic'
 	},
 	{
 		title: 'AI Safety Benchmark Datasets in Hindi',
 		authors: 'Tattle Civic Tech for MLCommons',
-		venue: 'Project report, 2024',
+		venue: 'MLCommons project report, 2024',
 		status: 'published',
+		href: 'https://tattle.co.in/products/ml-commons-safety-benchmark/',
 		story: 'safety-benchmark/'
 	},
 	{
@@ -352,6 +386,7 @@ export const publications: Pub[] = [
 		status: 'published',
 		award: 'Outstanding Paper',
 		href: 'https://aclanthology.org/2024.woah-1.16/',
+		code: 'https://github.com/tattle-made/Uli',
 		story: 'uli-dataset/'
 	}
 ];

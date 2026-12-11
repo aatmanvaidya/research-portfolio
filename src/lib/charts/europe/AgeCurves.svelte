@@ -6,9 +6,9 @@
 	const others = Object.entries(curves).filter(([k]) => !['NL', 'GB', 'pooled'].includes(k));
 	let W = $state(620);
 	const H = 320;
-	// Short end labels on phones, so the right margin fits in a 375px screen.
-	const narrow = $derived(W < 480);
-	const m = $derived({ t: 20, r: narrow ? 64 : 110, b: 34, l: 40 });
+	// Short end labels on phones, and ample right margin on desktop so "Netherlands (24+ rule)" never clips.
+	const narrow = $derived(W < 500);
+	const m = $derived({ t: 22, r: narrow ? 72 : 154, b: 34, l: 40 });
 	const iw = $derived(W - m.l - m.r);
 	const ih = $derived(H - m.t - m.b);
 	const yMax = 1.6;
@@ -44,10 +44,11 @@
 		{#each [['NL', curves.NL], ['GB', curves.GB]] as [k, vs] (k)}
 			<circle cx={x(0)} cy={y((vs as number[])[0])} r="5" class={k === 'NL' ? 'nl-d' : 'gb-d'} />
 			<text
-				x={x(0) + 10}
+				x={x(0) + (k === 'NL' ? 9 : -4)}
 				y={y((vs as number[])[0])}
-				dy={k === 'NL' ? '1.1em' : '-0.5em'}
-				class="val num"
+				dy={k === 'NL' ? '1.25em' : '-0.75em'}
+				text-anchor="start"
+				class="val num halo"
 			>
 				{(vs as number[])[0].toFixed(2)}
 			</text>
@@ -61,7 +62,7 @@
 		<text x={x(5) + 8} y={y(curves.pooled[5])} dy="0.3em" class="lab">
 			{narrow ? 'other EU' : 'other EU, pooled'}
 		</text>
-		<text x={x(3)} y={y(1) - 8} text-anchor="middle" class="hand par">
+		<text x={x(3)} y={y(1) - 8} text-anchor="middle" class="hand par halo">
 			1.0 = in proportion to users
 		</text>
 	</svg>
@@ -74,6 +75,12 @@
 	}
 	text {
 		font-size: 13px;
+	}
+	.halo {
+		paint-order: stroke;
+		stroke: var(--bg);
+		stroke-width: 4px;
+		stroke-linejoin: round;
 	}
 	.parity {
 		stroke: var(--ink) !important;
@@ -111,11 +118,12 @@
 	}
 	.val {
 		font-family: var(--f-num);
-		font-size: 19px;
+		font-size: 17px;
+		font-weight: 800;
 		fill: var(--ink);
 	}
 	.lab {
-		font-weight: 600;
+		font-weight: 650;
 		fill: var(--ink-2);
 	}
 	.nl-t {
@@ -126,7 +134,7 @@
 	}
 	.par {
 		font-family: var(--f-hand);
-		font-size: 14px;
+		font-size: 13.5px;
 		fill: var(--ink-2);
 	}
 </style>

@@ -7,9 +7,9 @@
 	const hi = 1.5;
 	const p = (v: number) => `${((v - lo) / (hi - lo)) * 100}%`;
 	const marks = [
-		{ v: h.baseline, label: 'All UK gambling ads today', side: 'up' },
-		{ v: h.floor25_all, label: 'If every ad had a 25+ floor', side: 'down' },
-		{ v: h.floor35, label: 'Only a 35+ floor gets below parity', side: 'down' }
+		{ v: h.floor35, label: 'Only a 35+ floor gets below parity', side: 'down', good: true },
+		{ v: h.floor25_all, label: 'If every ad had a 25+ floor', side: 'down', good: false },
+		{ v: h.baseline, label: 'All UK gambling ads today', side: 'up', good: false }
 	];
 </script>
 
@@ -22,12 +22,29 @@
 		<div class="danger" style:left={p(1)}></div>
 		<div class="parity" style:left={p(1)}><span class="ui">1.0 parity</span></div>
 		{#each marks as mk (mk.label)}
-			<div class="mk {mk.side}" style:left={p(mk.v)}>
+			<div class="mk {mk.side}" class:good={mk.good} style:left={p(mk.v)}>
 				<span class="num">{mk.v.toFixed(2)}</span>
 				<span class="ui t">{mk.label}</span>
 			</div>
 		{/each}
 	</div>
+
+	<ul class="mobile-list ui">
+		{#each [...marks].reverse() as mk (mk.label)}
+			<li class:good={mk.good}>
+				<div class="m-top">
+					<span class="m-lab">{mk.label}</span>
+					<b class="num">{mk.v.toFixed(2)}</b>
+				</div>
+				<div class="m-track">
+					<span class="m-danger" style:left={p(1)}></span>
+					<span class="m-par" style:left={p(1)}></span>
+					<span class="m-dot" style:left={p(mk.v)}></span>
+				</div>
+			</li>
+		{/each}
+		<li class="m-key"><span>Dashed tick: 1.00 demographic parity · Shaded: excess risk</span></li>
+	</ul>
 </div>
 
 <style>
@@ -40,7 +57,7 @@
 		background: var(--card);
 		border: 1.5px solid var(--ink);
 		border-radius: 1rem;
-		margin: 0 4rem;
+		margin: 0 3.2rem;
 	}
 	.danger {
 		position: absolute;
@@ -67,7 +84,7 @@
 		transform: translateX(-50%);
 		white-space: nowrap;
 		font-size: 0.85rem;
-		font-weight: 600;
+		font-weight: 700;
 	}
 	.mk {
 		position: absolute;
@@ -76,7 +93,7 @@
 		flex-direction: column;
 		align-items: center;
 		text-align: center;
-		width: 10.5rem;
+		width: 9.8rem;
 	}
 	.mk::before {
 		content: '';
@@ -95,18 +112,102 @@
 		top: -0.3rem;
 	}
 	.mk .num {
-		font-size: 1.8rem;
+		font-size: 1.75rem;
+		font-weight: 800;
 		color: var(--sindoor);
 	}
 	.t {
-		font-size: 0.85rem;
-		line-height: 1.15;
+		font-size: 0.84rem;
+		line-height: 1.2;
 		color: var(--ink-2);
 	}
-	.mk.down:last-child::before {
+	.mk.good::before {
 		background: var(--mehendi);
 	}
-	.mk.down:last-child .num {
+	.mk.good .num {
 		color: var(--mehendi);
+	}
+
+	.mobile-list {
+		display: none;
+		list-style: none;
+		margin: 0;
+		padding: 0.85rem 1rem;
+		background: var(--card);
+		border: 1.5px solid var(--ink-line);
+		border-radius: 10px;
+		gap: 0.85rem;
+	}
+	.m-top {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 0.6rem;
+		margin-bottom: 0.35rem;
+	}
+	.m-lab {
+		font-size: 0.88rem;
+		font-weight: 650;
+		color: var(--ink);
+	}
+	.m-top .num {
+		font-size: 1.35rem;
+		font-weight: 800;
+		color: var(--sindoor);
+	}
+	.mobile-list li.good .m-top .num {
+		color: var(--mehendi);
+	}
+	.m-track {
+		position: relative;
+		height: 0.6rem;
+		background: var(--paper-2);
+		border: 1px solid var(--ink);
+		border-radius: 999px;
+	}
+	.m-danger {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		right: 0;
+		border-radius: 0 999px 999px 0;
+		background: color-mix(in oklab, var(--sindoor) 28%, var(--card));
+	}
+	.m-par {
+		position: absolute;
+		top: -4px;
+		bottom: -4px;
+		border-left: 2px dashed var(--ink);
+	}
+	.m-dot {
+		position: absolute;
+		top: 50%;
+		width: 0.85rem;
+		height: 0.85rem;
+		border-radius: 50%;
+		background: var(--sindoor);
+		border: 2px solid var(--card);
+		transform: translate(-50%, -50%);
+	}
+	.mobile-list li.good .m-dot {
+		background: var(--mehendi);
+	}
+	.m-key {
+		font-size: 0.76rem;
+		color: var(--ink-3);
+		padding-top: 0.2rem;
+		border-top: 1px solid var(--rule-2);
+	}
+
+	@media (max-width: 38rem) {
+		.hl {
+			padding: 0.4rem 0;
+		}
+		.line {
+			display: none;
+		}
+		.mobile-list {
+			display: grid;
+		}
 	}
 </style>

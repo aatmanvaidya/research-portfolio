@@ -5,6 +5,7 @@
 	import Database from '@lucide/svelte/icons/database';
 	import AdGallery, { type GalleryItem } from '#lib/components/AdGallery.svelte';
 	import Img from '#lib/components/Img.svelte';
+	import InkScenes from '#lib/components/InkScenes.svelte';
 	import Stamp from '#lib/components/Stamp.svelte';
 	import StoryEnd from '#lib/components/StoryEnd.svelte';
 	import StoryHead from '#lib/components/StoryHead.svelte';
@@ -29,6 +30,8 @@
 			key: 'india',
 			n: 'one',
 			img: `${INDIA}aviator_97.webp`,
+			w: 500,
+			h: 500,
 			alt: 'Ad for the Aviator crash game: 97% of players win every day',
 			caption:
 				'Meta ad for the Aviator crash game, India, May 2025. Reproduced from the Meta Ad Library.',
@@ -42,6 +45,8 @@
 			key: 'europe',
 			n: 'two',
 			img: 'media/europe/1086090937061311.webp',
+			w: 600,
+			h: 600,
 			alt: 'Spanish tipster ad: AI for sports betting',
 			caption:
 				'BetSimple, Spain. Targeted at every gender and adult age; 97% of the people it reached were men.',
@@ -49,12 +54,14 @@
 			bigLabel: 'of EU ads open to all genders and ages reach mostly men',
 			body: 'An advertiser’s targeting settings only determine who is eligible to see an ad; the platform’s delivery algorithms decide who receives it. Gambling ads reach mostly young men, even under open targeting, and the skew is driven by the ad’s creative content. In Italy and Belgium, which ban gambling ads, Meta still delivered over 94 million exposures.',
 			data: ['161,559 ads', '1.43 billion exposures', '27 markets'],
-			stamps: [{ text: 'Under review', tone: 'ink' as const }]
+			stamps: [{ text: 'Under review · ACM FAccT 2027', tone: 'ink' as const }]
 		},
 		{
 			key: 'tv',
 			n: 'three',
 			img: TVF,
+			w: 720,
+			h: 402,
 			alt: 'CNN graphic: prediction market odds for the Georgia governor race, source Kalshi',
 			caption: 'CNN News Central, 16 October 2026. CNN via the Internet Archive TV News Archive.',
 			big: `1 in ${Math.round(100 / oct.named_pct)}`,
@@ -85,8 +92,6 @@
 		};
 	};
 
-	// The same pitch, in both ad libraries. India captions follow the published India story, which
-	// masks pages named after private people.
 	const pitch: GalleryItem[] = [
 		{
 			src: `${INDIA}aviator_89_hi.webp`,
@@ -164,24 +169,41 @@
 		kicker="Online platforms and measuring harm · three acts"
 		title="Gambling Ads in India, Europe and on US Television"
 		dek="Three studies of how betting and gambling are promoted on mainstream platforms, whom that promotion reaches, and what users report afterwards, in three markets with different rules."
-		byline="With Kiran Garimella · 2024 to now"
+		byline="Aatman Vaidya and Kiran Garimella · 2024 to present"
 		stamps={[
 			{ text: 'Best Paper Runner-Up · ICWSM 2026', tone: 'award' },
 			{ text: '3 markets · 3 data sources', tone: 'ink' }
+		]}
+		links={[
+			{
+				label: 'India paper (ICWSM ’26)',
+				href: 'https://aatmanvaidya.github.io/assets/papers/betting_apps.pdf',
+				kind: 'paper'
+			},
+			{
+				label: 'EU & UK paper',
+				href: 'https://gvrkiran.github.io/content/betting_apps_EU_UK.pdf',
+				kind: 'paper'
+			},
+			{
+				label: 'Ads dataset (Hugging Face)',
+				href: 'https://huggingface.co/datasets/aatman/gambling-ads',
+				kind: 'data'
+			}
 		]}
 	>
 		{#snippet art()}
 			<div class="tri" aria-hidden="true">
 				<figure class="t sq ink-card">
-					<img src={media(acts[0].img)} alt="" />
+					<img src={media(acts[0].img)} alt="" width="500" height="500" />
 					<span class="where ui">1 · India · Meta ad</span>
 				</figure>
 				<figure class="t sq ink-card">
-					<img src={media(acts[1].img)} alt="" />
+					<img src={media(acts[1].img)} alt="" width="600" height="600" />
 					<span class="where ui">2 · Spain · Meta ad</span>
 				</figure>
 				<figure class="t wide-t ink-card">
-					<img src={media(acts[2].img)} alt="" />
+					<img src={media(acts[2].img)} alt="" width="720" height="402" />
 					<span class="where ui">3 · US · CNN news graphic</span>
 				</figure>
 			</div>
@@ -190,11 +212,12 @@
 
 	<article class="flow prose">
 		<p class="lede">
-			Online betting and gambling are linked to <span class="highlight hot">
-				financial loss, debt stress and addictive use
-			</span>. The ecosystem is difficult to quantify because recruitment and harm are observed in
-			different places: users are acquired through promotion on social media and television, while
-			harms become visible later, inside apps and in user complaints.
+			<!-- prettier-ignore -->
+			Online betting and gambling are linked to
+			<span class="highlight hot">financial loss, debt stress and addictive use</span>. The ecosystem is
+			difficult to quantify because recruitment and harm are observed in different places: users are
+			acquired through promotion on social media and television, while harms become visible later,
+			inside apps and in user complaints.
 		</p>
 		<p>
 			Each study uses a different public record. In India, we link Meta ads and organic Instagram
@@ -203,6 +226,9 @@
 			In the United States, the Internet Archive’s TV News Archive keeps a frame of every CNN broadcast
 			every 30 seconds.
 		</p>
+		<div class="wide">
+			<InkScenes scene="three-screens" />
+		</div>
 	</article>
 
 	<section class="acts" aria-label="The three acts">
@@ -210,7 +236,7 @@
 			{@const s = stories[a.key]}
 			<article class="act card" class:flip={i % 2 === 1}>
 				<div class="pic" class:tvpic={a.key === 'tv'}>
-					<Img src={a.img} alt={a.alt} caption={a.caption} />
+					<Img src={a.img} width={a.w} height={a.h} alt={a.alt} caption={a.caption} />
 				</div>
 				<div class="words">
 					<p class="kicker">{s.kicker}</p>
@@ -320,14 +346,15 @@
 		</header>
 		<ul class="pubs">
 			{#each pubs as p (p.title)}
+				{@const showSt =
+					p.status !== 'published' &&
+					!p.venue.toLowerCase().startsWith(statusLabel[p.status].toLowerCase())}
 				<li>
 					<a href={p.href}>{p.title}</a>
 					<span class="ui muted">{p.authors}. {p.venue}.</span>
 					<span class="badges">
 						{#if p.award}<Stamp size="sm" tone="award">{p.award}</Stamp>{/if}
-						{#if p.status !== 'published'}<Stamp size="sm" tone="ink">
-								{statusLabel[p.status]}
-							</Stamp>{/if}
+						{#if showSt}<Stamp size="sm" tone="ink">{statusLabel[p.status]}</Stamp>{/if}
 					</span>
 				</li>
 			{/each}
@@ -347,35 +374,38 @@
 	.tri {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: 0.7rem;
+		gap: 0.75rem;
 		max-width: 26rem;
 		margin: 0 auto;
 	}
 	.t {
-		--ink-card-bg: var(--ink-line);
+		--ink-card-bg: #14171c;
 		margin: 0;
+		display: flex;
+		flex-direction: column;
 	}
 	.t img {
 		display: block;
 		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		border-radius: 6px;
+		height: auto;
+		object-fit: contain;
+		border-radius: 6px 6px 0 0;
 	}
-	.sq {
+	.sq img {
 		aspect-ratio: 1;
 	}
 	.wide-t {
 		grid-column: span 2;
+	}
+	.wide-t img {
 		aspect-ratio: 16 / 9;
 	}
 	.where {
-		position: absolute;
-		left: 0.45rem;
-		bottom: 0.45rem;
-		padding: 0.15rem 0.5rem;
-		border-radius: 999px;
-		background: rgb(255 255 255 / 0.92);
+		display: block;
+		padding: 0.25rem 0.55rem 0.28rem;
+		background: var(--ink-paper);
+		border-top: 1.5px solid var(--ink-line);
+		border-radius: 0 0 6px 6px;
 		color: var(--ink);
 		font-size: 0.72rem;
 		font-weight: 750;

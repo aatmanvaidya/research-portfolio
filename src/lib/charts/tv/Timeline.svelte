@@ -169,6 +169,11 @@
 		width: 100%;
 		height: min(70svh, 520px);
 	}
+	@media (max-width: 60rem) {
+		.tl {
+			height: min(40svh, 290px);
+		}
+	}
 	svg {
 		display: block;
 		overflow: visible;

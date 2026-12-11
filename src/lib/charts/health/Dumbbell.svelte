@@ -86,7 +86,7 @@
 		padding-bottom: 0.5rem;
 	}
 	.row.thin {
-		opacity: 0.45;
+		opacity: 0.62;
 	}
 	.axis {
 		position: relative;
@@ -123,6 +123,7 @@
 	.track {
 		position: relative;
 		height: 1.7rem;
+		margin-right: 2.2rem;
 	}
 	.g {
 		position: absolute;

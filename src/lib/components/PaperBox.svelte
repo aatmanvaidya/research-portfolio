@@ -2,9 +2,15 @@
 <script lang="ts">
 	import FileText from '@lucide/svelte/icons/file-text';
 	import { statusLabel, type Pub } from '#lib/site.ts';
+	import BrandIcon from './BrandIcon.svelte';
 	import Stamp from './Stamp.svelte';
 
 	let { pub, note = '' }: { pub: Pub; note?: string } = $props();
+
+	const showStatus = $derived(
+		pub.status !== 'published' &&
+			!pub.venue.toLowerCase().startsWith(statusLabel[pub.status].toLowerCase())
+	);
 </script>
 
 <div class="paperbox card">
@@ -14,12 +20,23 @@
 	<p class="ui venue">
 		<span>{pub.venue}</span>
 		{#if pub.award}<Stamp tone="award">{pub.award}</Stamp>{/if}
-		{#if pub.status !== 'published'}<Stamp tone="ink">{statusLabel[pub.status]}</Stamp>{/if}
+		{#if showStatus}<Stamp tone="ink">{statusLabel[pub.status]}</Stamp>{/if}
 	</p>
 	{#if note}<p class="small muted">{note}</p>{/if}
-	{#if pub.href}<a class="btn" href={pub.href}>
-			<FileText class="icon" aria-hidden="true" />Read the paper
-		</a>{/if}
+	{#if pub.href || pub.code}
+		<div class="btns">
+			{#if pub.href}
+				<a class="btn" href={pub.href}>
+					<FileText class="icon" aria-hidden="true" />Read the paper
+				</a>
+			{/if}
+			{#if pub.code}
+				<a class="btn" href={pub.code}>
+					{#if pub.code.includes('github.com')}<BrandIcon name="github" />{/if}Code &amp; data
+				</a>
+			{/if}
+		</div>
+	{/if}
 </div>
 
 <style>
@@ -52,5 +69,10 @@
 		gap: 0.6rem;
 		font-weight: 650;
 		font-size: 0.95rem;
+	}
+	.btns {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.55rem;
 	}
 </style>

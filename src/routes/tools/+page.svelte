@@ -8,9 +8,11 @@
 	import ListChecks from '@lucide/svelte/icons/list-checks';
 	import FileSearch from '@lucide/svelte/icons/file-search';
 	import Send from '@lucide/svelte/icons/send';
+	import Wrench from '@lucide/svelte/icons/wrench';
 	import Operators from '#lib/charts/tools/Operators.svelte';
 	import BrandIcon from '#lib/components/BrandIcon.svelte';
 	import Img from '#lib/components/Img.svelte';
+	import InkScenes from '#lib/components/InkScenes.svelte';
 	import Stamp from '#lib/components/Stamp.svelte';
 	import StepFlow from '#lib/components/StepFlow.svelte';
 	import StoryEnd from '#lib/components/StoryEnd.svelte';
@@ -56,17 +58,29 @@
 		kicker="Tattle Civic Tech · 2023 to 2025"
 		title="Tools to Respond to Online Harms"
 		dek="Open-source tools built at Tattle Civic Tech in India for people at the receiving end of online harms: a browser plugin to respond to online gender-based violence, a tool to analyse multilingual and multimodal content, and the platform behind a deepfake tipline during India’s 2024 general election."
-		byline="Research engineer at Tattle Civic Tech, Aug 2023 to Sep 2025 · with Tarunima Prabhakar, Denny George and the Tattle team"
-		stamps={[
-			{ text: '2 Digital Public Goods', tone: 'ink' },
-			{ text: 'Open source', tone: 'ink' }
+		byline="Research engineer at Tattle Civic Tech (Aug 2023 – Sep 2025) · with Tarunima Prabhakar, Denny George and the Tattle team"
+		stamps={[{ text: '2 Digital Public Goods', tone: 'ink' }, { text: 'Open source' }]}
+		links={[
+			{ label: 'Uli on GitHub', href: 'https://github.com/tattle-made/Uli', kind: 'github' },
+			{ label: 'Feluda on GitHub', href: 'https://github.com/tattle-made/feluda', kind: 'github' },
+			{
+				label: 'DAU dashboard',
+				href: 'https://github.com/tattle-made/dau-dashboard',
+				kind: 'github'
+			}
 		]}
 	>
 		{#snippet art()}
 			<ul class="kit" aria-label="The tools on this page">
 				<li>
 					<a href="#uli" class="uli ink-card">
-						<img src={media('media/tools/uli-logo.webp')} alt="Uli" class="logo" />
+						<img
+							src={media('media/tools/uli-logo.webp')}
+							alt="Uli"
+							class="logo"
+							width="574"
+							height="247"
+						/>
 						<span class="ui">Hides slurs in English, Hindi and Tamil</span>
 					</a>
 				</li>
@@ -91,7 +105,13 @@
 	<section class="flow" id="uli">
 		<div class="prose">
 			<header class="section-head">
-				<img src={media('media/tools/uli-logo.webp')} alt="Uli" class="sec-logo" />
+				<img
+					src={media('media/tools/uli-logo.webp')}
+					alt="Uli"
+					class="sec-logo"
+					width="574"
+					height="247"
+				/>
 				<h2>A browser plugin to respond to online gender-based violence</h2>
 			</header>
 			<p>
@@ -110,21 +130,36 @@
 		<figure class="fig wide shots">
 			<Img
 				src="media/tools/uli-metadata.webp"
+				width={690}
+				height={524}
 				alt="Uli's hover card on a highlighted word, showing its severity, whether it is casual or appropriated, why it is a problem and its categories"
 				caption="Hover for metadata: Uli explains a flagged word in place. Screenshot, {credit}."
 			/>
 			<Img
 				src="media/tools/uli-settings.webp"
+				width={468}
+				height={464}
 				alt="Uli settings: language, slur replacement or metadata, a personal block list and a button to download new crowdsourced slurs"
 				caption="Uli’s settings: replace slurs, show metadata, keep a personal block list. Screenshot, {credit}."
 			/>
 			<Img
 				src="media/tools/uli-quilting.webp"
+				width={990}
+				height={628}
 				alt="Embroidered illustration of two women stitching a quilt together"
 				caption="From Uli’s illustrations, which borrow the image of a quilt pieced together by many hands. {credit}."
 			/>
 		</figure>
 		<div class="prose">
+			<div class="role-box">
+				<p class="role-k ui"><Wrench class="icon" aria-hidden="true" /> My contribution</p>
+				<p>
+					Co-created the multilingual gendered-abuse dataset and fine-tuned the transformer models
+					powering Uli’s ML post-redaction across Hindi, Tamil and Indian English, and engineered
+					features in the browser extension for user-end slur redaction and contextual word
+					metadata.
+				</p>
+			</div>
 			<p class="aside-line ui">
 				<Stamp size="sm" tone="ink">Digital Public Good · 2024</Stamp>
 				<a href="https://github.com/tattle-made/Uli"><BrandIcon name="github" /> tattle-made/Uli</a>
@@ -164,6 +199,8 @@
 		<figure class="fig wide sim">
 			<Img
 				src="media/tools/feluda-similarity.webp"
+				width={1200}
+				height={630}
 				alt="Two query images, each with arrows to the copies Feluda found: a fake breaking-news graphic about cannabis and the coronavirus, and a photo reused in a doctored ad and in news stories"
 				caption="Similarity search with Feluda. Left: a fake “breaking news” graphic and the posts that reused it. Right: one photo found in a doctored ad marked fake and in two news stories; the doctored ad reads “Patanjali Ayurvedic chicken masala” (translated from Hindi). {credit}."
 			/>
@@ -173,11 +210,15 @@
 			</figcaption>
 		</figure>
 		<div class="prose">
-			<p>
-				I was one of Feluda’s maintainers, and built the release tooling that ships each operator as
-				its own Python package, versioned automatically from commit messages, so that outside
-				contributors can add operators independently.
-			</p>
+			<div class="role-box">
+				<p class="role-k ui"><Wrench class="icon" aria-hidden="true" /> My contribution</p>
+				<p>
+					Core maintainer of Feluda; architected the modular packaging and automated release tooling
+					that publishes each multimodal operator as an independent, commit-versioned Python package
+					on PyPI, enabling external contributors and low-compute deployments to install only the
+					operators they need.
+				</p>
+			</div>
 			<p class="aside-line ui">
 				<Stamp size="sm" tone="ink">Digital Public Good · 2023</Stamp>
 				<a href="https://github.com/tattle-made/feluda">
@@ -202,6 +243,9 @@
 				Feluda processing the media.
 			</p>
 		</div>
+		<div class="wide">
+			<InkScenes scene="whatsapp-tipline" />
+		</div>
 		<figure class="fig wide">
 			<p class="fig-title">What happened to a forwarded clip</p>
 			<StepFlow steps={tipline} />
@@ -209,19 +253,37 @@
 		<div class="prose">
 			<p>
 				By the end of 2024 the tipline worked in seven languages, and the media it analysed has
-				since been released as a dataset for research. Alongside the platform, I reviewed
-				open-source deepfake detectors that newsrooms could run without a paid service.
+				since been released as a dataset for research.
+			</p>
+			<div class="role-box">
+				<p class="role-k ui"><Wrench class="icon" aria-hidden="true" /> My contribution</p>
+				<p>
+					Helped build and maintain the tipline triage dashboard and Feluda media-clustering backend
+					supporting fact-checkers across seven languages during the 2024 election, and evaluated
+					open-source audio/video deepfake detectors for newsrooms operating without paid commercial
+					APIs.
+				</p>
+			</div>
+			<p class="aside-line ui">
+				<Stamp size="sm" tone="ink">India’s 2024 election · 7 languages</Stamp>
+				<a href="https://github.com/tattle-made/dau-dashboard">
+					<BrandIcon name="github" /> tattle-made/dau-dashboard
+				</a>
 			</p>
 		</div>
 		<figure class="fig wide split">
 			<Img
 				src="media/tools/dau-illustration.webp"
+				width={1400}
+				height={930}
 				alt="Illustration of four people floating among screens of video, audio and charts, tracing links between them"
 				caption="Illustration for the Deepfakes Analysis Unit. {credit}."
 			/>
 			<div>
 				<Img
 					src="media/tools/dau-types.webp"
+					width={1260}
+					height={506}
 					alt="Diagram: deepfake types split into image and video (face swapping and reenactment, attribute editing, lip sync, talking face generation), audio (voice cloning, text-to-speech, emotion and scene fake) and multimodal (combinations of real and AI video and voice)"
 					caption="The kinds of deepfake a detector has to tell apart, from our review of open-source detection. {credit}."
 				/>
@@ -257,7 +319,10 @@
 <style>
 	section.flow {
 		margin: 0;
-		scroll-margin-top: 1rem;
+		scroll-margin-top: 1.5rem;
+	}
+	.wide {
+		grid-column: wide;
 	}
 	.kit {
 		list-style: none;
@@ -336,6 +401,31 @@
 	.sim {
 		max-width: 48rem;
 		margin-inline: auto;
+	}
+	.role-box {
+		margin: 1.1rem 0 1rem;
+		padding: 0.85rem 1rem;
+		background: var(--card);
+		border: 1.5px solid var(--ink-line);
+		border-left: 4px solid var(--cool);
+		border-radius: var(--radius);
+	}
+	.role-k {
+		display: flex;
+		align-items: center;
+		gap: 0.4em;
+		margin: 0 0 0.3rem !important;
+		font-size: 0.75rem;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--cool);
+	}
+	.role-box p:last-child {
+		margin: 0;
+		font-size: 0.96rem;
+		line-height: 1.5;
+		color: var(--ink-2);
 	}
 	.aside-line {
 		display: flex;

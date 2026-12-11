@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 56" role="img" aria-label="Center for Democracy &amp; Technology">
+	<g fill="#18284c">
+		<!-- bold geometric 'cdt' monogram -->
+		<path d="M24 12c-9.4 0-16 6.7-16 16s6.6 16 16 16c5.4 0 9.9-2.2 12.8-6.1l-5.6-4.1c-1.7 2.3-4.1 3.6-7.1 3.6-5.2 0-8.9-3.8-8.9-9.4s3.7-9.4 8.9-9.4c3 0 5.4 1.3 7.1 3.6l5.6-4.1C33.9 14.2 29.4 12 24 12Z" />
+		<path d="M63 3v12.4c-2.4-2.2-5.6-3.4-9.3-3.4-8.4 0-14.7 6.7-14.7 16s6.3 16 14.7 16c3.9 0 7.2-1.4 9.6-3.9V43h6.9V3H63Zm-8.1 34.4c-5.1 0-8.7-3.9-8.7-9.4s3.6-9.4 8.7-9.4c5 0 8.5 3.9 8.5 9.4s-3.5 9.4-8.5 9.4Z" />
+		<path d="M86.2 5.5h-7v7.3h-4.6v6.2h4.6v14.5c0 6.8 3.6 10.5 10.4 10.5 2.3 0 4.3-.3 5.7-.9v-6.1c-1.1.4-2.5.6-4.1.6-3.2 0-5-1.5-5-4.7V19h9.1v-6.2h-9.1V5.5Z" />
+	</g>
+	<!-- signature orange slash divider -->
+	<path d="M106 44 114 10h4.8L110.8 44Z" fill="#e55925" />
+	<!-- stacked crisp geometric caps label -->
+	<g fill="#18284c" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.9">
+		<text x="125" y="24">CENTER FOR</text>
+		<text x="125" y="37.5">DEMOCRACY</text>
+		<text x="125" y="51" fill="#e55925">&amp; TECH</text>
+	</g>
+</svg>

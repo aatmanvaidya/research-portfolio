@@ -1,6 +1,6 @@
 <!--
-	How little of Wikipedia is in Indian languages: 1,000 squares for all of Wikipedia's articles,
-	with the share in ten Indian languages filled in. Shares from Table 1 of "Analysis of Indic Language
+	How little of Common Crawl is in Indian languages: 1,000 squares for all of Common Crawl's pages,
+	with the share in ten Indian languages filled in. Shares from Table 2 of "Analysis of Indic Language
 	Capabilities in LLMs" (Vaidya et al., 2025).
 -->
 <script lang="ts">
@@ -27,7 +27,7 @@
 	<div
 		class="waffle"
 		role="img"
-		aria-label="Of every 1,000 Wikipedia articles, about 5 are in an Indian language."
+		aria-label="Of every 1,000 Common Crawl web pages, fewer than 5 are in an Indian language."
 	>
 		{#each cells as c, i (i)}
 			<span class:on={c > 0} style:--f={c}></span>
@@ -36,8 +36,8 @@
 	<div class="side">
 		<p class="big ui"><b>4.7</b> of every 1,000</p>
 		<p class="say">
-			Wikipedia articles are in one of these ten Indian languages, together spoken by well over a
-			billion people.
+			web pages in Common Crawl are in one of these ten Indian languages, together spoken by well
+			over a billion people.
 		</p>
 		<ul>
 			{#each langs as [l, v] (l)}
