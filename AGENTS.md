@@ -113,6 +113,8 @@ steel chairs, a ceiling fan, a strip of capsules, phones), not the usual shortha
 - `src/routes/HomeArt.svelte`, beside the home intro: a waiting room, with three people on steel
   chairs, each on a phone, and what they are looking at above them (a chatbot, a betting ad, a post
   with a slur blacked out), a TV running the news with odds in the ticker, and a red-oxide dado wall.
+  Faces follow Votes in a Name: heads turned three-quarters with the ear on the far side, brows that
+  hook into a dot for the eye, one long nose line, solid black hair (the `head` and `neck` snippets).
 - `src/routes/Thumb.svelte` draws the home tiles for entries without a picture, with the entry's
   story accent as the spot colour.
 - `.ink-card` (`global.css`) is the same look for HTML: a 2px pen line, paper ground and a hatched

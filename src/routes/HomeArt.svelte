@@ -48,6 +48,79 @@
 		/>
 	{/snippet}
 
+	<!-- Heads in the manner of Votes in a Name: turned three-quarters to the right (mirror the group
+	     to face left), the ear on the far side, brows that hook into a dot for the eye, one long nose
+	     line. Head-local units, centred on the eyes; hair is drawn per person around them. -->
+	{#snippet neck()}
+		<path d="M-7 9 L6 11 L6.5 24 L-7.5 24 Z" fill="var(--ink-paper)" />
+		<path
+			d="M-7 9 L-7.5 24 M6 11 L6.5 24"
+			fill="none"
+			stroke="var(--ink-line)"
+			stroke-width="1.8"
+		/>
+	{/snippet}
+
+	{#snippet head(mouth: 'line' | 'smile' | 'moustache', ear: boolean, glasses: boolean)}
+		{#if ear}
+			<path
+				d="M-10.5 -1.5 C-16 -3.5 -16.5 6 -10 6.5 Z"
+				fill="var(--ink-paper)"
+				stroke="var(--ink-line)"
+				stroke-width="1.8"
+				stroke-linejoin="round"
+			/>
+			<path
+				d="M-12.6 1.2 q-1.8 1.6 0 3.4"
+				fill="none"
+				stroke="var(--ink-line)"
+				stroke-width="1.1"
+				stroke-linecap="round"
+			/>
+		{/if}
+		<path
+			d="M-10 -11 C-9 -18 6 -20 11 -12 C13.5 -7 13 1 12 5 C11 11 7 16.5 2 17 C-4 17.5 -9 13 -11 7 C-12.5 1 -12.5 -6 -10 -11 Z"
+			fill="var(--ink-paper)"
+			stroke="var(--ink-line)"
+			stroke-width="2"
+			stroke-linejoin="round"
+		/>
+		<g fill="none" stroke="var(--ink-line)" stroke-width="1.5" stroke-linecap="round">
+			{#if glasses}
+				<path d="M-5.5 -6.8 Q-3 -8.8 -0.5 -7.3 M5 -7.5 Q7.5 -9.3 10 -7.7" />
+			{:else}
+				<path d="M-5.5 -1.2 Q-3 -4.8 -0.2 -2.4 M4.5 -2.4 Q7 -5.8 9.8 -2.9" />
+			{/if}
+			<path d="M4.6 -2.2 C3.6 2 8.6 5 7.6 7.6 C6.9 9.3 4.6 9.6 3.6 8.1" />
+			{#if mouth === 'smile'}
+				<path d="M1.5 12 Q4.6 14 7.6 11.6" />
+			{:else if mouth === 'line'}
+				<path d="M2 12.6 Q4.6 13.4 7.2 12.4" />
+			{/if}
+		</g>
+		<g fill="var(--ink-line)">
+			{#if glasses}
+				<circle cx="-0.4" cy="-1" r="1.15" />
+				<circle cx="7.8" cy="-1" r="1.15" />
+			{:else}
+				<circle cx="-0.5" cy="-1.5" r="1.35" />
+				<circle cx="9.4" cy="-2" r="1.35" />
+			{/if}
+			{#if mouth === 'moustache'}
+				<path d="M-1.2 12.9 Q4.4 9.4 10.8 12.6 L10.2 14 Q7.6 12.9 4.6 13.5 Q1.6 13.3 -0.8 14.3 Z" />
+			{/if}
+		</g>
+		{#if glasses}
+			<g fill="none" stroke="var(--ink-line)" stroke-linecap="round">
+				<path d="M-11 -3.5 H11.5" stroke-width="1.8" />
+				<path
+					d="M-3.2 -3.5 C-3.4 2.2 2.6 2.4 2.4 -3.5 M5.4 -3.5 C5.3 1.8 10.6 2 11 -3.5"
+					stroke-width="1.5"
+				/>
+			</g>
+		{/if}
+	{/snippet}
+
 	<defs>
 		<clipPath id="home-art-panel"><rect x="6" y="6" width="468" height="388" /></clipPath>
 	</defs>
@@ -225,18 +298,11 @@
 			<!-- 1: a woman in a kurta and dupatta, chatting with an AI -->
 			<g transform="translate(110 0)">
 				<path
-					d="M-17 194 Q-19 172 0 172 Q19 172 17 194 L20 240 Q0 247 -20 240 Z"
+					transform="translate(0 191)"
+					d="M-13 -6 C-15.5 -21 13 -24 14.5 -7 C15.5 4 14.5 16 18 34 Q0 40 -17 34 C-14.5 18 -15 4 -13 -6 Z"
 					fill="var(--ink-line)"
 				/>
-				<rect
-					x="-4.5"
-					y="203"
-					width="9"
-					height="12"
-					fill="var(--ink-paper)"
-					stroke="var(--ink-line)"
-					stroke-width="1.8"
-				/>
+				<g transform="translate(0 191)">{@render neck()}</g>
 				<path
 					d="M-25 222 Q-26 214 -12 212 L12 212 Q26 214 25 222 L27 292 L-27 292 Z"
 					fill="var(--ink-paper)"
@@ -255,25 +321,13 @@
 					fill="url(#ink-hatch-wide)"
 					opacity="0.5"
 				/>
-				<ellipse
-					cy="191"
-					rx="12"
-					ry="14"
-					fill="var(--ink-paper)"
-					stroke="var(--ink-line)"
-					stroke-width="2"
-				/>
-				<path
-					d="M-13 190 Q-13 175 0 175 Q13 175 13 190 Q8 181 1 180 L0 184 L-1 180 Q-8 181 -13 190 Z"
-					fill="var(--ink-line)"
-				/>
-				<path
-					d="M-7 194 q2.5 1.8 5 0 M2 194 q2.5 1.8 5 0 M0 196 l-1.5 4.5 h2.5 M-2.5 203 q2.5 1.2 5 0"
-					fill="none"
-					stroke="var(--ink-line)"
-					stroke-width="1.3"
-					stroke-linecap="round"
-				/>
+				<g transform="translate(0 191)">
+					{@render head('line', false, false)}
+					<path
+						d="M12.5 -5 C11 -11 6 -13.5 3 -13 C-2 -12 -7 -9 -9 -4 C-10 -1 -10.5 3 -11.5 7 L-13.2 7 C-14.6 -6 -11 -19.5 1 -19.8 C9 -19.8 14 -13 12.5 -5 Z"
+						fill="var(--ink-line)"
+					/>
+				</g>
 				{@render tube('M-10 292 L-11 351', 11, 'var(--ink-paper)')}
 				{@render tube('M10 292 L11 351', 11, 'var(--ink-paper)')}
 				<path
@@ -295,15 +349,7 @@
 
 			<!-- 2: a young man in a black T-shirt and earphones, on a betting ad -->
 			<g transform="translate(206 0)">
-				<rect
-					x="-4.5"
-					y="202"
-					width="9"
-					height="12"
-					fill="var(--ink-paper)"
-					stroke="var(--ink-line)"
-					stroke-width="1.8"
-				/>
+				<g transform="translate(0 190)">{@render neck()}</g>
 				<path
 					d="M-26 222 Q-26 214 -12 212 L12 212 Q26 214 26 222 L24 272 L-24 272 Z"
 					fill="var(--ink-line)"
@@ -334,33 +380,24 @@
 					stroke-width="2"
 				/>
 				<path d="M-23 359 H-2 M2 359 H23" stroke="var(--ink-line)" stroke-width="3.5" />
-				<ellipse
-					cy="189"
-					rx="12"
-					ry="14"
-					fill="var(--ink-paper)"
-					stroke="var(--ink-line)"
-					stroke-width="2"
-				/>
+				<g transform="translate(0 190)">
+					{@render head('line', true, false)}
+					<g fill="var(--ink-line)">
+						<path
+							d="M-12 -1 C-13.5 -14 -6 -19.5 2 -19.5 C9 -19.5 13.5 -14 12.5 -6 C9 -9.5 3 -11 -3 -9 C-6 -8 -8.5 -5.5 -9.5 -1 Z"
+						/>
+						{#each [[-11.6, -5, 3.6], [-10.6, -11, 4.2], [-6, -16, 4.4], [0, -18, 4.4], [6, -17.4, 4.2], [10.6, -13.6, 3.8], [12.6, -8.6, 3], [8.4, -9.6, 2.4], [3.6, -10.6, 2.4], [-1.2, -10.2, 2.4], [-5.6, -8.2, 2.4]] as [cx, cy, r], k (k)}
+							<circle {cx} {cy} {r} />
+						{/each}
+						<circle cx="-12.4" cy="3.6" r="2.1" />
+					</g>
+				</g>
 				<path
-					d="M-13 189 Q-15 171 0 171 Q15 171 13 187 Q11 178 5 180 Q-1 176 -6 181 Q-11 181 -13 189 Z"
-					fill="var(--ink-line)"
-				/>
-				<path
-					d="M-7 193 q2.5 1.8 5 0 M2 193 q2.5 1.8 5 0 M0 195 l-1.5 4.5 h2.5 M-2.5 202 q2.5 1 5 0"
-					fill="none"
-					stroke="var(--ink-line)"
-					stroke-width="1.3"
-					stroke-linecap="round"
-				/>
-				<path
-					d="M-11.5 194 Q-17 232 -5 256 M11.5 194 Q16 232 5 256"
+					d="M-12.4 194.5 Q-18 232 -5 256"
 					fill="none"
 					stroke="var(--ink-line)"
 					stroke-width="1"
 				/>
-				<circle cx="-11.5" cy="194" r="2" fill="var(--ink-line)" />
-				<circle cx="11.5" cy="194" r="2" fill="var(--ink-line)" />
 				{@render tube('M-24 222 L-29 244', 9, 'var(--ink-line)')}
 				{@render tube('M24 222 L29 244', 9, 'var(--ink-line)')}
 				{@render tube('M-29 245 L-27 256 L-9 262', 7, 'var(--ink-paper)')}
@@ -372,21 +409,15 @@
 					height="22"
 					rx="2"
 					fill="var(--ink-line)"
+					stroke="var(--ink-paper)"
+					stroke-width="1.6"
 					transform="rotate(5 0 260)"
 				/>
 			</g>
 
 			<!-- 4: an older man, glasses, a pen in his shirt pocket, on a post that hides a slur -->
 			<g transform="translate(398 0)">
-				<rect
-					x="-4.5"
-					y="203"
-					width="9"
-					height="12"
-					fill="var(--ink-paper)"
-					stroke="var(--ink-line)"
-					stroke-width="1.8"
-				/>
+				<g transform="translate(0 191) scale(-1 1)">{@render neck()}</g>
 				<path
 					d="M-27 222 Q-27 214 -12 212 L12 212 Q27 214 27 222 L25 274 L-25 274 Z"
 					fill="var(--ink-paper)"
@@ -436,33 +467,30 @@
 					d="M-23 359 Q-22 353 -12 353 Q-4 353 -4 359 Z M4 359 Q4 353 12 353 Q22 353 23 359 Z"
 					fill="var(--ink-line)"
 				/>
-				<ellipse
-					cy="191"
-					rx="12.5"
-					ry="14.5"
-					fill="var(--ink-paper)"
-					stroke="var(--ink-line)"
-					stroke-width="2"
-				/>
-				<path
-					d="M-12.5 192 Q-14 181 -9 177 Q-11 185 -10 190 Z M12.5 192 Q14 181 9 177 Q11 185 10 190 Z"
-					fill="var(--ink-line)"
-				/>
-				<path d="M-8 178 Q0 173 8 178" fill="none" stroke="var(--ink-line)" stroke-width="1.2" />
-				<circle cx="-5" cy="192" r="3.8" fill="none" stroke="var(--ink-line)" stroke-width="1.5" />
-				<circle cx="5" cy="192" r="3.8" fill="none" stroke="var(--ink-line)" stroke-width="1.5" />
-				<path
-					d="M-1.2 191.5 H1.2 M-8.8 191 L-12 190 M8.8 191 L12 190"
-					stroke="var(--ink-line)"
-					stroke-width="1.3"
-				/>
-				<path
-					d="M-7 193 q2 1.4 4 0 M3 193 q2 1.4 4 0"
-					fill="none"
-					stroke="var(--ink-line)"
-					stroke-width="1"
-				/>
-				<path d="M-7 200 Q0 196 7 200 Q0 203 -7 200 Z" fill="var(--ink-line)" />
+				<g transform="translate(0 191) scale(-1 1)">
+					{@render head('moustache', true, true)}
+					<path
+						d="M-12.6 -4 C-12.8 -10 -9.5 -14.5 -5.5 -15.5 C-7.5 -11.5 -8.6 -7.5 -9 -3.5 C-9.6 -1.6 -11.4 -1.2 -12.6 -4 Z"
+						fill="var(--ink-paper)"
+						stroke="var(--ink-line)"
+						stroke-width="1.4"
+					/>
+					<path
+						d="M-12.6 -4 C-12.8 -10 -9.5 -14.5 -5.5 -15.5 C-7.5 -11.5 -8.6 -7.5 -9 -3.5 C-9.6 -1.6 -11.4 -1.2 -12.6 -4 Z"
+						fill="url(#ink-hatch-fine)"
+					/>
+					<path
+						d="M10.8 -11.5 C12.6 -9.5 13.3 -6.5 13 -4 L11.8 -5 C11.6 -7.5 11.2 -9.4 10 -11 Z"
+						fill="var(--ink-line)"
+					/>
+					<path
+						d="M-4 -12.5 q4 -1.6 8 -0.4 M-2.5 -10 q3 -1 6 -0.2"
+						fill="none"
+						stroke="var(--ink-line)"
+						stroke-width="0.9"
+						stroke-linecap="round"
+					/>
+				</g>
 				{@render tube('M-25 222 L-29 240', 10, 'var(--ink-paper)')}
 				{@render tube('M25 222 L29 240', 10, 'var(--ink-paper)')}
 				{@render tube('M-29 241 L-27 256 L-9 261', 7, 'var(--ink-paper)')}
