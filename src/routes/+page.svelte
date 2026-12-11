@@ -51,16 +51,22 @@
 		<div class="words">
 			<h1>{person.name}</h1>
 			<p class="aim">
-				I study how online platforms and AI systems shape people's experiences, with a focus on
-				understanding and reducing harm.
+				I study how algorithmic systems shape people's everyday experiences and how their design
+				decisions can produce or amplify harm.
 			</p>
 			<p class="lead">
-				I combine large-scale data-driven methods with human-centred studies to analyse how harms,
-				from online abuse to AI-mediated risks, are perpetuated and experienced by people.
+				My research focuses on harms in <span class="highlight t-europe">online platforms</span> and
+				<span class="highlight t-info">AI chatbots</span>, combining
+				<span class="tone">large-scale</span>
+				empirical audits, analysis of <span class="tone">real-world</span> user interactions, and
+				<span class="tone">community-informed</span>
+				research. Through this work, I seek to understand how harms perpetuate, how people experience
+				and navigate them, and how these insights can inform the
+				<span class="highlight t-tools">design</span> of safer and more accountable systems.
 			</p>
 			<p class="how">
-				This portfolio shows that work in detail. Each project below opens into a data story with
-				its figures, examples and methods.
+				This portfolio presents a selection of my work. Each project opens into a data story with
+				its findings, figures, examples, and methods.
 			</p>
 			<p class="links ui">
 				<a href={person.links.cv}><FileText class="icon" aria-hidden="true" />CV</a>
@@ -170,7 +176,7 @@
 	.intro {
 		padding: clamp(1.25rem, 4vw, 3rem) 0 1.75rem;
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+		grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
 		gap: 2.5rem;
 		align-items: center;
 	}
@@ -183,7 +189,7 @@
 			gap: 1.25rem;
 		}
 		.art {
-			max-width: 21rem;
+			max-width: 23rem;
 			justify-self: center;
 		}
 	}
@@ -209,6 +215,13 @@
 		color: var(--ink-2);
 		max-width: 42rem;
 		margin-bottom: 0;
+	}
+	/* The three ways of working, in bold dark brown so they stand out from the grey prose; kept whole
+	   rather than broken at the hyphen. */
+	.tone {
+		color: #5a2e1b;
+		font-weight: 700;
+		white-space: nowrap;
 	}
 	.how {
 		font-size: 1.1rem;

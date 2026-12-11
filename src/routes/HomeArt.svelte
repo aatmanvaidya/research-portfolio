@@ -5,7 +5,8 @@
   which is what the research is about.
   Pen and ink from InkDefs.svelte (#ink-line, hatching, stipple), with one spot colour, red oxide,
   the paint of the wall's lower half. Decorative; the text beside it says the same in words.
-  Three things move: the fan turns, the TV's odds and ticker run, and the chatbot card plays a short
+  A ginger cat sleeps in the bottom-left corner. Four things move: the fan turns, the TV's odds and
+  ticker run, the cat's tail tip lifts now and then, and the chatbot card plays a short
   exchange on a loop. All of it stops for prefers-reduced-motion.
 -->
 <script lang="ts">
@@ -181,6 +182,55 @@
 				<!-- floor: the chairs' shadow, and dust -->
 				<rect x="6" y="302" width="468" height="92" fill="url(#ink-stipple)" />
 				<path d="M60 368 H440 L474 384 V394 H96 Z" fill="var(--ink-line)" />
+
+				<!-- a ginger cat asleep in the corner, curled up; its tail is in the moving layer -->
+				<g transform="translate(37 372) scale(-1.1 1.1)">
+					<ellipse cy="14" rx="24" ry="3.2" fill="var(--ink-line)" />
+					<path
+						d="M-22 6 C-25 -6 -12 -16 2 -15 C13 -14 20 -8 21 0 L21 8 C10 13 -10 13 -22 6 Z"
+						fill="var(--red-oxide)"
+						stroke="var(--ink-line)"
+						stroke-width="2"
+						stroke-linejoin="round"
+					/>
+					<path
+						d="M-14 -10 q2 4 0 8 M-7 -13 q2 4.5 0 9 M0 -14 q2 4 0 8"
+						fill="none"
+						stroke="var(--ink-line)"
+						stroke-width="1.6"
+						stroke-linecap="round"
+					/>
+					<path
+						d="M8.5 -4.5 L9 -12 L14 -7.5 Z M17.5 -7.8 L22.5 -12 L23.5 -3.8 Z"
+						fill="var(--red-oxide)"
+						stroke="var(--ink-line)"
+						stroke-width="1.6"
+						stroke-linejoin="round"
+					/>
+					<path
+						d="M6 5 C4 -3 9 -8 15 -8 C21 -8 26 -4 25 3 C24.5 8 19 10.5 14 10 C9.5 9.5 6.5 8 6 5 Z"
+						fill="var(--red-oxide)"
+						stroke="var(--ink-line)"
+						stroke-width="1.8"
+						stroke-linejoin="round"
+					/>
+					<g fill="none" stroke="var(--ink-line)" stroke-linecap="round">
+						<path d="M13 -6.4 v2.4 M15.5 -7 v2.8 M18 -6.4 v2.4" stroke-width="1.1" />
+						<path d="M10.5 1.2 q2 1.5 4 0 M17.5 1.2 q2 1.5 4 0" stroke-width="1.3" />
+						<path
+							d="M9 5 l-6 -0.8 M9 6.6 l-6 1.2 M23 5 l4.5 -0.6 M23 6.6 l4.5 0.9"
+							stroke-width="0.8"
+						/>
+					</g>
+					<path d="M15 4.2 h3 l-1.5 1.8 z" fill="var(--ink-line)" />
+					<path
+						d="M8.5 12.6 C8.5 9.2 14.5 9.2 15.5 12.6 Z"
+						fill="var(--red-oxide)"
+						stroke="var(--ink-line)"
+						stroke-width="1.4"
+						stroke-linejoin="round"
+					/>
+				</g>
 
 				<!-- ceiling fan, seen from below; its blades turn in the moving layer -->
 				<line x1="76" y1="6" x2="76" y2="30" stroke="var(--ink-line)" stroke-width="3" />
@@ -686,6 +736,37 @@
 			<clipPath id="home-art-ticker"><rect x="5" y="45" width="98" height="12" /></clipPath>
 		</defs>
 
+		<!-- the cat's tail, lying on the floor behind it; the tip lifts now and then. Outlines first,
+		     then fills, so the hinge at the joint does not show. -->
+		<g filter="url(#ink-line)">
+			<g transform="translate(37 372) scale(-1.1 1.1)" fill="none" stroke-linecap="round">
+				<!-- an empty box that widens the filter's area: it is sized from the shapes' geometry,
+				     without their thick strokes, and would clip the tail's tip -->
+				<rect x="-45" y="-5" width="32" height="26" fill="none" />
+				<path d="M-19 6 C-21 11 -25 13.5 -29 13.5" stroke="var(--ink-line)" stroke-width="7.4" />
+				<g transform="translate(-29 13.5)">
+					<path
+						class="flick"
+						d="M0 0 C-4 0 -8 -1.5 -10 -6"
+						stroke="var(--ink-line)"
+						stroke-width="7.4"
+					/>
+				</g>
+				<path d="M-19 6 C-21 11 -25 13.5 -29 13.5" stroke="var(--red-oxide)" stroke-width="4.2" />
+				<path d="M-24.7 9.8 l2.4 4" stroke="var(--ink-line)" stroke-width="1.3" />
+				<g transform="translate(-29 13.5)">
+					<g class="flick">
+						<path d="M0 0 C-4 0 -8 -1.5 -10 -6" stroke="var(--red-oxide)" stroke-width="4.2" />
+						<path
+							d="M-4.9 1.4 l1.2 -4 M-10 -2 l3.2 -1.9"
+							stroke="var(--ink-line)"
+							stroke-width="1.3"
+						/>
+					</g>
+				</g>
+			</g>
+		</g>
+
 		<!-- the fan's blades, turning -->
 		<g filter="url(#ink-line)">
 			<g transform="translate(76 34) scale(1 0.42)">
@@ -937,6 +1018,29 @@
 		transform-box: fill-box;
 		transform-origin: center;
 	}
+	/* the cat's tail: long still spells, then the tip lifts and settles */
+	.flick {
+		animation: flick 6s ease-in-out infinite;
+	}
+	@keyframes flick {
+		0%,
+		55%,
+		100% {
+			transform: rotate(0deg);
+		}
+		62% {
+			transform: rotate(34deg);
+		}
+		69% {
+			transform: rotate(10deg);
+		}
+		76% {
+			transform: rotate(24deg);
+		}
+		86% {
+			transform: rotate(0deg);
+		}
+	}
 	.spark.busy {
 		animation: twinkle 0.9s ease-in-out infinite;
 	}
@@ -970,7 +1074,8 @@
 		.bar,
 		.ticker,
 		.dots circle,
-		.spark.busy {
+		.spark.busy,
+		.flick {
 			animation: none;
 		}
 	}

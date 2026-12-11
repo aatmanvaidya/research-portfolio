@@ -196,8 +196,8 @@
  * names that derive from --f-head all follow. Each route imports its own face.
  */
 :root:has(.home) {
-	--site-max: 62rem;
-	--site-gutter: clamp(1.25rem, 7vw, 5rem);
+	--site-max: 68rem;
+	--site-gutter: clamp(1.25rem, 7vw, 4rem);
 }
 :root:has(.page.t-betting) {
 	--bg: #edf2f4;

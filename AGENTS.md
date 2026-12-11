@@ -115,10 +115,13 @@ steel chairs, a ceiling fan, a strip of capsules, phones), not the usual shortha
   with a slur blacked out), a TV running the news with odds in the ticker, and a red-oxide dado wall.
   Faces follow Votes in a Name: heads turned three-quarters with the ear on the far side, brows that
   hook into a dot for the eye, one long nose line, solid black hair (the `head` and `neck` snippets).
-  Three things move: the fan turns, the TV's odds and ticker run, and the chatbot card loops a short
-  exchange (steps in the component's script). They live in a second SVG stacked over the scene, on
+  A ginger cat sleeps in the bottom-left corner. Four things move: the fan turns, the TV's odds and
+  ticker run, the cat's tail tip lifts now and then, and the chatbot card loops a short exchange
+  (steps in the component's script). They live in a second SVG stacked over the scene, on
   its own compositing layer, so the ink filter over the still scene is not redrawn every frame. Keep
-  new motion there, and stop it under `prefers-reduced-motion`.
+  new motion there, and stop it under `prefers-reduced-motion`. The ink filter's area is sized from
+  shapes without their strokes, so a small group with thick strokes (the tail) needs an empty `rect`
+  to widen it, or its edges get clipped.
 - `src/routes/Thumb.svelte` draws the home tiles for entries without a picture, with the entry's
   story accent as the spot colour.
 - `.ink-card` (`global.css`) is the same look for HTML: a 2px pen line, paper ground and a hatched
