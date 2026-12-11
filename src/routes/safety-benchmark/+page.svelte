@@ -1,4 +1,6 @@
 <script lang="ts">
+	import StoryNav from '#lib/components/StoryNav.svelte';
+	import ResearchSummary from '#lib/components/ResearchSummary.svelte';
 	import '@fontsource-variable/figtree/wght.css';
 	import Vote from '@lucide/svelte/icons/vote';
 	import UsersRound from '@lucide/svelte/icons/users-round';
@@ -99,7 +101,26 @@
 			</figure>
 		{/snippet}
 	</StoryHead>
+	<StoryNav
+		items={[
+			{ href: '#prompts', label: 'Hindi benchmark' },
+			{ href: '#indic', label: 'Indic language analysis' },
+			{ href: '#method', label: 'Methodology' }
+		]}
+	/>
 
+	<div class="flow">
+		<div class="wide">
+			<ResearchSummary
+				findings={[
+					'Hindi-speaking practitioners helped write 2,000 prompts and redefine hazards to reflect local experiences.',
+					'Translation alone misses harms specific to the Indian context, including dimensions of caste and culturally relevant safety resources.',
+					'A companion study compares LLM capabilities and web representation across Indian languages.'
+				]}
+
+			/>
+		</div>
+	</div>
 	<article class="flow prose">
 		<p class="lede">
 			Model developers claim that large language models are multilingual, yet evaluations point to
@@ -130,8 +151,8 @@
 			</p>
 		</figure>
 
-		<header class="section-head">
-			<span class="kicker">1 · The prompts</span>
+		<header class="section-head" id="prompts">
+			<span class="kicker">1 · The Hindi benchmark</span>
 			<h2>An expert-led participatory approach</h2>
 		</header>
 		<p>

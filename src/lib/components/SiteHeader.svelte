@@ -28,7 +28,7 @@
 	</a>
 	<nav aria-label="Site">
 		{#if !isHome}
-			<a class="back" href={homeHref}>
+			<a class="back" href={homeHref} aria-label="All projects">
 				<ArrowLeft class="icon" aria-hidden="true" /><span>All projects</span>
 			</a>
 		{/if}
@@ -136,6 +136,24 @@
 		}
 		.ext {
 			gap: 0.25rem 0.65rem;
+		}
+	}
+	@media (max-width: 23rem) {
+		.site {
+			gap: 0.3rem;
+			padding-inline: 0.9rem;
+		}
+		.name {
+			font-size: 0.95rem;
+		}
+		.back span {
+			display: none;
+		}
+		nav {
+			gap: 0.4rem;
+		}
+		.ext {
+			gap: 0.5rem;
 		}
 	}
 </style>

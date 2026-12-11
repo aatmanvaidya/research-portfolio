@@ -114,16 +114,22 @@
 								{#if r.top5}<span class="rec ui">Benchmark pick</span>{/if}
 							</span>
 						</th>
-						<td>
+						<td data-label="Speakers in India">
 							<div class="spk">
 								<span class="bar"><i style:width="{(r.speakersM / maxSpk) * 100}%"></i></span>
 								<span class="num">{r.speakersM.toFixed(1)}M</span>
 							</div>
 						</td>
-						<td class="n">{r.wiki.toFixed(3)}%</td>
-						<td class="n">{r.cc !== null ? `${r.cc.toFixed(3)}%` : '–'}</td>
-						<td><span class="tier ui {r.nlu.toLowerCase()}">{r.nlu}</span></td>
-						<td><span class="tier ui {r.nlg.toLowerCase()}">{r.nlg}</span></td>
+						<td class="n" data-label="Wikipedia">{r.wiki.toFixed(3)}%</td>
+						<td class="n" data-label="Common Crawl">
+							{r.cc !== null ? `${r.cc.toFixed(3)}%` : '–'}
+						</td>
+						<td data-label="Understanding">
+							<span class="tier ui {r.nlu.toLowerCase()}">{r.nlu}</span>
+						</td>
+						<td data-label="Generation">
+							<span class="tier ui {r.nlg.toLowerCase()}">{r.nlg}</span>
+						</td>
 					</tr>
 				{/each}
 			</tbody>
@@ -263,5 +269,73 @@
 	.tier.low {
 		background: color-mix(in oklab, var(--hot) 22%, white);
 		color: #8f221d;
+	}
+
+	@media (max-width: 48rem) {
+		.scroll {
+			padding: 0;
+			border: 0;
+			background: transparent;
+			border-radius: 0;
+		}
+		.indic {
+			min-width: 0;
+			display: block;
+		}
+		.indic thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+		}
+		.indic tbody {
+			display: grid;
+			gap: 0.65rem;
+		}
+		.indic tr {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			border: 1px solid var(--rule);
+			background: var(--card);
+			padding: 0.7rem;
+			border-radius: 5px;
+			gap: 0.3rem;
+		}
+		.indic tbody th {
+			grid-column: 1/-1;
+			border-bottom: 1px solid var(--rule);
+			padding: 0.2rem 0.3rem 0.45rem;
+		}
+		.indic td {
+			display: block;
+			border: 0;
+			padding: 0.3rem;
+			font-size: 0.85rem;
+			min-width: 0;
+			text-align: left;
+		}
+		.indic td:before {
+			content: attr(data-label);
+			display: block;
+			color: var(--ink-3);
+			font-size: 0.68rem;
+			line-height: 1.2;
+			font-weight: 600;
+			margin-bottom: 0.2rem;
+		}
+		.indic td:nth-child(2) {
+			grid-column: 1/-1;
+		}
+		.indic tr.cutoff td,
+		.indic tr.cutoff th {
+			border-bottom: 0 !important;
+		}
+		.indic tr.cutoff {
+			border-bottom: 2px dashed var(--accent);
+		}
+		.spk {
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
 	}
 </style>

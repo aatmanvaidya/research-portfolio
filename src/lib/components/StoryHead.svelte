@@ -77,7 +77,7 @@
 	.story-head {
 		max-width: 72rem;
 		margin: 0 auto;
-		padding: clamp(1.75rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 2.5rem) 1.5rem;
+		padding: clamp(1.25rem, 3vw, 2.35rem) clamp(1.25rem, 4vw, 2.5rem) 1.25rem;
 		display: grid;
 		gap: 2rem;
 		align-items: center;
@@ -88,7 +88,7 @@
 		}
 	}
 	h1 {
-		font-size: clamp(2.1rem, 4.7vw, 3.45rem);
+		font-size: clamp(2rem, 4.4vw, 3.15rem);
 		font-weight: 800;
 		line-height: 1.06;
 		letter-spacing: -0.025em;

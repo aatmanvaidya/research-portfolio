@@ -122,15 +122,19 @@ steel chairs, a ceiling fan, a strip of capsules, phones), not the usual shortha
   new motion there, and stop it under `prefers-reduced-motion`. The ink filter's area is sized from
   shapes without their strokes, so a small group with thick strokes (the tail) needs an empty `rect`
   to widen it, or its edges get clipped.
+- `src/lib/components/EditorialSketch.svelte` draws original project-page spot illustrations and scenes;
+  `InkScenes.svelte` composes them with HTML captions. India uses the same editorial approach in
+  `scripts/india_sketches.py`, called by the static-story generator.
 - `src/routes/Thumb.svelte` draws the home tiles for entries without a picture, with the entry's
   story accent as the spot colour.
 - `.ink-card` (`global.css`) is the same look for HTML: a 2px pen line, paper ground and a hatched
   shadow. Every story head's art uses it (the hero mock-ups, and a wrapper around hero images). Set
   `--ink-card-bg` for another ground; it cannot go on an element with `overflow: hidden`.
 
-Home page entries carry their story's theme class too, so each card's thumbnail and arrow pick up
-that story's accent. Thumbnails are ad stills or Tattle illustrations; where there is no picture,
-`src/routes/Thumb.svelte` draws an ink tile. The CDT coverage card has no logo file (the
+Home page entries carry their story's theme class. The three research directions are horizontal
+collections of project cards. `src/routes/ProjectPreview.svelte` uses real evidence and small data
+previews; `Thumb.svelte` remains an ink tile fallback. Keep numerical previews tied to aggregate
+data and label illustrative examples. `ResearchSummary.svelte` provides early findings, and `StoryNav.svelte` provides sticky chapter navigation and reading progress. The CDT coverage card has no logo file (the
 download was blocked), so `Coverage.logo` is optional and the card falls back to a text wordmark.
 
 **Highlights** in the prose follow Diagram Chasing: `<span class="highlight hot">young men</span>`,
@@ -156,7 +160,7 @@ with `h2` "Methodology" and `h3` per topic), `.caveat`, `.toggle` (buttons with 
 charts and flow are the blog's; the look is the portfolio's. The script:
 
 - replaces the blog's lottery-ticket hero with a story head (paper title, dek, byline, ICWSM 2026 and
-  Best Paper Runner-Up badges, one ad) and adds the site header and a "Keep reading" block;
+  Best Paper Runner-Up badges, one ad) and adds the site header, chapter navigation, a short findings summary, and a "Keep reading" block; omits historical EU/UK and US-TV exploration in favor of their dedicated stories;
 - drops Google Fonts and copies Mukta and Atkinson Hyperlegible from `node_modules/@fontsource` into
   `assets/fonts/` (run `pnpm install` first);
 - maps the blog's colours to the Fiery Ocean palette, removes the hand-drawn wobble filters, tilts

@@ -8,6 +8,7 @@
 		alt,
 		caption = '',
 		zoom = true,
+		eager = false,
 		cls = '',
 		width,
 		height
@@ -16,6 +17,7 @@
 		alt: string;
 		caption?: string;
 		zoom?: boolean;
+		eager?: boolean;
 		cls?: string;
 		width?: number;
 		height?: number;
@@ -29,11 +31,28 @@
 		class="zoom {cls}"
 		onclick={() => lightbox.show({ src: url, alt, caption: caption || alt })}
 	>
-		<img src={url} {alt} loading="lazy" decoding="async" {width} {height} />
+		<img
+			src={url}
+			{alt}
+			loading={eager ? 'eager' : 'lazy'}
+			fetchpriority={eager ? 'high' : 'auto'}
+			decoding="async"
+			{width}
+			{height}
+		/>
 		<span class="sr-only">Enlarge image</span>
 	</button>
 {:else}
-	<img class={cls} src={url} {alt} loading="lazy" decoding="async" {width} {height} />
+	<img
+		class={cls}
+		src={url}
+		{alt}
+		loading={eager ? 'eager' : 'lazy'}
+		fetchpriority={eager ? 'high' : 'auto'}
+		decoding="async"
+		{width}
+		{height}
+	/>
 {/if}
 
 <style>

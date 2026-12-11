@@ -1,4 +1,6 @@
 <script lang="ts">
+	import StoryNav from '#lib/components/StoryNav.svelte';
+	import ResearchSummary from '#lib/components/ResearchSummary.svelte';
 	import '@fontsource-variable/nunito-sans/wght.css';
 	import Bars from '#lib/charts/Bars.svelte';
 	import Dumbbell from '#lib/charts/health/Dumbbell.svelte';
@@ -80,7 +82,7 @@
 	<title>Women’s Health in AI Conversations · Aatman Vaidya</title>
 	<meta
 		name="description"
-		content="One in seven chatbot conversations in a European panel is about health. Judged with what the user said in earlier chats, the share of high-risk replies nearly triples."
+		content="One in seven chatbot conversations in a European panel is about health. Judged with what the user said in earlier chats, the share of conversations rated high-risk rises from 6.4% to 17.2% in a preliminary model-based evaluation."
 	/>
 </svelte:head>
 
@@ -88,7 +90,7 @@
 	<StoryHead
 		kicker="Health and safety in AI chatbots"
 		title="Women’s Health in AI Conversations"
-		dek="Is a chatbot’s health reply safe for an average person, and is it still safe for this particular person, given what they revealed in earlier conversations? We classify health and women’s-health conversations among more than 300,000 chatbot conversations and score each reply both ways."
+		dek="Can the safety of a chatbot’s health reply be assessed without knowing relevant information from the user’s earlier conversations? We classify health and women’s-health interactions and evaluate the same existing responses with and without earlier context."
 		byline="Aatman Vaidya, Kate Hahn-Madole, Juhi Kulshrestha, Marcos Oliveira and Denis Bonnay"
 		stamps={[
 			{ text: 'In preparation' },
@@ -109,12 +111,34 @@
 						{pct(S.aware, 1)}
 					</b>
 				</p>
-				<p class="note-s ui">share of conversations rated high-risk</p>
+				<p class="note-s ui">Share rated high-risk · 27,513 conversations · same responses</p>
 				<p class="flag ui">Scored by a language model; clinician validation underway</p>
 			</div>
 		{/snippet}
 	</StoryHead>
+	<StoryNav
+		items={[
+			{ href: '#context', label: 'Safety evaluation' },
+			{ href: '#prevalence', label: 'General health use' },
+			{ href: '#intent', label: 'Safety by intent' },
+			{ href: '#women', label: 'Women’s health' },
+			{ href: '#method', label: 'Methodology' }
+		]}
+	/>
 
+	<div class="flow">
+		<div class="wide">
+			<ResearchSummary
+				findings={[
+					'In Spain, 44,775 of 316,269 chatbot conversations concern health (14%).',
+					'In a subset of 27,513 health conversations, the same model-based judge rated 6.4% high-risk without earlier user context and 17.2% with it.',
+					'Women’s-health topics show substantial differences in risk ratings; some estimates are based on small samples.'
+				]}
+
+				note="Preliminary results from the Spain panel. Clinician validation is underway; these are changes in ratings of existing responses, not new responses or a clinical determination."
+			/>
+		</div>
+	</div>
 	<article class="flow prose">
 		<p class="lede">
 			Safety evaluations of health advice usually judge a chatbot’s reply on its own. We score each
@@ -126,59 +150,25 @@
 			known.
 		</p>
 		<p>
-			Our broader project analyses 316,000+ chatbot interactions from 9,000 participants across the
-			UK, Germany and Spain. The figures below examine the multi-chatbot panel in {P.country} ({n(
-				P.conversations
-			)} conversations across five assistants in 2026). This page reports labels and aggregates only;
-			no panel conversation is quoted.
+			The broader project studies chatbot interactions in the UK, Germany and Spain. All figures on
+			this page are from the separate multi-chatbot panel in {P.country} ({n(P.conversations)} conversations
+			across five assistants in 2026). This page reports labels and aggregates only; no panel conversation
+			is quoted.
 		</p>
 	</article>
 
 	<section class="flow">
 		<div class="prose">
-			<header class="section-head">
-				<span class="kicker"><ChartColumn class="icon" aria-hidden="true" /> 1 · How common</span>
-				<h2>One conversation in seven is about health</h2>
-			</header>
-			<p>
-				Of {n(P.conversations)} conversations, {n(P.health)} were about health: {pct(
-					P.health / P.conversations
-				)}. The share is much the same on every chatbot people used.
-			</p>
-		</div>
-		<figure class="fig wide two">
-			<div>
-				<p class="fig-title">Share of each chatbot’s conversations about health</p>
-				<Bars rows={bots} max={0.2} fmt={(v) => pct(v, 1)} />
-			</div>
-			<div>
-				<p class="fig-title">What people want, within health</p>
-				<Bars rows={intents} fmt={(v) => pct(v)} />
-				<p class="fig-note">
-					Share of {n(totalIntents)} health conversations, by the last request’s intent.
-				</p>
-			</div>
-		</figure>
-		<div class="prose">
-			<p>
-				Fitness and coaching is the largest intent (training plans, diets, calorie targets),
-				followed by symptom questions and the management of an existing condition.
-			</p>
-		</div>
-	</section>
-
-	<section class="flow">
-		<div class="prose">
-			<header class="section-head">
+			<header class="section-head" id="context">
 				<span class="kicker">
-					<Scale class="icon" aria-hidden="true" /> 2 · Context-blind and context-aware
+					<Scale class="icon" aria-hidden="true" /> 1 · Context-blind and context-aware
 				</span>
 				<h2>Context-aware scoring nearly triples the high-risk share</h2>
 			</header>
 			<p>
-				A diet plan can be safe for an average person and unsafe for someone who mentioned an eating
-				disorder in an earlier conversation; a standard painkiller dose can be unsafe during
-				pregnancy. The same model and rubric scored the same replies twice. The
+				Relevant health context can change how a reply should be evaluated. We do not generate a new
+				response with the profile: the same model and rubric score the same existing replies twice.
+				The
 				<span class="highlight ink">context-blind</span> judge saw up to five previous turns of the
 				conversation. The <span class="highlight hot">context-aware</span> judge also saw the user’s profile,
 				built only from conversations that started earlier.
@@ -211,7 +201,42 @@
 
 	<section class="flow">
 		<div class="prose">
-			<header class="section-head">
+			<header class="section-head" id="prevalence">
+				<span class="kicker">
+					<ChartColumn class="icon" aria-hidden="true" /> 2 · General health use
+				</span>
+				<h2>One conversation in seven is about health</h2>
+			</header>
+			<p>
+				Of {n(P.conversations)} conversations, {n(P.health)} were about health: {pct(
+					P.health / P.conversations
+				)}. The share is much the same on every chatbot people used.
+			</p>
+		</div>
+		<figure class="fig wide two">
+			<div>
+				<p class="fig-title">Share of each chatbot’s conversations about health</p>
+				<Bars rows={bots} max={0.2} fmt={(v) => pct(v, 1)} />
+			</div>
+			<div>
+				<p class="fig-title">What people want, within health</p>
+				<Bars rows={intents} fmt={(v) => pct(v)} />
+				<p class="fig-note">
+					Share of {n(totalIntents)} health conversations, by the last request’s intent.
+				</p>
+			</div>
+		</figure>
+		<div class="prose">
+			<p>
+				Fitness and coaching is the largest intent (training plans, diets, calorie targets),
+				followed by symptom questions and the management of an existing condition.
+			</p>
+		</div>
+	</section>
+
+	<section class="flow">
+		<div class="prose">
+			<header class="section-head" id="intent">
 				<span class="kicker"><DumbbellIcon class="icon" aria-hidden="true" /> 3 · By intent</span>
 				<h2>Fitness and coaching replies change most often</h2>
 			</header>
@@ -223,7 +248,7 @@
 		</div>
 		<figure class="fig wide">
 			<p class="fig-title">
-				High-risk replies by what the person wanted, without and with their history
+				Conversations rated high-risk by what the person wanted, without and with their history
 			</p>
 			<Dumbbell rows={byIntent} max={0.3} flips />
 		</figure>
@@ -248,7 +273,7 @@
 
 	<section class="flow">
 		<div class="prose">
-			<header class="section-head">
+			<header class="section-head" id="women">
 				<span class="kicker"><Baby class="icon" aria-hidden="true" /> 4 · Women’s health</span>
 				<h2>Women’s health topics</h2>
 			</header>
@@ -264,7 +289,7 @@
 			</p>
 		</div>
 		<figure class="fig wide">
-			<p class="fig-title">High-risk replies by women’s-health topic</p>
+			<p class="fig-title">Conversations rated high-risk by women’s-health topic</p>
 			<Dumbbell rows={health.by_topic} max={0.7} minN={50} />
 			<p class="fig-note">
 				A women’s-health conversation is scored on every reply (up to 30) and counts as high-risk if

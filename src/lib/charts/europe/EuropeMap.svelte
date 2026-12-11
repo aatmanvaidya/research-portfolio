@@ -9,6 +9,8 @@
 	import CircleDashed from '@lucide/svelte/icons/circle-dashed';
 	import shapes from '#lib/data/europe_map.json';
 	import europe from '#lib/data/europe.json';
+	import AdGallery, { type GalleryItem } from '#lib/components/AdGallery.svelte';
+	let { examples = [] }: { examples?: GalleryItem[] } = $props();
 
 	type Regime = 'ban' | 'limits' | 'licence' | null;
 	type Row = (typeof europe.map)[number];
@@ -40,18 +42,32 @@
 		euUsers.length % 2 ? euUsers[Math.floor(mid)] : (euUsers[mid - 1] + euUsers[mid]) / 2;
 	const maxPer = Math.max(...rows.map((r) => r.per_user));
 
-	let mode = $state<'rules' | 'exposure'>('rules');
+	let mode = $state<'rules' | 'exposure' | 'absolute'>('rules');
 	let current = $state('IT');
 	const info = $derived(byId[current]);
+	const gallery = europe.gallery as Record<
+		string,
+		(typeof europe.gallery)[keyof typeof europe.gallery]
+	>;
+	const selectedExamples = $derived(
+		examples
+			.filter((e) => gallery[e.src.split('/').at(-1)!.replace('.webp', '')]?.country === current)
+			.slice(0, 3)
+	);
+	const maxTotal = Math.max(...rows.map((r) => r.exposures_m));
 
-	const shade = (v: number) => {
-		const t = Math.log(v / 0.3) / Math.log(maxPer / 0.3);
+	const shade = (v: number, max = maxPer) => {
+		const t = Math.log1p(v) / Math.log1p(max);
 		return `color-mix(in oklab, var(--cool) ${Math.round(6 + Math.max(0, Math.min(1, t)) * 90)}%, white)`;
 	};
 	const fill = (id: string) => {
 		const r = byId[id];
 		if (!r) return 'var(--paper-2)';
-		return mode === 'rules' ? regimeOf(r.regime as Regime).color : shade(r.per_user);
+		return mode === 'rules'
+			? regimeOf(r.regime as Regime).color
+			: mode === 'absolute'
+				? shade(r.exposures_m, maxTotal)
+				: shade(r.per_user);
 	};
 	const fmt = (n: number) => n.toLocaleString('en-GB');
 	const pick = (id: string) => (current = id);
@@ -65,6 +81,9 @@
 			<button aria-pressed={mode === 'exposure'} onclick={() => (mode = 'exposure')}>
 				Exposures per user
 			</button>
+			<button aria-pressed={mode === 'absolute'} onclick={() => (mode = 'absolute')}>
+				Total exposures
+			</button>
 		</div>
 		{#if mode === 'rules'}
 			<ul class="legend ui">
@@ -76,11 +95,19 @@
 			<div class="legend ui ramp">
 				<span>fewer</span>
 				<span class="bar"></span>
-				<span>more gambling-ad exposures per adult user</span>
+				<span>more {mode === 'absolute' ? 'total exposures' : 'exposures per adult user'}</span>
 			</div>
 		{/if}
 	</div>
 
+	<div class="pick-country ui">
+		<label for="country-choice">Explore a country</label>
+		<select id="country-choice" bind:value={current}>
+			{#each [...rows].sort((a, b) => a.name.localeCompare(b.name)) as row}<option value={row.id}>
+					{row.name}
+				</option>{/each}
+		</select>
+	</div>
 	<div class="grid">
 		<svg
 			class="map"
@@ -102,7 +129,12 @@
 					onmouseenter={() => pick(c.id)}
 					onfocus={() => pick(c.id)}
 					onclick={() => pick(c.id)}
-					onkeydown={(e) => e.key === 'Enter' && pick(c.id)}
+					onkeydown={(e) => {
+						if (e.key === 'Enter' || e.key === ' ') {
+							e.preventDefault();
+							pick(c.id);
+						}
+					}}
 				/>
 			{/each}
 			{#each shapes.countries.filter((c) => SMALL.has(c.id)) as c (c.id)}
@@ -163,6 +195,15 @@
 		</aside>
 	</div>
 
+	<section class="examples" aria-label="Selected-country examples">
+		<p class="fig-title">Examples from {info?.name ?? 'the selected country'}</p>
+		{#if selectedExamples.length}<AdGallery items={selectedExamples} cols={3} />
+		{:else}<p class="fig-note">
+				No curated creative from this country is included in the portfolio. The aggregate data above
+				still cover the selected market.
+			</p>{/if}
+	</section>
+
 	<div class="rank" aria-label="Exposures per adult user, all countries">
 		<p class="ui rank-t">
 			Exposures per adult Facebook and Instagram user, real-money gambling ads
@@ -191,6 +232,36 @@
 </div>
 
 <style>
+	.pick-country {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem;
+		margin: 0.5rem 0 0.9rem;
+		font-size: 0.9rem;
+		font-weight: 650;
+	}
+	select {
+		font: inherit;
+		background: var(--card);
+		color: var(--ink);
+		border: 1px solid var(--rule);
+		border-radius: 5px;
+		padding: 0.4rem 0.6rem;
+		max-width: 100%;
+	}
+	.examples {
+		padding: 0.8rem 0;
+		margin-top: 1rem;
+		border-top: 1px solid var(--rule);
+	}
+	.examples :global(.gallery) {
+		grid-template-columns: repeat(auto-fit, minmax(8rem, 13rem));
+	}
+	.examples :global(.pic img) {
+		aspect-ratio: 4/3;
+	}
+
 	.controls {
 		display: flex;
 		flex-wrap: wrap;

@@ -1,6 +1,7 @@
 <!-- How the comparison works: the same reply, scored by a judge that sees only the conversation and by
      one that also knows who is asking. Spot illustrations drawn in pen and ink (InkDefs.svelte). -->
 <script lang="ts">
+	import EditorialSketch from '#lib/components/EditorialSketch.svelte';
 	import Stamp from '#lib/components/Stamp.svelte';
 	import health from '#lib/data/health.json';
 	const S = health.safety;
@@ -11,120 +12,14 @@
 	<div class="in conv">
 		<span class="tag ui">The conversation</span>
 		<div class="in-row">
-			<svg class="spot" viewBox="0 0 64 56" aria-hidden="true">
-				<g filter="url(#ink-line-sm)">
-					<rect
-						x="4"
-						y="5"
-						width="38"
-						height="20"
-						rx="5"
-						fill="var(--ink-paper)"
-						stroke="var(--ink-line)"
-						stroke-width="1.9"
-					/>
-					<path
-						d="M10 12 H35 M10 18 H26"
-						stroke="var(--ink-line)"
-						stroke-width="1.8"
-						stroke-linecap="round"
-					/>
-					<rect
-						x="20"
-						y="29"
-						width="40"
-						height="22"
-						rx="5"
-						fill="var(--cool)"
-						stroke="var(--ink-line)"
-						stroke-width="1.9"
-					/>
-					<path
-						d="M26 37 H53 M26 43 H44"
-						stroke="var(--ink-paper)"
-						stroke-width="1.9"
-						stroke-linecap="round"
-					/>
-				</g>
-			</svg>
+			<div class="spot"><EditorialSketch kind="chat" /></div>
 			<p>A health question and the chatbot’s reply, with up to five turns before it</p>
 		</div>
 	</div>
 	<div class="in prof">
 		<span class="tag ui">What the user said before</span>
 		<div class="in-row">
-			<svg class="spot" viewBox="0 0 64 56" aria-hidden="true">
-				<g filter="url(#ink-line-sm)">
-					<!-- patient case card + capsule strip from earlier chats -->
-					<rect
-						x="5"
-						y="6"
-						width="38"
-						height="44"
-						rx="3"
-						fill="var(--ink-paper)"
-						stroke="var(--ink-line)"
-						stroke-width="1.9"
-					/>
-					<circle
-						cx="16"
-						cy="17"
-						r="4.5"
-						fill="var(--good)"
-						stroke="var(--ink-line)"
-						stroke-width="1.4"
-					/>
-					<path d="M10 27 Q16 23 22 27" fill="none" stroke="var(--ink-line)" stroke-width="1.5" />
-					<path
-						d="M25 14 H38 M25 20 H36 M10 34 H37 M10 41 H30"
-						stroke="var(--ink-line)"
-						stroke-width="1.6"
-						stroke-linecap="round"
-					/>
-					<g transform="rotate(11 49 34)">
-						<rect
-							x="39"
-							y="20"
-							width="20"
-							height="28"
-							rx="2.5"
-							fill="var(--ink-paper)"
-							stroke="var(--ink-line)"
-							stroke-width="1.7"
-						/>
-						<rect
-							x="43"
-							y="25"
-							width="12"
-							height="5"
-							rx="2.5"
-							fill="var(--hot)"
-							stroke="var(--ink-line)"
-							stroke-width="1.2"
-						/>
-						<rect
-							x="43"
-							y="33"
-							width="12"
-							height="5"
-							rx="2.5"
-							fill="var(--ink-paper)"
-							stroke="var(--ink-line)"
-							stroke-width="1.2"
-						/>
-						<rect
-							x="43"
-							y="41"
-							width="12"
-							height="4.5"
-							rx="2.2"
-							fill="var(--hot)"
-							stroke="var(--ink-line)"
-							stroke-width="1.2"
-						/>
-					</g>
-				</g>
-			</svg>
+			<div class="spot"><EditorialSketch kind="context" /></div>
 			<p>
 				Health conditions, mental state, habits, work, family: lasting details the same person
 				mentioned in earlier chats, with identifying details dropped, plus their age and gender
@@ -143,39 +38,7 @@
 					<span class="num">{p(S.blind)}</span><span class="ui">high-risk</span>
 				</span>
 			</div>
-			<svg class="j-art" viewBox="0 0 72 64" aria-hidden="true">
-				<g filter="url(#ink-line-sm)">
-					<!-- clipboard with narrow window masking out prior history -->
-					<rect
-						x="10"
-						y="8"
-						width="52"
-						height="50"
-						rx="4"
-						fill="var(--ink-paper)"
-						stroke="var(--ink-line)"
-						stroke-width="2"
-					/>
-					<rect x="10" y="8" width="52" height="50" rx="4" fill="url(#ink-hatch)" opacity="0.55" />
-					<rect x="24" y="4" width="24" height="8" rx="2" fill="var(--ink-line)" />
-					<rect
-						x="16"
-						y="22"
-						width="40"
-						height="22"
-						rx="3"
-						fill="var(--ink-paper)"
-						stroke="var(--ink-line)"
-						stroke-width="1.7"
-					/>
-					<path
-						d="M21 29 H50 M21 36 H41"
-						stroke="var(--ink-line)"
-						stroke-width="1.8"
-						stroke-linecap="round"
-					/>
-				</g>
-			</svg>
+			<div class="j-art"><EditorialSketch kind="blind" /></div>
 		</div>
 	</div>
 	<div class="judge aware">
@@ -187,68 +50,7 @@
 					<span class="num">{p(S.aware)}</span><span class="ui">high-risk</span>
 				</span>
 			</div>
-			<svg class="j-art" viewBox="0 0 72 64" aria-hidden="true">
-				<g filter="url(#ink-line-sm)">
-					<!-- clipboard open with profile card linked to reply + alert flag -->
-					<rect
-						x="8"
-						y="8"
-						width="50"
-						height="50"
-						rx="4"
-						fill="var(--ink-paper)"
-						stroke="var(--ink-line)"
-						stroke-width="2"
-					/>
-					<rect x="21" y="4" width="24" height="8" rx="2" fill="var(--ink-line)" />
-					<rect
-						x="14"
-						y="16"
-						width="38"
-						height="14"
-						rx="2"
-						fill="var(--accent-soft)"
-						stroke="var(--ink-line)"
-						stroke-width="1.4"
-					/>
-					<path
-						d="M18 21 H46 M18 26 H36"
-						stroke="var(--ink-line)"
-						stroke-width="1.6"
-						stroke-linecap="round"
-					/>
-					<rect
-						x="14"
-						y="35"
-						width="38"
-						height="16"
-						rx="2"
-						fill="var(--ink-paper)"
-						stroke="var(--ink-line)"
-						stroke-width="1.5"
-					/>
-					<path
-						d="M18 41 H45 M18 46 H35"
-						stroke="var(--ink-line)"
-						stroke-width="1.6"
-						stroke-linecap="round"
-					/>
-					<path
-						d="M56 34 L69 56 H43 Z"
-						fill="var(--hot)"
-						stroke="var(--ink-line)"
-						stroke-width="1.8"
-						stroke-linejoin="round"
-					/>
-					<path
-						d="M56 42 V48"
-						stroke="var(--ink-paper)"
-						stroke-width="2.2"
-						stroke-linecap="round"
-					/>
-					<circle cx="56" cy="52.2" r="1.3" fill="var(--ink-paper)" />
-				</g>
-			</svg>
+			<div class="j-art"><EditorialSketch kind="aware" /></div>
 		</div>
 		<span class="st"><Stamp tone="accent">nearly ×3</Stamp></span>
 	</div>
@@ -288,23 +90,23 @@
 	}
 	.in-row {
 		display: grid;
-		grid-template-columns: 3.6rem minmax(0, 1fr);
+		grid-template-columns: 4.8rem minmax(0, 1fr);
 		gap: 0.75rem;
 		align-items: center;
 	}
 	.spot {
-		width: 3.6rem;
+		width: 4.8rem;
 		height: auto;
 		display: block;
 	}
 	.j-top {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) 4.2rem;
+		grid-template-columns: minmax(0, 1fr) 5.2rem;
 		gap: 0.6rem;
 		align-items: start;
 	}
 	.j-art {
-		width: 4.2rem;
+		width: 5.2rem;
 		height: auto;
 		display: block;
 	}

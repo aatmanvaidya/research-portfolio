@@ -1,6 +1,7 @@
 <!-- Feluda's idea in one picture: media goes in, interchangeable "operators" turn it into something searchable, and
      the same engine serves different jobs. Pick a job to see which operators it uses. -->
 <script lang="ts">
+	import Img from '#lib/components/Img.svelte';
 	type Job = {
 		k: string;
 		label: string;
@@ -76,7 +77,39 @@
 </div>
 {#if job.used}<p class="used ui">Used in: <b>{job.used}</b></p>{/if}
 
+{#if k === 'copies'}
+	<figure class="result">
+		<p class="fig-title">Actual similarity-search results</p>
+		<Img
+			src="media/tools/feluda-similarity.webp"
+			width={1200}
+			height={630}
+			alt="Two query images and their visually similar matches found by Feluda"
+		/>
+		<figcaption class="fig-note">
+			Two input images (left in each pair) and the copies found by Feluda. The doctored ad on the
+			right reads “Patanjali Ayurvedic chicken masala” (translated from Hindi). Tattle Civic Tech,
+			CC BY 4.0.
+		</figcaption>
+	</figure>
+{:else}
+	<p class="fig-note">
+		Workflow diagram; no live processing or curated result for this task is shown. The underlying
+		project code is linked below.
+	</p>
+{/if}
+
 <style>
+	.result {
+		margin: 1rem 0 0;
+		padding-top: 0.8rem;
+		border-top: 1px solid var(--rule);
+	}
+	.result :global(img) {
+		max-height: 28rem;
+		object-fit: contain;
+		background: var(--card);
+	}
 	.pipe {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 2.2rem minmax(0, 1.4fr) 2.2rem minmax(0, 1fr);

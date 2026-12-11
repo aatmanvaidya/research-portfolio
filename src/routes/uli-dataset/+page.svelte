@@ -1,4 +1,6 @@
 <script lang="ts">
+	import StoryNav from '#lib/components/StoryNav.svelte';
+	import ResearchSummary from '#lib/components/ResearchSummary.svelte';
 	import '@fontsource-variable/work-sans/wght.css';
 	import Annotators from '#lib/charts/uli/Annotators.svelte';
 	import AnnotationCard from '#lib/charts/uli/AnnotationCard.svelte';
@@ -53,15 +55,43 @@
 			</figure>
 		{/snippet}
 	</StoryHead>
+	<StoryNav
+		items={[
+			{ href: '#questions', label: 'Annotation design' },
+			{ href: '#annotators', label: 'Annotators' },
+			{ href: '#models', label: 'Models and tools' },
+			{ href: '#method', label: 'Methodology' }
+		]}
+	/>
 
+	<div class="flow">
+		<div class="wide">
+			<figure class="fig">
+				<p class="fig-title">The same post, two different labels</p>
+				<AnnotationCard />
+			</figure>
+		</div>
+	</div>
+	<div class="flow">
+		<div class="wide">
+			<ResearchSummary
+				findings={[
+					'In 6,058 of 23,266 posts, at least one expert’s label changed depending on the target of the abuse.',
+					'The annotation process was redesigned to account for this context rather than averaging disagreement away.',
+					'The dataset trained models used in Uli’s post-redaction feature.'
+				]}
+
+			/>
+		</div>
+	</div>
 	<article class="flow prose">
 		<p class="lede">
 			Online gender-based violence has grown with the adoption of the internet and social media, and
 			its effects are worse in the Global majority, where many users use social media in languages
 			other than English. Tackling gendered abuse at scale needs automated detection, which depends
 			<!-- prettier-ignore -->
-			on   <span class="highlight">language- and context-specific datasets</span>. These are sparse beyond
-			English and a few other languages.
+			on    <span class="highlight">language- and context-specific datasets</span>. These are sparse
+			beyond English and a few other languages.
 		</p>
 		<p>
 			The dataset was created as part of a larger project to build
@@ -76,8 +106,31 @@
 			<UliSieve />
 		</figure>
 
-		<header class="section-head">
-			<span class="kicker">1 · The annotators</span>
+		<header class="section-head" id="questions">
+			<span class="kicker">1 · The questions</span>
+			<h2>Whether a post is abuse depends on who it is directed at</h2>
+		</header>
+		<p>
+			During onboarding, annotators were paired to label a hundred posts and discuss their
+			disagreements. We learnt that absent any context to a post, such as the relationship between
+			the person posting and the receiver, each annotator assumed context, and this shaped whether
+			they perceived the post as gendered abuse. To reduce the ambiguity in the imagined context, we
+			broke the first label into two parts: is the post gendered abuse
+			<span class="highlight cool">when not directed</span> at a person of marginalized gender, and
+			<span class="highlight hot">when directed</span> at one? A third question asked whether the post
+			is explicit or aggressive.
+		</p>
+
+		<p>
+			<!-- prettier-ignore -->
+			In    <span class="highlight hot">6,058 posts</span>, at least one annotator annotated the first two
+			labels differently: 1,342 in English, 3,094 in Hindi and 1,622 in Tamil. From the perspective
+			of the expert annotators, any form of hate speech directed at a person of marginalized gender
+			is gendered abuse, even if the terms used are not gendered.
+		</p>
+
+		<header class="section-head" id="annotators">
+			<span class="kicker">2 · The annotators</span>
 			<h2>Experts who have encountered or responded to online abuse</h2>
 		</header>
 		<p>
@@ -97,6 +150,9 @@
 				Annotators per language, how many of them read each post, and how often they agreed
 			</p>
 			<Annotators />
+			<p class="fig-note">
+				Drawn figures are representative illustrations, not portraits of the annotators.
+			</p>
 		</figure>
 
 		<p>
@@ -106,35 +162,7 @@
 			posts per language. The dataset keeps every annotator’s labels rather than a majority vote.
 		</p>
 
-		<header class="section-head">
-			<span class="kicker">2 · The questions</span>
-			<h2>Whether a post is abuse depends on who it is directed at</h2>
-		</header>
-		<p>
-			During onboarding, annotators were paired to label a hundred posts and discuss their
-			disagreements. We learnt that absent any context to a post, such as the relationship between
-			the person posting and the receiver, each annotator assumed context, and this shaped whether
-			they perceived the post as gendered abuse. To reduce the ambiguity in the imagined context, we
-			broke the first label into two parts: is the post gendered abuse
-			<span class="highlight cool">when not directed</span> at a person of marginalized gender, and
-			<span class="highlight hot">when directed</span> at one? A third question asked whether the post
-			is explicit or aggressive.
-		</p>
-
-		<figure class="fig">
-			<p class="fig-title">One post, three questions</p>
-			<AnnotationCard />
-		</figure>
-
-		<p>
-			<!-- prettier-ignore -->
-			In   <span class="highlight hot">6,058 posts</span>, at least one annotator annotated the first two
-			labels differently: 1,342 in English, 3,094 in Hindi and 1,622 in Tamil. From the perspective
-			of the expert annotators, any form of hate speech directed at a person of marginalized gender
-			is gendered abuse, even if the terms used are not gendered.
-		</p>
-
-		<header class="section-head">
+		<header class="section-head" id="models">
 			<span class="kicker">3 · What it is used for</span>
 			<h2>Models trained on the dataset</h2>
 		</header>

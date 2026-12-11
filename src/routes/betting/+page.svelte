@@ -1,5 +1,6 @@
 <!-- Overview of the betting work: one question asked in three markets, with a way into each act. -->
 <script lang="ts">
+	import StoryNav from '#lib/components/StoryNav.svelte';
 	import '@fontsource-variable/public-sans/wght.css';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import Database from '@lucide/svelte/icons/database';
@@ -209,6 +210,14 @@
 			</div>
 		{/snippet}
 	</StoryHead>
+	<StoryNav
+		items={[
+			{ href: '#studies', label: 'Three studies' },
+			{ href: '#pitch', label: 'Ad narratives' },
+			{ href: '#rules', label: 'Data and regulation' },
+			{ href: '#papers', label: 'Publications' }
+		]}
+	/>
 
 	<article class="flow prose">
 		<p class="lede">
@@ -231,7 +240,7 @@
 		</div>
 	</article>
 
-	<section class="acts" aria-label="The three acts">
+	<section class="acts" id="studies" aria-label="The three acts">
 		{#each acts as a, i (a.key)}
 			{@const s = stories[a.key]}
 			<article class="act card" class:flip={i % 2 === 1}>
@@ -263,7 +272,7 @@
 		{/each}
 	</section>
 
-	<section class="flow pitch">
+	<section class="flow pitch" id="pitch">
 		<header class="section-head prose">
 			<span class="kicker">Persuasive frames</span>
 			<h2>Betting presented as easy money</h2>
@@ -285,7 +294,7 @@
 	<article class="flow prose">
 		<header class="section-head">
 			<span class="kicker">Across the three</span>
-			<h2>Rules, data sources and what each can see</h2>
+			<h2 id="rules">Rules, data sources and what each can see</h2>
 		</header>
 		<p>
 			In India, gambling is regulated primarily at the state level, many platforms position
@@ -312,27 +321,29 @@
 				<tbody>
 					<tr>
 						<th>The rules</th>
-						<td>An illicit market; Meta’s policies prohibit the ads</td>
-						<td>Licensed operators; national bans and age floors</td>
-						<td>Prediction markets regulated as financial contracts</td>
+						<td data-market="India">An illicit market; Meta’s policies prohibit the ads</td>
+						<td data-market="Europe &amp; UK">Licensed operators; national bans and age floors</td>
+						<td data-market="US television">Prediction markets regulated as financial contracts</td>
 					</tr>
 					<tr>
 						<th>Where we looked</th>
-						<td>Meta Ad Library, Instagram hashtags, Google Play reviews</td>
-						<td>Meta Ad Library, with reach by country, age and sex</td>
-						<td>Internet Archive TV News Archive, every 30 seconds</td>
+						<td data-market="India">Meta Ad Library, Instagram hashtags, Google Play reviews</td>
+						<td data-market="Europe &amp; UK">
+							Meta Ad Library, with reach by country, age and sex
+						</td>
+						<td data-market="US television">Internet Archive TV News Archive, every 30 seconds</td>
 					</tr>
 					<tr>
 						<th>What it shows</th>
-						<td>The pitch, and the harm people report afterwards</td>
-						<td>Who the platform delivered each ad to</td>
-						<td>How often odds appear, and in what role</td>
+						<td data-market="India">The pitch, and the harm people report afterwards</td>
+						<td data-market="Europe &amp; UK">Who the platform delivered each ad to</td>
+						<td data-market="US television">How often odds appear, and in what role</td>
 					</tr>
 					<tr>
 						<th>What it misses</th>
-						<td>Reach; anyone who never writes a review</td>
-						<td>Clicks, deposits, losses</td>
-						<td>Other networks (for now); what viewers do next</td>
+						<td data-market="India">Reach; anyone who never writes a review</td>
+						<td data-market="Europe &amp; UK">Clicks, deposits, losses</td>
+						<td data-market="US television">Other networks (for now); what viewers do next</td>
 					</tr>
 				</tbody>
 			</table>
@@ -342,7 +353,7 @@
 	<section class="flow prose">
 		<header class="section-head">
 			<span class="kicker">Papers</span>
-			<h2>Publications</h2>
+			<h2 id="papers">Publications</h2>
 		</header>
 		<ul class="pubs">
 			{#each pubs as p (p.title)}
@@ -565,5 +576,47 @@
 		display: flex;
 		gap: 0.4rem;
 		flex-wrap: wrap;
+	}
+
+	@media (max-width: 46rem) {
+		.compare .ledger {
+			min-width: 0;
+			display: block;
+		}
+		.compare .ledger thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+		}
+		.compare .ledger tbody {
+			display: grid;
+			gap: 0.85rem;
+		}
+		.compare .ledger tr {
+			display: grid;
+			border-top: 1px solid var(--rule);
+			gap: 0.3rem;
+		}
+		.compare .ledger th {
+			display: block;
+			border: 0;
+			padding: 0.5rem 0 0.15rem;
+		}
+		.compare .ledger td {
+			display: grid;
+			grid-template-columns: 5.7rem minmax(0, 1fr);
+			gap: 0.6rem;
+			padding: 0.4rem 0;
+			border: 0;
+			font-size: 0.9rem;
+		}
+		.compare .ledger td:before {
+			content: attr(data-market);
+			font-weight: 750;
+			color: var(--accent-text);
+			font-size: 0.75rem;
+		}
 	}
 </style>

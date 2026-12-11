@@ -65,7 +65,7 @@ export const stories = {
 		title: 'Quantifying the Illicit Ecosystem of Betting Apps in India',
 		claim:
 			'Paid ads frame betting as simple, quick and highly winnable, while reviews describe difficulty winning, blocked or delayed withdrawals, unclear rules and extractive design.',
-		scale: '10.5K ads · 330K reviews',
+		scale: '10,526 relevant ads · 329,501 reviews',
 		with: 'with Kiran Garimella',
 		venue: 'ICWSM 2026',
 		status: 'published',
@@ -114,8 +114,8 @@ export const stories = {
 		kicker: 'Health questions to chatbots',
 		title: 'Women’s Health in AI Conversations',
 		claim:
-			'One in seven ChatGPT conversations is about health. Judged with what the user said earlier, the share of high-risk replies nearly triples.',
-		scale: '300K+ chats · 5 chatbots',
+			'In the Spanish multi-chatbot panel, one in seven conversations concerns health. Giving the same safety judge earlier user context raises the share rated high-risk from 6.4% to 17.2% (preliminary).',
+		scale: '316,269 chats · Spain panel',
 		with: 'with Juhi Kulshrestha',
 		venue: 'In preparation',
 		status: 'wip'
@@ -126,8 +126,8 @@ export const stories = {
 		kicker: 'Search engines and chatbots',
 		title: 'Information Seeking Across ChatGPT, Google Search and YouTube',
 		claim:
-			'Platforms specialize by functional intent, not topic. After ChatGPT adoption, web search volume declines by about ten percent, but what people search for stays the same.',
-		scale: '194 donors · 4.1M requests',
+			'People use assistants for advice and creating artifacts, and traditional search for navigation and facts. The event study estimates an uncertain decline in search volume after adoption, with little change in composition.',
+		scale: '209 paired donors · 468K requests in routing analysis',
 		with: 'with Kiran Garimella',
 		venue: 'In preparation',
 		status: 'prep'
@@ -200,13 +200,7 @@ export const directions: Direction[] = [
 		id: 'harm',
 		theme: 't-europe',
 		title: 'Online platforms and measuring harm',
-		entries: [
-			entry('betting'),
-			entry('india', true),
-			entry('europe', true),
-			entry('tv', true),
-			entry('uliDataset')
-		]
+		entries: [entry('india'), entry('europe'), entry('tv'), entry('uliDataset')]
 	},
 	{
 		id: 'safety',

@@ -163,6 +163,25 @@
 			<p>{ex.text}</p>
 			{#if ex.quote}<p class="q">{ex.quote}</p>{/if}
 
+			<div class="compare-rows">
+				<p class="row-l ui">Delivered share of men · select a copy for details</p>
+				{#each [...data.ads].sort((a, b) => a.male - b.male) as ad, i (ad.id)}
+					<button
+						class="copy-row ui"
+						class:chosen={hover?.id === ad.id}
+						onclick={() => (hover = ad)}
+						aria-pressed={hover?.id === ad.id}
+					>
+						<span>Ad {i + 1}{nets.length > 1 ? ' · ' + ad.net : ''}</span><span class="share-track">
+							<i style:width={ad.male * 100 + '%'}></i>
+						</span><b>{pct(ad.male)}</b>
+					</button>
+				{/each}
+				{#if hover}<p class="read ui">
+						{day(hover.start)} · {hover.reach.toLocaleString('en-GB')} accounts · {pct(hover.old)} aged
+						55+
+					</p>{/if}
+			</div>
 			<div class="chart" bind:clientWidth={w}>
 				{#each rows as row (row.label)}
 					<p class="row-l ui">{row.label}</p>
@@ -199,7 +218,7 @@
 							hover.male
 						)} men · {pct(hover.old)} aged 55+ · network {hover.net}
 					{:else}
-						Each dot is one ad, sized by reach. Hover a dot for its numbers.
+						Each dot is one ad, sized by reach. Select an ad above, or hover a dot for its numbers.
 					{/if}
 				</p>
 				{#if nets.length > 1}
@@ -213,6 +232,48 @@
 </div>
 
 <style>
+	.compare-rows {
+		border-top: 1px solid var(--rule);
+		margin: 0.65rem 0;
+		padding-top: 0.6rem;
+		display: grid;
+		gap: 0.25rem;
+	}
+	.copy-row {
+		display: grid;
+		grid-template-columns: 5rem minmax(0, 1fr) 2.5rem;
+		gap: 0.5rem;
+		align-items: center;
+		background: transparent;
+		border: 1px solid transparent;
+		border-radius: 4px;
+		text-align: left;
+		padding: 0.3rem 0.2rem;
+		font-size: 0.8rem;
+		color: var(--ink);
+		cursor: pointer;
+	}
+	.copy-row:hover,
+	.copy-row.chosen {
+		border-color: var(--rule);
+		background: var(--card);
+	}
+	.copy-row b {
+		text-align: right;
+	}
+	.share-track {
+		height: 10px;
+		background: var(--women);
+		display: block;
+		overflow: hidden;
+		border-radius: 2px;
+	}
+	.share-track i {
+		height: 100%;
+		display: block;
+		background: var(--men);
+	}
+
 	.toggle {
 		margin-bottom: 1rem;
 		flex-wrap: wrap;

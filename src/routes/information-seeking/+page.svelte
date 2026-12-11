@@ -1,4 +1,6 @@
 <script lang="ts">
+	import StoryNav from '#lib/components/StoryNav.svelte';
+	import ResearchSummary from '#lib/components/ResearchSummary.svelte';
 	import '@fontsource-variable/source-sans-3/wght.css';
 	import LayoutGrid from '@lucide/svelte/icons/layout-grid';
 	import Puzzle from '@lucide/svelte/icons/puzzle';
@@ -54,9 +56,9 @@
 	] as const;
 
 	const toc = [
-		{ href: '#s-intent', label: '1 · Topic vs. intent' },
-		{ href: '#s-within', label: '2 · Within users' },
-		{ href: '#s-handoffs', label: '3 · Manual handoffs' },
+		{ href: '#s-handoffs', label: '1 · Manual handoffs' },
+		{ href: '#s-intent', label: '2 · Topic vs. intent' },
+		{ href: '#s-within', label: '3 · Within users' },
 		{ href: '#s-adoption', label: '4 · Around adoption' },
 		{ href: '#s-discuss', label: '5 · Discussion' },
 		{ href: '#method', label: 'Methodology' }
@@ -79,7 +81,7 @@
 		byline="Aatman Vaidya and Kiran Garimella"
 		stamps={[
 			{ text: 'In preparation · ACM TOCHI' },
-			{ text: `${n(C.requests)} requests`, tone: 'ink' }
+			{ text: `${n(C.requests)} routing requests`, tone: 'ink' }
 		]}
 		links={[{ label: 'Read the paper', href: pub.href!, kind: 'paper' }]}
 	>
@@ -108,12 +110,42 @@
 		{/snippet}
 	</StoryHead>
 
-	<nav class="toc ui no-print" aria-label="On this page">
-		{#each toc as t (t.href)}
-			<a href={t.href}>{t.label}</a>
-		{/each}
-	</nav>
+	<StoryNav items={toc} />
 
+	<section class="flow">
+		<div class="prose">
+			<header class="section-head" id="s-handoffs">
+				<span class="kicker"><Repeat class="icon" aria-hidden="true" /> 1 · Across platforms</span>
+				<h2>Single information tasks span multiple platforms</h2>
+			</header>
+			<p>
+				Quantitative distributions show where categories of requests land, but not how a user
+				coordinates multiple systems during a single task. We read fifteen participants’ complete
+				histories chronologically from their first ChatGPT conversation. Participants routinely used
+				ChatGPT to formulate plans and generate drafts, while using Google Search to locate specific
+				tools, primary sources or documentation to execute those plans. Because current interfaces
+				lack cross-tool integration, users manage this coordination through
+				<!-- prettier-ignore -->
+				<span class="highlight">manual handoffs</span>.
+			</p>
+		</div>
+		<figure class="fig wide">
+			<Handoff />
+		</figure>
+	</section>
+
+	<div class="flow">
+		<div class="wide">
+			<ResearchSummary
+				findings={[
+					'The same person turns to AI for personalized advice and finished artifacts, and to search for facts and navigation.',
+					'Participants manually carry context between tools within one task.',
+					'The event study estimates a modest, uncertain decline in search volume after adoption, with little change in composition.'
+				]}
+				note="389 donors overall; 209 paired ChatGPT and Google donors; 468,141 requests in the within-user routing model."
+			/>
+		</div>
+	</div>
 	<article class="flow prose">
 		<p class="lede">
 			Public and academic debates question whether generative AI will displace, cannibalize or
@@ -174,7 +206,7 @@
 		<div class="prose">
 			<header class="section-head" id="s-intent">
 				<span class="kicker">
-					<LayoutGrid class="icon" aria-hidden="true" /> 1 · Topic and intent
+					<LayoutGrid class="icon" aria-hidden="true" /> 2 · Topic and intent
 				</span>
 				<h2>Platforms differ by functional intent, not topic</h2>
 			</header>
@@ -195,7 +227,9 @@
 		</div>
 		<figure class="fig wide">
 			<p class="fig-title">What people ask each platform for</p>
-			<p class="fig-sub">Switch between topic and intent to compare the two classifications.</p>
+			<p class="fig-sub">
+				Switch between topic and functional intent to compare how people use each platform.
+			</p>
 			<ShareGrid />
 		</figure>
 	</section>
@@ -204,7 +238,7 @@
 		<div class="prose">
 			<header class="section-head" id="s-within">
 				<span class="kicker">
-					<Shuffle class="icon" aria-hidden="true" /> 2 · Within individual users
+					<Shuffle class="icon" aria-hidden="true" /> 3 · Within individual users
 				</span>
 				<h2>The functional division holds within each user</h2>
 			</header>
@@ -243,33 +277,11 @@
 
 	<section class="flow">
 		<div class="prose">
-			<header class="section-head" id="s-handoffs">
-				<span class="kicker"><Repeat class="icon" aria-hidden="true" /> 3 · Across platforms</span>
-				<h2>Single information tasks span multiple platforms</h2>
-			</header>
-			<p>
-				Quantitative distributions show where categories of requests land, but not how a user
-				coordinates multiple systems during a single task. We read fifteen participants’ complete
-				histories chronologically from their first ChatGPT conversation. Participants routinely used
-				ChatGPT to formulate plans and generate drafts, while using Google Search to locate specific
-				tools, primary sources or documentation to execute those plans. Because current interfaces
-				lack cross-tool integration, users manage this coordination through
-				<!-- prettier-ignore -->
-				<span class="highlight">manual handoffs</span>.
-			</p>
-		</div>
-		<figure class="fig wide">
-			<Handoff />
-		</figure>
-	</section>
-
-	<section class="flow">
-		<div class="prose">
 			<header class="section-head" id="s-adoption">
 				<span class="kicker">
 					<TrendingDown class="icon" aria-hidden="true" /> 4 · Around adoption
 				</span>
-				<h2>Search volume declines; search composition does not change</h2>
+				<h2>An estimated decline in search volume, with little change in composition</h2>
 			</header>
 			<p>
 				Under the substitution hypothesis, adopting an assistant should depress overall search
@@ -286,10 +298,10 @@
 			<p>
 				Prior to adoption, 12.0% of an adopter’s Google queries were for categories a chatbot could
 				serve. Following adoption, this share moved by only −0.4 percentage points, with no
-				detectable pre-trend. Overall search volume experienced a modest downward drift, with query
-				counts falling by approximately 11%.
+				detectable pre-trend. Overall search volume was estimated to decline by approximately 11% (p
+				= 0.07). The uncertainty means this is not firm evidence of a decline.
 				<!-- prettier-ignore -->
-				<span class="highlight">Generative AI absorbs new expressive capabilities rather than substituting traditional search.</span>
+				<span class="highlight">The results are consistent with assistants serving additional needs rather than directly replacing traditional search.</span>
 			</p>
 		</div>
 	</section>
@@ -375,31 +387,9 @@
 	section.flow {
 		margin: 0;
 	}
-	.toc {
-		max-width: 72rem;
-		margin: 0 auto 1.25rem;
-		padding: 0.55rem clamp(1.25rem, 4vw, 2.5rem);
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem 0.55rem;
-	}
-	.toc a {
-		font-size: 0.8rem;
-		font-weight: 700;
-		text-decoration: none;
-		padding: 0.3em 0.7em;
-		border-radius: 999px;
-		background: var(--card);
-		border: 1px solid var(--rule);
-		color: var(--ink-2);
-	}
-	.toc a:hover {
-		border-color: var(--accent);
-		color: var(--ink);
-	}
 	.section-head,
 	.methodology h2 {
-		scroll-margin-top: 1.25rem;
+		scroll-margin-top: 5.4rem;
 	}
 	.caveat b {
 		font-size: 1.05rem;

@@ -45,8 +45,11 @@
 		class="chart"
 		width={W}
 		height={H}
+		viewBox={`0 0 ${W} ${H}`}
 		role="img"
-		aria-label="Share of CNN broadcasts per month showing a named prediction market, January 2023 to November 2026. It stays under 4 percent until late 2025, then climbs to 16 percent in October 2026 and 30 percent in early November."
+		aria-label={mode === 'frames'
+			? 'Monthly frames naming prediction markets, grouped by commercial placements and editorial news graphics.'
+			: 'Share of CNN broadcasts per month showing a named prediction market, January 2023 to November 2026. It stays near or under 4 percent until late 2025, then climbs to 16 percent in October 2026 and 30 percent in early November.'}
 	>
 		<text x={m.l - 36} y={20} class="ylab">
 			{mode === 'pct'
@@ -176,7 +179,8 @@
 	}
 	svg {
 		display: block;
-		overflow: visible;
+		max-width: 100%;
+		overflow: hidden;
 	}
 	.ylab {
 		font-size: 13px;

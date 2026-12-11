@@ -637,6 +637,8 @@ mark,
 
 .toggle {
 	display: inline-flex;
+	flex-wrap: wrap;
+	max-width: 100%;
 	gap: 2px;
 	padding: 3px;
 	background: var(--paper-2);
@@ -831,5 +833,41 @@ mark,
 @media print {
 	.no-print {
 		display: none !important;
+	}
+}
+
+/* Editorial reading surfaces: quiet framing and enough room for the sticky reading navigation. */
+.page :is(h2, h3, section, header, figure)[id] {
+	scroll-margin-top: 5.4rem;
+}
+.page .fig .card,
+.page .story-end .card {
+	box-shadow: none;
+}
+.page .section-head {
+	text-wrap: pretty;
+}
+@media (max-width: 45rem) {
+	.page :is(h2, h3, section, header, figure)[id] {
+		scroll-margin-top: 7rem;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.page *,
+	.home * {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+@media (max-width: 29rem) {
+	.toggle {
+		border-radius: 8px;
+	}
+	.toggle button {
+		padding: 0.35em 0.65em;
+		font-size: 0.82rem;
 	}
 }

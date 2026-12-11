@@ -73,7 +73,9 @@
 	<span class="lane-l ui search-l"><BrandIcon name="google" tint />Google Search</span>
 	{#each c.steps as s, i (current + i)}
 		<div class="step {s.on}" style="grid-column:{i + 2};grid-row:{s.on === 'chat' ? 1 : 2}">
-			<span class="n num">{i + 1}</span>
+			<span class="n num">{i + 1}</span><span class="step-platform ui">
+				{s.on === 'chat' ? 'ChatGPT' : 'Google Search'}
+			</span>
 			{#if s.quoted}<span class="q">“{s.text}”</span>{:else}<span>{s.text}</span>{/if}
 		</div>
 	{/each}
@@ -85,6 +87,32 @@
 </p>
 
 <style>
+	.step-platform {
+		display: none;
+	}
+	@media (max-width: 62rem) {
+		.lanes {
+			display: flex !important;
+			flex-direction: column;
+			gap: 0.55rem;
+			background: transparent !important;
+			overflow: visible !important;
+		}
+		.lane-l {
+			display: none !important;
+		}
+		.step {
+			min-height: 0 !important;
+		}
+		.step-platform {
+			display: block;
+			font-weight: 750;
+			font-size: 0.74rem;
+			color: var(--accent-text);
+			margin-bottom: 0.3rem;
+		}
+	}
+
 	.toggle {
 		margin-bottom: 1rem;
 	}
@@ -127,7 +155,6 @@
 		line-height: 1.4;
 		padding: 0.6rem 0.7rem 0.6rem 2rem;
 		min-height: 5.5rem;
-		animation: pop 0.35s ease both;
 	}
 	.step.chat {
 		background: color-mix(in oklab, var(--neel) 12%, #fff);
@@ -157,23 +184,5 @@
 		line-height: 1.35;
 		color: var(--neel);
 		margin: 1rem 0 0.4rem;
-	}
-	@keyframes pop {
-		from {
-			opacity: 0;
-			transform: translateY(6px);
-		}
-	}
-	.step:nth-of-type(2) {
-		animation-delay: 0.06s;
-	}
-	.step:nth-of-type(3) {
-		animation-delay: 0.12s;
-	}
-	.step:nth-of-type(4) {
-		animation-delay: 0.18s;
-	}
-	.step:nth-of-type(5) {
-		animation-delay: 0.24s;
 	}
 </style>

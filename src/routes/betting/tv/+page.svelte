@@ -2,29 +2,56 @@
 	import '@fontsource-variable/archivo/wght.css';
 	import FrameWall from '#lib/charts/tv/FrameWall.svelte';
 	import Timeline from '#lib/charts/tv/Timeline.svelte';
-	import Scrolly from '#lib/components/Scrolly.svelte';
+	import StoryNav from '#lib/components/StoryNav.svelte';
+	import ResearchSummary from '#lib/components/ResearchSummary.svelte';
+	import Img from '#lib/components/Img.svelte';
+	import frames from '#lib/data/tv_frames.json';
 	import StoryEnd from '#lib/components/StoryEnd.svelte';
 	import StoryHead from '#lib/components/StoryHead.svelte';
 	import tv from '#lib/data/tv.json';
-	import { media } from '#lib/paths.ts';
 	import ActNav from '../ActNav.svelte';
 
-	let step = $state<number | undefined>(undefined);
+	let step = $state(2);
 	const T = tv.totals;
 
-	// The hero set cycles through a few frames, like flicking channels.
-	const channels = [
-		'CNNW_20261016_130000_CNN_News_Central_002820',
-		'CNNW_20260530_030000_Laura_Coates_Live_003150',
-		'CNNW_20260828_120000_CNN_News_Central_001650',
-		'CNNW_20240908_120000_Inside_Politics_With_Manu_Raju_003358'
+	const examples = [
+		{
+			title: 'Advertisement',
+			context: 'commercial',
+			id: 'CNNW_20260530_030000_Laura_Coates_Live_003150',
+			note: 'A commercial for Kalshi featuring Giannis Antetokounmpo.'
+		},
+		{
+			title: 'Sponsored segment',
+			context: 'network_promo',
+			id: 'CNNW_20250706_150000_Inside_Politics_With_Manu_Raju_001647',
+			note: 'An on-screen sports-odds graphic carrying a BetMGM sponsorship.'
+		},
+		{
+			title: 'Editorial graphic',
+			context: 'editorial',
+			id: 'CNNW_20261016_130000_CNN_News_Central_002820',
+			note: 'CNN presents Kalshi’s market odds as part of reporting on the Georgia governor’s race.'
+		}
 	];
-	let ch = $state(0);
-	$effect(() => {
-		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-		const t = setInterval(() => (ch = (ch + 1) % channels.length), 3200);
-		return () => clearInterval(t);
-	});
+	const views = [
+		{
+			label: 'Before 2026',
+			note: 'Named markets rarely appeared on CNN before late 2025: in most months, no more than about 4% of broadcasts.'
+		},
+		{
+			label: 'Ads vs. news graphics',
+			note: 'In December 2025 appearances of named prediction markets inside CNN’s news graphics rise, then outpace advertising and sponsored placements.'
+		},
+		{
+			label: 'Full timeline',
+			note: 'By October 2026, one in six broadcasts named a market. November covers only the election-heavy first half of the month.'
+		},
+		{
+			label: 'All betting odds',
+			note: 'The line includes all betting odds detected on screen, not just named prediction-market platforms.'
+		}
+	];
 </script>
 
 <svelte:head>
@@ -41,7 +68,7 @@
 	<StoryHead
 		kicker="Act three · United States"
 		title="Prediction Markets on US Cable News"
-		dek="How often do Kalshi, Polymarket and other prediction markets appear on CNN, in its captions and on screen, from January 2023 to November 2026, and in what role: as advertising, or inside the network’s own news graphics?"
+		dek="How often do Kalshi, Polymarket and other prediction markets appear on CNN, on screen, from January 2023 to November 2026, and in what role: as advertising, or inside the network’s own news graphics?"
 		byline="Aatman Vaidya and Kiran Garimella"
 		stamps={[
 			{ text: 'Work in progress · preliminary' },
@@ -56,28 +83,68 @@
 		]}
 	>
 		{#snippet art()}
-			<div class="set" aria-hidden="true">
-				<div class="bezel ink-card">
-					<div class="screen">
-						{#each channels as c, i (c)}
-							<img
-								src={media(`media/tv/${c}.webp`)}
-								alt=""
-								width="720"
-								height="402"
-								class:on={i === ch}
-							/>
-						{/each}
-						<span class="live ui">CH {ch + 1}</span>
-					</div>
-				</div>
-				<div class="stand"></div>
-				<div class="dots">
-					{#each channels as c, i (c)}<span class:on={i === ch}></span>{/each}
-				</div>
-			</div>
+			<figure class="hero-frame">
+				<Img
+					src="media/tv/CNNW_20261016_130000_CNN_News_Central_002820.webp"
+					eager
+					width={720}
+					height={402}
+					alt="CNN presenter beside a graphic displaying prediction-market odds for the Georgia governor’s race"
+				/>
+				<figcaption class="fig-note">
+					CNN News Central · 16 October 2026 · Source: Kalshi (on-screen attribution). CNN via the
+					Internet Archive.
+				</figcaption>
+			</figure>
 		{/snippet}
 	</StoryHead>
+	<StoryNav
+		items={[
+			{ href: '#placements', label: 'On-screen examples' },
+			{ href: '#timeline', label: 'Over time' },
+			{ href: '#frames', label: 'Frame archive' },
+			{ href: '#next', label: 'Next steps' },
+			{ href: '#method', label: 'Methodology' }
+		]}
+	/>
+	<section class="flow" id="placements">
+		<div class="wide">
+			<p class="fig-title">Three forms of exposure, in the same medium</p>
+			<div class="placement-grid">
+				{#each examples as example}
+					{@const frame = frames.find((f) => f.id === example.id)!}
+					<figure class="placement">
+						<div class="placement-image">
+							<Img
+								src={'media/tv/' + example.id + '.webp'}
+								alt={frame.text}
+								caption={example.note}
+							/>
+							<span class="frame-tag ui">{example.title}</span>
+						</div>
+						<figcaption>
+							<b>{example.title}</b>
+							<p>{example.note}</p>
+							<small>{frame.date} · {frame.show}</small>
+						</figcaption>
+					</figure>
+				{/each}
+			</div>
+			<p class="fig-note">
+				Real CNN frames from the archive; examples illustrate placement, not proof of a commercial
+				relationship in editorial coverage.
+			</p>
+			<ResearchSummary
+				findings={[
+					'Named prediction markets were uncommon on CNN before late 2025.',
+					'By October 2026, around one in six broadcasts named a prediction market on screen.',
+					'The preliminary screening identifies an increase in appearances inside editorial news graphics.'
+				]}
+
+				note="CNN only · 33,280 broadcasts and 4,112,927 sampled frames. Model-based screening is preliminary and awaits manual validation."
+			/>
+		</div>
+	</section>
 
 	<article class="flow prose">
 		<p class="lede">
@@ -99,56 +166,24 @@
 		</p>
 	</article>
 
-	<section class="scrolly full-bleed" aria-label="Prediction markets on CNN over time">
-		<div class="scrolly-graphic">
-			<div class="graphic-in card graph-paper"><Timeline step={step ?? 0} /></div>
+	<section class="flow" id="timeline">
+		<div class="wide">
+			<header class="section-head">
+				<span class="kicker">Over time</span>
+				<h2>From commercial breaks to news graphics</h2>
+			</header>
+			<div class="toggle" role="group" aria-label="Choose the timeline view">
+				{#each views as view, i}<button aria-pressed={step === i} onclick={() => (step = i)}>
+						{view.label}
+					</button>{/each}
+			</div>
+			<p class="timeline-note" aria-live="polite">{views[step].note}</p>
+			<div class="graphic-in"><Timeline {step} /></div>
+			<p class="fig-note">
+				Monthly CNN broadcasts or sampled frames; November 2026 is partial. A frame can capture
+				repeated appearances of the same graphic.
+			</p>
 		</div>
-		<Scrolly bind:value={step}>
-			<div class="step">
-				<div class="step-card">
-					<p class="kicker">2023 to late 2025</p>
-					<p>
-						For almost three years, named prediction markets were rare on CNN. In any month, at most
-						about 4 percent of broadcasts showed Kalshi, Polymarket, PredictIt or Robinhood’s
-						markets on screen, and close to half of those frames were ads.
-					</p>
-				</div>
-			</div>
-			<div class="step">
-				<div class="step-card">
-					<p class="kicker">December 2025</p>
-					<p>
-						Counted by frame, appearances inside
-						<span class="highlight hot">CNN’s own news graphics</span> jump from about ten a month
-						to 92 in December 2025 and keep rising, far ahead of the
-						<!-- prettier-ignore -->
-						<span class="highlight warm">ads</span>. By January 2026, CNN News Central was running
-						graphics branded “Kalshi Prediction Tracker”.
-					</p>
-				</div>
-			</div>
-			<div class="step">
-				<div class="step-card">
-					<p class="kicker">2026</p>
-					<p>
-						By October 2026, <strong>one broadcast in six</strong> named a prediction market on
-						screen. In the first half of November, around the midterm elections, it was
-						<strong>three in ten</strong>. That last month is partial and election-heavy, so read it
-						as a peak, not a trend.
-					</p>
-				</div>
-			</div>
-			<div class="step">
-				<div class="step-card">
-					<p class="kicker">All the odds</p>
-					<p>
-						Named markets are only part of it. Counting every frame with betting odds of any kind,
-						from sportsbook lines to “likely or unlikely” polls of viewers, a third of October’s
-						broadcasts had some.
-					</p>
-				</div>
-			</div>
-		</Scrolly>
 	</section>
 
 	<article class="flow prose">
@@ -168,10 +203,13 @@
 		</p>
 	</article>
 
-	<figure class="fig wall-wrap">
+	<figure class="fig wall-wrap" id="frames">
 		<div class="wall-in">
 			<p class="fig-title">Twenty frames from four years of CNN</p>
-			<p class="fig-sub">Blue: CNN’s own news graphic. Yellow: an ad or sponsored segment.</p>
+			<p class="fig-sub">
+				Blue: CNN’s own news graphic. Yellow: an ad or sponsored segment. Filter the three
+				classifications independently.
+			</p>
 			<FrameWall />
 		</div>
 	</figure>
@@ -185,7 +223,7 @@
 			sometimes on the same show.
 		</p>
 
-		<header class="section-head">
+		<header class="section-head" id="next">
 			<span class="kicker">Next steps</span>
 			<h2>Relation to the other two studies</h2>
 		</header>
@@ -237,30 +275,64 @@
 </div>
 
 <style>
-	.full-bleed {
-		max-width: 76rem;
-		margin-left: auto;
-		margin-right: auto;
-		padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+	.hero-frame {
+		margin: 0;
+	}
+	.placement-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+	}
+	.placement {
+		margin: 0;
+	}
+	.placement-image {
+		position: relative;
+		border: 1px solid var(--rule);
+		background: #15212d;
+	}
+	.placement-image :global(img) {
+		aspect-ratio: 16/9;
+		object-fit: contain;
+	}
+	.frame-tag {
+		position: absolute;
+		top: 0.35rem;
+		left: 0.35rem;
+		font-size: 0.7rem;
+		font-weight: 750;
+		color: white;
+		background: #15212d;
+		padding: 0.25rem 0.4rem;
+		border-radius: 3px;
+		pointer-events: none;
+	}
+	.placement figcaption {
+		padding: 0.5rem 0;
+		font-size: 0.9rem;
+		line-height: 1.4;
+	}
+	.placement figcaption p {
+		margin: 0.15rem 0;
+	}
+	.placement figcaption small {
+		color: var(--ink-3);
+		font-size: 0.76rem;
+	}
+	.timeline-note {
+		margin: 0.65rem 0;
+		font-size: 1rem;
+		color: var(--ink-2);
 	}
 	.graphic-in {
 		width: 100%;
-		padding: 1rem 1.2rem 0.6rem;
-	}
-	@media (max-width: 60rem) {
-		.graphic-in {
-			padding: 0.7rem 0.75rem 0.4rem;
-		}
-	}
-	.step-card p:last-child {
-		margin-bottom: 0.5rem;
+		padding: 0.55rem 0;
 	}
 	.wall-wrap {
 		background: var(--paper-2);
-		border-top: 1px solid var(--rule);
-		border-bottom: 1px solid var(--rule);
-		padding: 2.5rem 0 2.5rem;
-		margin: 2rem 0 3rem;
+		border-block: 1px solid var(--rule);
+		padding: 1.5rem 0;
+		margin: 1.75rem 0;
 	}
 	.wall-in {
 		max-width: 72rem;
@@ -273,68 +345,14 @@
 	.todo li {
 		margin-bottom: 0.4rem;
 	}
-	/* A flat screen that flicks between channels. */
-	.set {
-		max-width: 26rem;
-		margin: 0 auto;
-	}
-	.bezel {
-		--ink-card-bg: var(--ink-line);
-		padding: 0.5rem;
-		border-radius: 12px;
-	}
-	.screen {
-		position: relative;
-		aspect-ratio: 16 / 9;
-		border-radius: 6px;
-		overflow: hidden;
-		background: #000;
-	}
-	.screen img {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		opacity: 0;
-		transition: opacity 0.35s;
-	}
-	.screen img.on {
-		opacity: 1;
-	}
-	.live {
-		position: absolute;
-		top: 0.5rem;
-		right: 0.5rem;
-		padding: 0.1rem 0.45rem;
-		border-radius: 999px;
-		background: rgb(0 0 0 / 0.65);
-		color: var(--hl);
-		font-size: 0.72rem;
-		font-weight: 800;
-		letter-spacing: 0.06em;
-	}
-	.stand {
-		width: 5.5rem;
-		height: 0.9rem;
-		margin: 0 auto;
-		background: var(--ink-line);
-		clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
-	}
-	.dots {
-		display: flex;
-		justify-content: center;
-		gap: 0.35rem;
-		margin-top: 0.7rem;
-	}
-	.dots span {
-		width: 0.45rem;
-		height: 0.45rem;
-		border-radius: 50%;
-		background: var(--rule);
-		transition: background 0.3s;
-	}
-	.dots span.on {
-		background: var(--accent);
+	@media (max-width: 48rem) {
+		.placement-grid {
+			grid-template-columns: 1fr;
+		}
+		.placement {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0.3rem;
+		}
 	}
 </style>

@@ -306,15 +306,23 @@
 					role="img"
 					aria-label="{g.people} expert annotators for {g.k}"
 				>
-					<rect width={vw} height="60" rx="6" fill="var(--ink-paper)" />
-					<rect width={vw} height="60" rx="6" fill="url(#ink-stipple)" opacity="0.55" />
+					<path d="M0 43 H{vw} V60 H0Z" fill="var(--accent)" opacity=".12" />
 					<g filter="url(#ink-line-sm)">
 						{#each g.roster as person, i (i)}
-							<g transform="translate({23 + i * 36} 2) scale({person.flip ? -1 : 1} 1)">
+							<g
+								transform="translate({23 + i * 36} {2 + (i % 3) * 1.1}) scale({person.flip
+									? -1
+									: 1} {1 - (i % 3) * 0.019})"
+							>
 								{@render bust(person)}
 							</g>
 						{/each}
-						<line x1="3" y1="59" x2={vw - 3} y2="59" stroke="var(--ink-line)" stroke-width="1.8" />
+						<path d="M3 59 H{vw - 3}" stroke="var(--ink-line)" stroke-width="1.8" /><path
+							d="M3 60 H{vw - 3}"
+							stroke="var(--ink-line)"
+							stroke-width="3"
+							opacity=".5"
+						/>
 					</g>
 				</svg>
 			</div>

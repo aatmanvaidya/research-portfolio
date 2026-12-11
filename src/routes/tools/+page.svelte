@@ -1,4 +1,5 @@
 <script lang="ts">
+	import StoryNav from '#lib/components/StoryNav.svelte';
 	import '@fontsource-variable/dm-sans/wght.css';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import ScanSearch from '@lucide/svelte/icons/scan-search';
@@ -8,7 +9,6 @@
 	import ListChecks from '@lucide/svelte/icons/list-checks';
 	import FileSearch from '@lucide/svelte/icons/file-search';
 	import Send from '@lucide/svelte/icons/send';
-	import Wrench from '@lucide/svelte/icons/wrench';
 	import Operators from '#lib/charts/tools/Operators.svelte';
 	import BrandIcon from '#lib/components/BrandIcon.svelte';
 	import Img from '#lib/components/Img.svelte';
@@ -101,6 +101,14 @@
 			</ul>
 		{/snippet}
 	</StoryHead>
+	<StoryNav
+		items={[
+			{ href: '#uli', label: 'Uli' },
+			{ href: '#feluda', label: 'Feluda' },
+			{ href: '#tipline', label: 'DAU' },
+			{ href: '#related', label: 'Related research' }
+		]}
+	/>
 
 	<section class="flow" id="uli">
 		<div class="prose">
@@ -151,18 +159,10 @@
 			/>
 		</figure>
 		<div class="prose">
-			<div class="role-box">
-				<p class="role-k ui"><Wrench class="icon" aria-hidden="true" /> My contribution</p>
-				<p>
-					Co-created the multilingual gendered-abuse dataset and fine-tuned the transformer models
-					powering Uli’s ML post-redaction across Hindi, Tamil and Indian English, and engineered
-					features in the browser extension for user-end slur redaction and contextual word
-					metadata.
-				</p>
-			</div>
 			<p class="aside-line ui">
 				<Stamp size="sm" tone="ink">Digital Public Good · 2024</Stamp>
 				<a href="https://github.com/tattle-made/Uli"><BrandIcon name="github" /> tattle-made/Uli</a>
+				<a href="https://uli.tattle.co.in/user-facing-tools/">Use Uli</a>
 			</p>
 			<a class="xlink" href={link('uli-dataset/')}>
 				<span class="ic"><Tags class="icon" aria-hidden="true" /></span>
@@ -196,34 +196,14 @@
 			<p class="fig-title">Pick a job, see the operators it uses</p>
 			<Operators />
 		</figure>
-		<figure class="fig wide sim">
-			<Img
-				src="media/tools/feluda-similarity.webp"
-				width={1200}
-				height={630}
-				alt="Two query images, each with arrows to the copies Feluda found: a fake breaking-news graphic about cannabis and the coronavirus, and a photo reused in a doctored ad and in news stories"
-				caption="Similarity search with Feluda. Left: a fake “breaking news” graphic and the posts that reused it. Right: one photo found in a doctored ad marked fake and in two news stories; the doctored ad reads “Patanjali Ayurvedic chicken masala” (translated from Hindi). {credit}."
-			/>
-			<figcaption class="fig-note">
-				Two images and the copies Feluda found of each. The doctored ad on the right reads
-				“Patanjali Ayurvedic chicken masala” (translated from Hindi).
-			</figcaption>
-		</figure>
+
 		<div class="prose">
-			<div class="role-box">
-				<p class="role-k ui"><Wrench class="icon" aria-hidden="true" /> My contribution</p>
-				<p>
-					Core maintainer of Feluda; architected the modular packaging and automated release tooling
-					that publishes each multimodal operator as an independent, commit-versioned Python package
-					on PyPI, enabling external contributors and low-compute deployments to install only the
-					operators they need.
-				</p>
-			</div>
 			<p class="aside-line ui">
 				<Stamp size="sm" tone="ink">Digital Public Good · 2023</Stamp>
 				<a href="https://github.com/tattle-made/feluda">
 					<BrandIcon name="github" /> tattle-made/feluda
 				</a>
+				<a href="https://tattle.co.in/products/feluda/">Project website</a>
 			</p>
 		</div>
 	</section>
@@ -255,15 +235,6 @@
 				By the end of 2024 the tipline worked in seven languages, and the media it analysed has
 				since been released as a dataset for research.
 			</p>
-			<div class="role-box">
-				<p class="role-k ui"><Wrench class="icon" aria-hidden="true" /> My contribution</p>
-				<p>
-					Helped build and maintain the tipline triage dashboard and Feluda media-clustering backend
-					supporting fact-checkers across seven languages during the 2024 election, and evaluated
-					open-source audio/video deepfake detectors for newsrooms operating without paid commercial
-					APIs.
-				</p>
-			</div>
 			<p class="aside-line ui">
 				<Stamp size="sm" tone="ink">India’s 2024 election · 7 languages</Stamp>
 				<a href="https://github.com/tattle-made/dau-dashboard">
@@ -296,7 +267,7 @@
 	</section>
 
 	<article class="flow prose">
-		<header class="section-head">
+		<header class="section-head" id="related">
 			<span class="kicker">Related research</span>
 			<h2>Datasets built with the people who face the harm</h2>
 		</header>
@@ -388,44 +359,13 @@
 		align-items: center;
 	}
 	.shots :global(img),
-	.split :global(img),
-	.sim :global(img) {
+	.split :global(img) {
 		border-radius: var(--radius);
-		box-shadow: var(--shadow);
 	}
 	@media (max-width: 46rem) {
 		.shots {
 			grid-template-columns: 1fr 1fr;
 		}
-	}
-	.sim {
-		max-width: 48rem;
-		margin-inline: auto;
-	}
-	.role-box {
-		margin: 1.1rem 0 1rem;
-		padding: 0.85rem 1rem;
-		background: var(--card);
-		border: 1.5px solid var(--ink-line);
-		border-left: 4px solid var(--cool);
-		border-radius: var(--radius);
-	}
-	.role-k {
-		display: flex;
-		align-items: center;
-		gap: 0.4em;
-		margin: 0 0 0.3rem !important;
-		font-size: 0.75rem;
-		font-weight: 800;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--cool);
-	}
-	.role-box p:last-child {
-		margin: 0;
-		font-size: 0.96rem;
-		line-height: 1.5;
-		color: var(--ink-2);
 	}
 	.aside-line {
 		display: flex;

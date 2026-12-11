@@ -1,4 +1,6 @@
 <script lang="ts">
+	import StoryNav from '#lib/components/StoryNav.svelte';
+	import ResearchSummary from '#lib/components/ResearchSummary.svelte';
 	import '@fontsource-variable/ibm-plex-sans/wght.css';
 	import Library from '@lucide/svelte/icons/library-big';
 	import ScanEye from '@lucide/svelte/icons/scan-eye';
@@ -17,10 +19,9 @@
 	import R2Steps from '#lib/charts/europe/R2Steps.svelte';
 	import SameCreative from '#lib/charts/europe/SameCreative.svelte';
 	import AdGallery, { type GalleryItem } from '#lib/components/AdGallery.svelte';
-	import Img from '#lib/components/Img.svelte';
+	import EditorialSketch from '#lib/components/EditorialSketch.svelte';
 	import InkScenes from '#lib/components/InkScenes.svelte';
 	import PaperBox from '#lib/components/PaperBox.svelte';
-	import Stamp from '#lib/components/Stamp.svelte';
 	import StepFlow from '#lib/components/StepFlow.svelte';
 	import StoryEnd from '#lib/components/StoryEnd.svelte';
 	import StoryHead from '#lib/components/StoryHead.svelte';
@@ -175,6 +176,7 @@
 	const pct = (v: number) => `${Math.round(v * 100)}%`;
 
 	const toc = [
+		{ href: '#s-example', label: 'Same creative' },
 		{ href: '#s-who', label: '1 · Who is reached' },
 		{ href: '#s-what', label: '2 · What decides' },
 		{ href: '#s-promises', label: '3 · What ads promise' },
@@ -197,7 +199,7 @@
 	<StoryHead
 		kicker="Act two · Europe and the UK"
 		title="Auditing Gambling Ads on Meta in the EU and the UK"
-		dek="European regulations restrict gambling advertising by controlling who advertisers are allowed to target. Yet on platforms like Facebook and Instagram, an advertiser’s targeting settings only determine who is eligible to see an ad, while the platform’s delivery algorithms decide who actually receives it."
+		dek="Two copies of the same Coral ad, launched on the same day with the same disclosed targeting, reached audiences that were 55% and 89% male. We audit how the audiences actually reached by gambling ads diverge from advertiser settings and legal safeguards."
 		byline="Aatman Vaidya and Kiran Garimella"
 		stamps={[
 			{ text: 'Under review · ACM FAccT 2027' },
@@ -213,30 +215,53 @@
 		]}
 	>
 		{#snippet art()}
-			<figure class="hero-ad">
-				<div class="ink-card">
-					<Img
-						src="media/europe/1086090937061311.webp"
-						width={600}
-						height={600}
-						alt="Spanish tipster ad: AI for sports betting, ChatGPT plus bet365 equals money"
-						caption="BetSimple, Spain. Open to every gender and adult age. 38,579 accounts reached, 97% men, 38% aged 18–24."
+			<div class="hero-pair">
+				<div class="hero-sketch">
+					<EditorialSketch
+						kind="same-ad"
+						label="Illustration of the same sports betting ad on two phones"
 					/>
+					<p class="fig-note">Illustration · identical creative</p>
 				</div>
-				<figcaption>
-					<Stamp tone="neel" size="lg">97% men</Stamp>
-					<span class="ui">BetSimple, Spain. Targeting open to every gender and ages 18–65+.</span>
-				</figcaption>
-			</figure>
+				<div class="pair-bars">
+					<p class="kicker">Same creative · same advertiser · same day</p>
+					{#each [europe.same.coral.ads[0], europe.same.coral.ads[5]] as ad}
+						<div>
+							<b>{Math.round(ad.male * 100)}% men</b><span class="pair-track">
+								<i style:width={ad.male * 100 + '%'}></i>
+							</span><small>{ad.reach.toLocaleString('en-GB')} accounts reached</small>
+						</div>
+					{/each}
+					<p class="fig-note">Coral, UK · both open to all adult ages and genders.</p>
+				</div>
+			</div>
 		{/snippet}
 	</StoryHead>
 
-	<nav class="toc ui no-print" aria-label="On this page">
-		{#each toc as t (t.href)}
-			<a href={t.href}>{t.label}</a>
-		{/each}
-	</nav>
+	<StoryNav items={toc} />
 
+	<div class="flow">
+		<div class="wide">
+			<ResearchSummary
+				findings={[
+					'73% of EU and 67% of UK exposures reached men, even when targeting was broadly open.',
+					'Advertiser identity and creative content jointly explain substantial variation in delivered audiences.',
+					'Bans and age floors do not necessarily prevent exposure among populations vulnerable to gambling harm.'
+				]}
+				note="161,559 ads · 1.43 billion summed per-ad exposures, April 2025–March 2026. Observational audit, not a randomized intervention."
+			/>
+		</div>
+	</div>
+	<section class="flow" id="s-example">
+		<figure class="fig wide">
+			<p class="fig-title">One creative, many ads, many audiences</p>
+			<p class="fig-sub">
+				Copies of the same creative, each run as a separate open-targeted ad in one country and
+				reaching at least 5,000 accounts
+			</p>
+			<SameCreative />
+		</figure>
+	</section>
 	<article class="flow prose">
 		<p class="lede">
 			We use Meta’s Ad Library to audit
@@ -390,18 +415,9 @@
 			operators.
 		</p>
 		<p>
-			The copies show this most plainly. Advertisers often upload one picture or video many times,
-			as separate ads with identical settings, and each copy is delivered to its own audience.
+			The matched Coral and bwin examples above illustrate this variation in actual delivered
+			audiences.
 		</p>
-
-		<figure class="fig wide">
-			<p class="fig-title">One creative, many ads, many audiences</p>
-			<p class="fig-sub">
-				Copies of the same creative, each run as a separate open-targeted ad in one country and
-				reaching at least 5,000 accounts
-			</p>
-			<SameCreative />
-		</figure>
 
 		<figure class="fig full exhibit">
 			<div class="exhibit-in">
@@ -418,7 +434,7 @@
 		<p>
 			The creative predicts delivery beyond disclosed parameters. Holding advertiser identity and
 			<!-- prettier-ignore -->
-			campaign context fixed,  <span class="highlight men">sports imagery and prediction charts</span>
+			campaign context fixed,     <span class="highlight men">sports imagery and prediction charts</span>
 			shift delivery toward men, whereas
 			<span class="highlight women">casino art, slot reels and cartoon graphics</span> pull delivery toward
 			women. Tipster formats featuring odds tables and betting slips reach 84–96% men, compared to 68–69%
@@ -466,6 +482,24 @@
 			</p>
 		</figure>
 
+		<aside class="principle wide">
+			<p class="kicker">From parity to harm alignment</p>
+			<h3>Equal exposure is not always a desirable outcome.</h3>
+			<div class="principle-grid">
+				<p>
+					<b>Opportunity domains</b><br />Unequal delivery can exclude people from jobs or housing.
+				</p>
+				<p>
+					<b>Harmful products</b><br />Making gambling-ad delivery equal could simply extend
+					exposure to more people. The relevant question is whether reach is concentrated among
+					higher-risk groups.
+				</p>
+			</div>
+			<p class="fig-note">
+				Our Harm Alignment Index weights each group’s delivered reach by its problem-gambling
+				prevalence. <a href="#s-harm">Explore the index below →</a>
+			</p>
+		</aside>
 		<header class="section-head" id="s-bans">
 			<span class="kicker">4 · National rules and platform gatekeeping</span>
 			<h2>Statutory bans and monopoly protections fail to prevent exposure</h2>
@@ -488,7 +522,7 @@
 				The rule in each country, and how many real-money gambling-ad exposures reached its adult
 				Facebook and Instagram users. Hover, tap or tab to a country.
 			</p>
-			<EuropeMap />
+			<EuropeMap examples={[...banned, ...promises]} />
 			<p class="fig-note">
 				Rules as summarised in the paper from national law and regulator guidance. “What we found”
 				lines are the paper’s per-country compliance checks. Exposures are summed per-ad reach,
@@ -563,7 +597,7 @@
 			identical to campaigns with lower age floors.
 		</p>
 
-		<figure class="fig">
+		<figure class="fig" id="s-harm">
 			<p class="fig-title">A 25+ floor barely changes the index</p>
 			<p class="fig-sub">
 				Harm Alignment Index for UK gambling ads under hypothetical age floors. Above 1.0, exposure
@@ -706,48 +740,83 @@
 </div>
 
 <style>
-	.hero-ad {
-		max-width: 19.5rem;
-		margin: 0 auto;
-	}
-	.hero-ad :global(img) {
+	.hero-pair {
+		display: grid;
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+		gap: 0.8rem;
+		align-items: center;
+		background: var(--card);
+		padding: 0.8rem;
+		border: 1px solid var(--rule);
 		border-radius: 6px;
 	}
-	.hero-ad figcaption {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.4rem 0.6rem;
-		margin-top: 0.75rem;
-		font-size: 0.85rem;
-		line-height: 1.4;
+	.hero-sketch {
+		text-align: center;
+	}
+	.hero-sketch p {
+		margin: 0.15rem 0 0;
+	}
+	.pair-bars {
+		display: grid;
+		gap: 0.65rem;
+		min-width: 0;
+	}
+	.pair-track {
+		display: block;
+		height: 12px;
+		background: var(--women);
+		overflow: hidden;
+		border-radius: 2px;
+	}
+	.pair-track i {
+		display: block;
+		height: 100%;
+		background: var(--men);
+	}
+	.pair-bars b {
+		font-family: var(--f-head);
+		font-size: 1.15rem;
+	}
+	.pair-bars small {
+		font-size: 0.78rem;
 		color: var(--ink-2);
 	}
-	.toc {
-		max-width: 72rem;
-		margin: 0 auto 1.25rem;
-		padding: 0.55rem clamp(1.25rem, 4vw, 2.5rem);
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem 0.55rem;
+	.pair-bars p {
+		margin: 0;
 	}
-	.toc a {
-		font-size: 0.8rem;
-		font-weight: 700;
-		text-decoration: none;
-		padding: 0.3em 0.7em;
-		border-radius: 999px;
-		background: var(--card);
-		border: 1px solid var(--rule);
-		color: var(--ink-2);
+	.principle {
+		border-block: 1px solid var(--rule);
+		padding: 1.2rem 0;
 	}
-	.toc a:hover {
-		border-color: var(--accent);
-		color: var(--ink);
+	.principle h3 {
+		margin: 0.35rem 0 0.75rem;
 	}
+	.principle-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1rem;
+	}
+	.principle-grid p {
+		margin: 0;
+		border-left: 3px solid var(--accent);
+		padding-left: 0.75rem;
+	}
+	@media (max-width: 35rem) {
+		.hero-pair {
+			grid-template-columns: 1fr;
+		}
+		.hero-sketch {
+			max-width: 15rem;
+			margin-inline: auto;
+		}
+		.principle-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
 	.section-head,
 	.methodology h2 {
-		scroll-margin-top: 1.25rem;
+		scroll-margin-top: 5.4rem;
 	}
 	.exhibit {
 		background: var(--accent-soft);

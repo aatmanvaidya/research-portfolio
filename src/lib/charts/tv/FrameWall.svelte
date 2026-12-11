@@ -3,21 +3,14 @@
 	import Img from '#lib/components/Img.svelte';
 	import frames from '#lib/data/tv_frames.json';
 
-	type Ctx = 'all' | 'editorial' | 'commercial';
+	type Ctx = 'all' | 'editorial' | 'commercial' | 'network_promo';
 	let filter = $state<Ctx>('all');
 	const label: Record<string, string> = {
 		editorial: 'News graphic',
 		commercial: 'Ad',
 		network_promo: 'Sponsored segment'
 	};
-	const shown = $derived(
-		frames.filter(
-			(f) =>
-				filter === 'all' ||
-				f.context === filter ||
-				(filter === 'commercial' && f.context === 'network_promo')
-		)
-	);
+	const shown = $derived(frames.filter((f) => filter === 'all' || f.context === filter));
 	const date = (d: string) =>
 		new Date(d + 'T12:00:00').toLocaleDateString('en-GB', {
 			day: 'numeric',
@@ -40,7 +33,10 @@
 			In the news
 		</button>
 		<button aria-pressed={filter === 'commercial'} onclick={() => (filter = 'commercial')}>
-			In the ads
+			Advertisements
+		</button>
+		<button aria-pressed={filter === 'network_promo'} onclick={() => (filter = 'network_promo')}>
+			Sponsored segments
 		</button>
 	</div>
 </div>

@@ -20,6 +20,8 @@ from pathlib import Path
 
 from PIL import Image, ImageSequence
 
+from india_sketches import refresh_india_sketches
+
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "static" / "media"
 DATA = ROOT / "src" / "lib" / "data"
@@ -65,7 +67,7 @@ INDIA_TOP = (
     '<header id="pf-top">'
     '<a class="mark" href="../../"><span class="name">Aatman Vaidya</span><span class="sub">Research portfolio</span></a>'
     '<nav aria-label="Site">'
-    f'<a class="pf-back" href="../../">{INDIA_BACK_ICON}<span>All projects</span></a>'
+    f'<a class="pf-back" href="../../" aria-label="All projects">{INDIA_BACK_ICON}<span>All projects</span></a>'
     '<span class="pf-dirs">'
     '<a href="../../#harm">Platforms &amp; harm</a>'
     '<a href="../../#safety">Human–AI safety</a>'
@@ -108,6 +110,31 @@ INDIA_HERO = """<header class="hero pf-hero wrap" aria-labelledby="h1">
   {tally}
 </header>
 """
+INDIA_READING = """<nav class="pf-reading" aria-label="On this page">
+  <div class="pf-reading-inner"><a class="pf-all-projects" href="../../">← All projects</a><div class="pf-chapters">
+    <a href="#pf-summary">Key findings</a><a href="#pitch">Ads</a><a href="#faces">Deepfakes</a><a href="#organic">Instagram</a><a href="#links">Recruitment</a><a href="#harm">User reviews</a><a href="#methods">Methodology</a>
+  </div><button type="button" id="pf-pause" aria-pressed="false">Pause motion</button></div>
+  <div class="pf-progress" aria-hidden="true"><i></i></div>
+</nav>
+<section id="pf-summary" class="wrap pf-summary" aria-label="Research at a glance">
+  <div><p class="pf-kicker">Key findings</p><ul><li>99.4% of the relevant annotated Meta ads frame betting as easy money.</li><li>Promotional content and one-star reviews reveal a mismatch between recruitment promises and reported experiences, including blocked withdrawals and financial loss.</li><li>Short-lived ads, disguised app listings and off-platform pathways complicate enforcement.</li></ul><p class="pf-note">23,620 ad creatives downloaded; 10,526 relevant ads manually annotated. 2,695 Instagram posts and 329,501 one-star reviews. The data do not establish causal effects on individual users.</p></div>
+</section>"""
+INDIA_READING_CSS = """<style>
+#topbar{display:none!important}
+.pf-reading{position:sticky;top:0;z-index:50;background:var(--bg,#fdf0d5);border-block:1px solid var(--rule)}
+.pf-reading-inner{max-width:76rem;margin:auto;padding:.5rem 1.25rem;display:flex;align-items:center;gap:.8rem;font:650 .86rem/1.25 var(--f-ui)}
+.pf-reading a{color:var(--ink);text-decoration:none;white-space:nowrap}.pf-reading a:hover{text-decoration:underline}.pf-chapters{display:flex;gap:.9rem;overflow-x:auto;min-width:0}.pf-all-projects{flex-shrink:0}.pf-reading button{margin-left:auto;flex-shrink:0;border:1px solid var(--rule);background:#fff;color:var(--ink);padding:.3rem .5rem;border-radius:4px;font:inherit;cursor:pointer}.pf-progress{height:2px;background:var(--rule)}.pf-progress i{display:block;background:var(--red);height:100%;width:0}
+.pf-summary{max-width:64rem;width:calc(100% - 2.5rem);margin-inline:auto!important;padding:1rem 1.25rem!important;margin-top:1.3rem!important;margin-bottom:1.3rem!important;background:#fffdf8;border-block:1px solid var(--rule);border-left:3px solid var(--red)}
+.pf-summary p,.pf-summary ul{margin:0 0 .5rem}.pf-summary ul{padding-left:1.2rem}.pf-summary li+li{margin-top:.3rem}.pf-summary .pf-note{font-size:.85rem;color:var(--ink-2)}
+section[id]{scroll-margin-top:5rem}.pf-paused *{animation-play-state:paused!important}
+@media(max-width:640px){.pf-reading-inner{flex-wrap:wrap;gap:.3rem .5rem;padding:.35rem 1rem}.pf-chapters{order:3;width:100%}.pf-summary{width:calc(100% - 2rem);margin-inline:auto!important}section[id]{scroll-margin-top:7rem}}
+</style>"""
+INDIA_READING_JS = """<script>
+(function(){const b=document.getElementById('pf-pause'),bar=document.querySelector('.pf-progress i');if(!b||!bar)return;
+const update=()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?Math.min(100,Math.max(0,scrollY/h*100)):0)+'%'};
+const stop=matchMedia('(prefers-reduced-motion: reduce)');function setPaused(paused){document.body.classList.toggle('pf-paused',paused);b.setAttribute('aria-pressed',String(paused));b.textContent=paused?'Resume motion':'Pause motion';document.dispatchEvent(new Event('portfolio-motion'))}
+setPaused(stop.matches);b.addEventListener('click',()=>setPaused(!document.body.classList.contains('pf-paused')));addEventListener('scroll',update,{passive:true});update();})();
+</script>"""
 INDIA_END = """<nav id="pf-end" aria-label="Keep reading"><p>Keep reading</p><a href="../" style="--c:#ef233c"><b>Overview</b><span>Gambling Ads in India, Europe and on US Television</span></a><a href="../europe/" style="--c:#e63946"><b>EU and UK</b><span>Auditing Gambling Ads on Meta in the EU and the UK</span></a><a href="../tv/" style="--c:#00509d"><b>US television</b><span>Prediction Markets on US Cable News</span></a></nav>"""
 # Blog colours -> Fiery Ocean and the site's inks. Applied to the CSS, the inline drawings and the chart code.
 INDIA_COLOURS = {
@@ -140,6 +167,7 @@ mark{background:color-mix(in oklab,var(--red) 20%,white);color:#5c0a12;font-weig
 .srcc,.findings article{background:#fff;border-top:5px solid var(--red)}
 .distress{border-left:6px solid var(--red)}
 .srcc .tag{border-radius:4px}
+.srcc svg{height:auto;width:min(100%,10rem);margin:.6rem auto .8rem}.findings .fi{width:10rem}
 .phone,.igphone{box-shadow:0 18px 36px -26px rgba(0,48,73,.6);transform:none!important;border-width:2px}
 .pv .pimg,.linkinfo .thumb,.poster{transform:none!important}
 .poster::before{display:none}
@@ -165,6 +193,7 @@ mark{background:color-mix(in oklab,var(--red) 20%,white);color:#5c0a12;font-weig
 @media (max-width:64rem){#pf-top .sub{display:none}}
 @media (max-width:54rem){#pf-top .pf-dirs{display:none}#pf-top .pf-back{display:inline-flex}}
 @media (max-width:34rem){#pf-top .pf-lbl{display:none}#pf-top nav{gap:.35rem .75rem}#pf-top .pf-ext{gap:.25rem .65rem}}
+@media (max-width:23rem){#pf-top{gap:.3rem;padding-inline:.9rem}#pf-top .name{font-size:.95rem}#pf-top .pf-back span{display:none}#pf-top nav{gap:.4rem}#pf-top .pf-ext{gap:.5rem}}
 .pf-acts{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.2rem;max-width:72rem;margin:0 auto;padding:.9rem clamp(1.25rem,4vw,2.5rem) 0;font-family:var(--f-ui)}
 .pf-acts .all{font-weight:750;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rani);text-decoration:none}
 .pf-acts .all:hover{text-decoration:underline}
@@ -262,9 +291,7 @@ def group_india() -> None:
 
     guard(html)
     out = ROOT / "static" / "betting" / "india"
-    if out.exists():
-        shutil.rmtree(out)
-    (out / "assets").mkdir(parents=True)
+    (out / "assets").mkdir(parents=True, exist_ok=True)
 
     # Fonts: drop Google Fonts, serve Mukta and Atkinson Hyperlegible from assets/fonts/.
     html = re.sub(r'<link rel="preconnect"[^>]*>\s*', "", html)
@@ -288,7 +315,7 @@ def group_india() -> None:
         html[:h0]
         + INDIA_HERO.format(
             title=INDIA_TITLE,
-            dek=dek,
+            dek=dek.replace("We read 10,526 of those ads", "Of 23,620 downloaded creatives, we manually annotated 10,526 relevant ads"),
             by=by,
             tally=tally,
             paper_url=INDIA_PAPER_URL,
@@ -296,7 +323,7 @@ def group_india() -> None:
             file_icon=INDIA_FILE_ICON,
             gh_icon=INDIA_GH_ICON,
         )
-        + "\n"
+        + "\n" + INDIA_READING + "\n"
         + html[h1:]
     )
 
@@ -308,9 +335,11 @@ def group_india() -> None:
         html = re.sub(re.escape(old) + r"(?![0-9A-Fa-f])", new, html, flags=re.I)
     html = html.replace("rgba(190,50,38,.16)", "rgba(193,18,31,.14)")
 
+    html = refresh_india_sketches(html)
+
     # Overrides go after the blog's stylesheet so they win; the header and keep-reading block wrap the page.
     css_end = html.index("</style>", html.index("--f-display:")) + len("</style>")
-    html = html[:css_end] + _india_fonts(out) + INDIA_CSS + html[css_end:]
+    html = html[:css_end] + _india_fonts(out) + INDIA_CSS + INDIA_READING_CSS + html[css_end:]
     # Move <title> and <meta name="description"> into <head> if the source document placed them after <body>.
     for tag_pat in (r"<title>[^<]*</title>\s*", r'<meta name="description"[^>]*>\s*'):
         m = re.search(tag_pat, html)
@@ -323,11 +352,25 @@ def group_india() -> None:
     body = html.index("<body>") + len("<body>")
     html = html[:body] + INDIA_TOP + html[body:]
     html = _sub(html, "</main>", "</main>\n" + INDIA_END, 1)
+    html = _sub(html, '<h2 class="chap">How we did it</h2>', '<h2 class="chap">Methodology</h2>', 1)
+    # Omit the exploratory extension: the dedicated EU/UK and US-TV stories now cover it.
+    section_start = html.index('<!-- ================= BEYOND ================= -->')
+    section_end = html.index('<!-- ================= METHODS ================= -->', section_start)
+    html = html[:section_start] + html[section_end:]
+    # The old charts queried removed DOM nodes. Drop their initializers too, preserving
+    # the closing wrapper of the original chart script.
+    charts_start = html.index('/* ---------------- BEYOND ---------------- */')
+    charts_end = html.index('\n})();\n</script>', charts_start)
+    html = html[:charts_start] + html[charts_end:]
+    html = _sub(html, 'function playRound() {\n    const crash', 'function playRound() {\n    if (document.body.classList.contains("pf-paused")) { idle = true; return; } idle = false;\n    const crash', 1)
+    html = _sub(html, 'const tick = now => {\n      const t', 'const tick = now => {\n      if (document.body.classList.contains("pf-paused")) { idle = true; return; }\n      const t', 1)
+    html = _sub(html, 'if (reduce) return;\n  new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting;', 'document.addEventListener("portfolio-motion", () => { if (visible && idle && !document.body.classList.contains("pf-paused")) playRound(); });\n  new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting;', 1)
+    html = _sub(html, '</body>', INDIA_READING_JS + '</body>', 1)
     guard(html)
 
     (out / "index.html").write_text(html, encoding="utf-8")
     for sub in ("ads", "cat", "ig", "video"):
-        shutil.copytree(blog / "site" / "assets" / sub, out / "assets" / sub)
+        shutil.copytree(blog / "site" / "assets" / sub, out / "assets" / sub, dirs_exist_ok=True)
     shutil.copy(blog / "site" / "assets" / "manifest.json", out / "assets" / "manifest.json")
     print(f"india: copied the blog ({len(html):,} bytes of HTML) to static/betting/india/")
 
