@@ -62,8 +62,9 @@ long-form data story.
 src/lib/site.ts            stories, research directions, coverage, publications: edit text here first
 src/lib/brands.ts          brand icon paths (GitHub, Google Scholar)
 src/lib/styles/global.css  design tokens, per-story palettes and shared classes
+src/lib/pen.ts             pen(): a line with pressure, for the drawings
 src/lib/components/        SiteHeader, StoryHead, StoryEnd, PaperBox, Stamp, StepFlow, AdGallery, InkDefs,
-                           Img + Lightbox, Scrolly, BrandIcon
+                           InkPeople, EditorialSketch, InkScenes, Img + Lightbox, Scrolly, BrandIcon
 src/lib/charts/<story>/    one folder of chart components per story (europe, tv, info, health,
                            benchmark, uli, tools); Bars.svelte is shared
 src/lib/data/*.json        aggregates the charts read (built by scripts/, committed)
@@ -106,15 +107,52 @@ on paper, and one spot colour. Draw ordinary rooms, objects and people as they a
 steel chairs, a ceiling fan, a strip of capsules, phones), not the usual shorthand for India
 (paisley, rangoli, elephants, monuments, saffron borders, decorative script).
 
+Reference drawings for the human figures, from the Votes in a Name repo. Open them and look closely
+before drawing or changing a person:
+
+- <https://github.com/diagram-chasing/votes-in-a-name/tree/master/assets> (all assets; `output/` has
+  a montage of each set, the quickest overview)
+- <https://github.com/diagram-chasing/votes-in-a-name/tree/master/assets/crowd> (standing people:
+  bodies, clothes, hands, shoes)
+- <https://github.com/diagram-chasing/votes-in-a-name/tree/master/assets/face-builder> (head shapes,
+  hair, brow-eye-nose lines, beards, glasses)
+
+They are by Reechik Banerjee, under CC BY-SA 4.0 (the repo's code is MIT, its art is not). Ours are
+original drawings in that manner: study them, do not trace or embed them. Using one directly would
+need the artist's credit on the page and the same licence.
+
+What makes those figures work, and what ours follow:
+
+- **Face:** the brow and the eye are one stroke, an arch that presses into a dot at its right end.
+  The far brow runs on down into one long nose line with a small hook. **No mouth**; a moustache or
+  beard if anything. Looking down is a lid curving downwards with the pupil under it.
+- **Head:** a tall rounded block with an almost straight front edge, the ear at the back at eye
+  level, and a gap in the jawline between ear and chin. Hardly any neck: the shoulders start at the
+  chin.
+- **Hair:** one solid black shape with a hard edge and two or three white flecks. White hair is the
+  same shape in outline with a few strands.
+- **Line:** a heavy, even contour, with thinner lines inside that taper and often start in mid-air (the
+  inside of an arm, a fold, a knee). Clothes are flat: plain, solid black, one pattern or the spot
+  colour. Hatching belongs on objects and shadows, not on people.
+- **Pose:** give each person their own (typing with both thumbs, poking at a phone held far away),
+  with a real lap and knees when seated, and fingers that wrap round what they hold. Screens face
+  the person, so we see the back of a phone or a laptop's lid; what they are looking at floats beside
+  them on a card.
+
 - `src/lib/components/InkDefs.svelte`, mounted once in the layout, defines the shared effects by id:
   `#ink-line` (roughens every line; `#ink-line-sm` for small tiles), `#ink-hatch`, `-fine`, `-wide`,
   `#ink-cross`, `#ink-stipple`, `#ink-perf`, `#ink-check`. Colours: `--ink-line` (warm black),
   `--ink-paper`, and `--red-oxide`, the spot colour of the home drawing.
+- `src/lib/components/InkPeople.svelte` is the face builder every figure on the site uses. It exports
+  snippets (`backHair`, `bust`, `plait`, `head`, and `arms` and `fingers` for people at a table or on
+  a phone) driven by a `Person` (hair, face, nose, gaze, glasses, beard, grey) and a `Wear` (cut,
+  colour, print). Add a hairstyle or a garment there rather than drawing a new head somewhere else.
+  `pen()` in `src/lib/pen.ts` turns a centre line into an outline that swells and tapers. The Python
+  sketches cannot import it, so `FACE` in `scripts/india_sketches.py` is a pasted copy of one head.
 - `src/routes/HomeArt.svelte`, beside the home intro: a waiting room, with three people on steel
   chairs, each on a phone, and what they are looking at above them (a chatbot, a betting ad, a post
   with a slur blacked out), a TV running the news with odds in the ticker, and a red-oxide dado wall.
-  Faces follow Votes in a Name: heads turned three-quarters with the ear on the far side, brows that
-  hook into a dot for the eye, one long nose line, solid black hair (the `head` and `neck` snippets).
+  The people are in `src/routes/HomePeople.svelte`, their heads from `InkPeople.svelte`.
   A ginger cat sleeps in the bottom-left corner. Four things move: the fan turns, the TV's odds and
   ticker run, the cat's tail tip lifts now and then, and the chatbot card loops a short exchange
   (steps in the component's script). They live in a second SVG stacked over the scene, on
@@ -123,8 +161,9 @@ steel chairs, a ceiling fan, a strip of capsules, phones), not the usual shortha
   shapes without their strokes, so a small group with thick strokes (the tail) needs an empty `rect`
   to widen it, or its edges get clipped.
 - `src/lib/components/EditorialSketch.svelte` draws original project-page spot illustrations and scenes;
-  `InkScenes.svelte` composes them with HTML captions. India uses the same editorial approach in
-  `scripts/india_sketches.py`, called by the static-story generator.
+  `InkScenes.svelte` composes them with HTML captions. The people in the scenes come from
+  `InkPeople.svelte`, as do the annotators in `src/lib/charts/uli/Annotators.svelte`. India uses the
+  same editorial approach in `scripts/india_sketches.py`, called by the static-story generator.
 - `src/routes/Thumb.svelte` draws the home tiles for entries without a picture, with the entry's
   story accent as the spot colour.
 - `.ink-card` (`global.css`) is the same look for HTML: a 2px pen line, paper ground and a hatched

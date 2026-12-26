@@ -1,5 +1,6 @@
 <!-- Original editorial vignettes. They use a common pen weight, sculpted ink shadows and one
-     project-coloured wash, not a UI-card frame. Figures are illustrative, never data marks. -->
+     project-coloured wash, not a UI-card frame. People come from
+     InkPeople.svelte; they are illustrative, never data marks. -->
 <script lang="ts" module>
 	export type SketchKind =
 		| 'same-ad'
@@ -20,11 +21,12 @@
 		| 'aware'
 		| 'archive'
 		| 'annotation'
-		| 'labels'
-		| 'person';
+		| 'labels';
 </script>
 
 <script lang="ts">
+	import { arms, backHair, bust, head, plait, type Person, type Wear } from './InkPeople.svelte';
+
 	let { kind, label = '' }: { kind: SketchKind; label?: string } = $props();
 	const paper = 'var(--ink-paper)';
 	const ink = 'var(--ink-line)';
@@ -40,80 +42,53 @@
 	<path {d} fill="url(#ink-hatch-fine)" stroke="none" opacity=".58" />
 {/snippet}
 
-{#snippet head(hair: 'short' | 'long' | 'bun' | 'curly', glasses = false)}
-	<!-- Three-quarter profile, slightly tilted down, not a recycled portrait of an actual person. -->
-	{#if hair === 'long' || hair === 'bun'}
-		<path d="M-13 -9 Q-19 -30 0 -35 Q18 -36 18 -17 L22 17 Q7 22 -16 16 L-13 -9Z" fill={ink} />
-		{#if hair === 'bun'}<path d="M-12 -28 Q-24 -39 -26 -25 Q-27 -16 -17 -17Z" fill={ink} />{/if}
-	{/if}
-	<path d="M-8 10 L-9 22 L8 24 L7 10" fill={paper} />
-	<path d="M-12 -14 Q-21 -17 -19 -7 Q-19 -3 -12 -2" fill={paper} />
-	<path d="M-17 -10 q-1 -4 4 -2 M-14 -5 l2 -1" class="fine" />
-	<path
-		d="M-13 -24 Q-9 -33 3 -32 Q16 -30 16 -16 L15 -8 L20 -1 Q20 2 14 3 Q13 14 5 17 Q-8 17 -13 5 L-14 -13Z"
-		fill={paper}
-	/>
-	{#if hair === 'curly'}
-		<path
-			d="M-14 -13 Q-20 -14 -17 -21 Q-23 -26 -16 -30 Q-16 -37 -8 -35 Q-2 -41 5 -35 Q14 -39 16 -31 Q23 -29 17 -20 Q12 -23 8 -22 Q-1 -19 -8 -24 L-11 -13Z"
-			fill={ink}
-		/>
-	{:else}
-		<path
-			d="M-14 -12 Q-20 -29 -8 -33 Q5 -38 15 -29 Q20 -25 17 -17 Q12 -25 5 -25 Q-3 -22 -10 -22 L-11 -12Z"
-			fill={ink}
-		/>
-		<path
-			d="M-6 -31 Q2 -34 7 -30 M-12 -27 Q-10 -30 -8 -30"
-			stroke={paper}
-			fill="none"
-			opacity=".55"
-			stroke-width=".7"
-		/>
-	{/if}
-	<path d="M-5 -9 q4 -3 8 0 M9 -10 q3 -2 5 0 M10 -8 Q10 -3 14 0 M5 7 q4 2 7 -1" class="fine" />
-	<circle cx="1" cy="-7" r="1.15" fill={ink} stroke="none" />
-	<circle cx="12" cy="-7.5" r="1" fill={ink} stroke="none" />
-	<path d="M-10 2 Q-7 8 -3 11 M-8 17 l-1 3 M-5 18 l-1 3" class="fine" opacity=".65" />
-	{#if glasses}
-		<path
-			d="M-12 -10 L-6 -9 M5 -8 L8 -8 M-6 -10 Q0 -11 5 -9 L4 -4 Q-1 -2 -5 -5Z M8 -10 Q13 -12 17 -10 L16 -5 Q12 -3 9 -5Z"
-			fill="none"
-			stroke-width="1.1"
-		/>
-	{/if}
+<!-- One of the site's people (InkPeople.svelte), to the waist; a table and the arms go over them. -->
+{#snippet sitter(p: Person, wear: Wear, tilt = 0)}
+	<g stroke="none">
+		<g transform="rotate({tilt} 0 14)">{@render backHair(p)}</g>
+		{@render bust(wear, false)}
+		{#if p.hair === 'braid'}{@render plait(p)}{/if}
+		<g transform="rotate({tilt} 0 14)">{@render head(p)}</g>
+	</g>
 {/snippet}
 
-{#snippet seated(
-	hair: 'short' | 'long' | 'bun' | 'curly',
-	clothing: 'wash' | 'check' | 'dark',
-	glasses = false
-)}
-	<!-- Body at the edge of a table, elbows and hands at work. -->
-	<path
-		d="M-32 82 L-32 43 Q-32 25 -15 23 L-8 20 L9 22 Q30 24 35 43 L37 80Z"
-		fill={clothing === 'wash' ? spot : clothing === 'dark' ? ink : paper}
-	/>
-	{#if clothing === 'check'}
+<!-- A laptop from behind: the lid faces us, the person faces the screen. -->
+{#snippet lid()}
+	<path d="M2 0 H56 Q59 0 59 3 L60 34 H-2 L-1 3 Q-1 0 2 0Z" fill={ink} />
+	<circle cx="29" cy="17" r="5" fill={spot} stroke={paper} stroke-width="1.2" />
+	<path d="M4 4 L3.4 14 M8 4 l-0.2 3" stroke={paper} stroke-width=".9" fill="none" />
+	<path d="M-7 34 H65 L63 38 H-5Z" fill={paper} />
+{/snippet}
+
+<!-- What someone is looking at, floating beside them as on the home page. -->
+{#snippet card(type: 'ad' | 'chat' | 'search' | 'video')}
+	<path d="M3 3 H51 V37 H3Z" fill="url(#ink-hatch)" stroke="none" />
+	<rect width="47" height="33" rx="3" fill={paper} />
+	{#if type === 'ad'}
+		<path d="M5 5 H42 V22 H5Z" fill={spot} stroke-width="1.1" />
+		<circle cx="23" cy="13.5" r="6" fill={paper} stroke-width="1.1" />
 		<path
-			d="M-32 82 L-32 43 Q-32 25 -15 23 L-8 20 L9 22 Q30 24 35 43 L37 80Z"
-			fill="url(#ink-check)"
-			stroke="none"
-			opacity=".72"
+			d="M23 10.6 l2.8 2 -1 3.2 -3.6 0 -1 -3.2Z M23 7.6 V10.6 M20.2 12.6 l-2.8 -.8 M25.8 12.6 l2.8 -.8 M24.8 15.8 l1.8 2.4 M21.2 15.8 l-1.8 2.4"
+			fill={ink}
+			stroke-width=".8"
 		/>
+		<path d="M7 27.6 H40" stroke-width="3" />
+	{:else if type === 'chat'}
+		<path d="M20 5 H40 Q42 5 42 7 V13 H18 V7 Q18 5 20 5Z" fill={ink} stroke-width="1" />
+		<path d="M8 17 H36 V28 H12 L7 31 V18Z" fill={spot} stroke-width="1.2" />
+		<path d="M12 21 H31 M12 24.6 H25" stroke={paper} class="fine" />
+	{:else if type === 'search'}
+		<rect x="5" y="5" width="37" height="8.6" rx="4.3" fill={paper} stroke-width="1.3" />
+		<circle cx="10.6" cy="9" r="1.9" fill="none" stroke-width="1.1" />
+		<path d="M12 10.6 l1.6 1.6 M17 9.3 h14" stroke-width="1.1" />
+		<path d="M6 18.6 H30 M6 25.6 H26" stroke={spot} stroke-width="2.2" />
+		<path d="M6 21.8 H40 M6 28.8 H36" class="fine" />
+	{:else}
+		<path d="M5 5 H42 V25 H5Z" fill={spot} stroke-width="1.1" />
+		<path d="M20 10 L30 15 L20 20Z" fill={paper} stroke-width="1.2" />
+		<path d="M6 29 H41" stroke-width="1.1" />
+		<circle cx="18" cy="29" r="1.7" fill={ink} stroke="none" />
 	{/if}
-	{#if clothing !== 'dark'}
-		<path d="M-16 23 L-13 39 L-2 29 L10 40 L16 24 M-2 29 L-1 75 M5 48 h12 v11 h-12Z" class="fine" />
-		<path d="M-30 61 Q-22 54 -18 62 L-11 79 H-32Z" fill="url(#ink-hatch)" stroke="none" />
-	{/if}
-	<path d="M-31 44 L-36 61 Q-38 68 -30 73 L-8 79 L0 69 L-19 62 L-14 48" fill={paper} />
-	<path d="M32 43 L37 61 Q39 68 28 72 L10 76 L4 67 L21 60 L18 48" fill={paper} />
-	<path
-		d="M-8 69 q12 -7 16 -2 l6 5 q-1 4 -5 2 l-6 -3 -4 8 -7 0 M10 67 q-8 -1 -10 5 l2 4 11 -1"
-		fill={paper}
-	/>
-	<path d="M-31 63 l6 4 M25 65 l6 -4 M-3 70 l4 -1 M-1 73 l4 -1" class="fine" />
-	{@render head(hair, glasses)}
 {/snippet}
 
 {#snippet phone(type: 'ad' | 'chat' | 'search' | 'video' | 'review', angle = 0)}
@@ -271,7 +246,9 @@
 			<path d="M13 18 Q60 13 151 17 L157 87 L13 88Z" fill={ink} />
 			<path d="M18 22 L148 21 L151 81 L19 81Z" fill={paper} />
 			<path d="M22 25 H82 V65 H22Z" fill="url(#ink-hatch-wide)" stroke="none" />
-			<g transform="translate(49 44) scale(.53)">{@render seated('short', 'dark')}</g>
+			<g transform="translate(51 42) scale(.66)">
+				{@render sitter({ hair: 'swept', face: 'square' }, { cut: 'suit', colour: spot })}
+			</g>
 			<path d="M86 27 H144 V64 H86Z" fill={paper} />
 			<path d="M94 56 L99 45 L108 49 L119 34 L137 43" fill="none" stroke={spot} stroke-width="3" />
 			<path d="M20 66 H150 V80 H20Z" fill={spot} />
@@ -357,54 +334,131 @@
 			{/each}
 			<path d="M78 91 H104 L110 104 H67Z" fill={ink} />
 			<path d="M47 106 H132 L144 116 H38Z" fill="url(#ink-hatch-wide)" />
-		{:else if kind === 'audience' || kind === 'workshop' || kind === 'research-desk' || kind === 'reviewer' || kind === 'person'}
-			<!-- An everyday work table: overlapping arms, clothing folds, desk objects, cast shadows. -->
-			<path d="M10 79 H169 V12 H10Z" fill={paper} stroke="none" />
-			<path d="M10 55 H169 V81 H10Z" fill={spot} opacity=".2" stroke="none" />
-			<path d="M12 55 H168 M10 80 H169" class="fine" />
-			<path d="M12 12 H168 M12 12 V80 M168 12 V80" fill="none" opacity=".65" />
-			<path d="M19 18 H64 V48 H19Z M41 18 V48 M19 33 H64" fill="none" stroke-width="1.2" />
-			<path d="M20 44 L59 18 M28 48 L64 24" class="fine" opacity=".5" />
-			{@render shadow('M10 116 H165 L177 128 H24Z')}
-			{#if kind === 'workshop' || kind === 'audience'}
-				<g transform="translate(39 40) scale(.72)">{@render seated('bun', 'wash', true)}</g>
-				<g transform="translate(89 37) scale(.79)">{@render seated('curly', 'check')}</g>
-				<g transform="translate(142 42) scale(-.71 .71)">{@render seated('short', 'dark', true)}</g>
-				<path d="M13 95 L161 95 L176 113 H4Z" fill={paper} />
-				{#if kind === 'workshop'}
-					<g transform="translate(29 88) rotate(-13) scale(.27)">{@render page('prompt')}</g>
-					<g transform="translate(80 88) rotate(6) scale(.27)">{@render page('prompt')}</g>
-					<g transform="translate(124 87) rotate(-5) scale(.27)">{@render page('prompt')}</g>
-				{:else}
-					<g transform="translate(39 78) scale(.34)">{@render phone('ad', -9)}</g>
-					<g transform="translate(91 78) scale(.34)">{@render phone('ad', 8)}</g>
-					<g transform="translate(142 78) scale(.34)">{@render phone('ad', -9)}</g>
-				{/if}
-			{:else}
-				<g transform="translate(82 34) scale(.95)">
-					{@render seated(
-						kind === 'reviewer' ? 'short' : 'long',
-						kind === 'reviewer' ? 'check' : 'wash',
-						true
-					)}
+		{:else if kind === 'audience'}
+			<!-- the same ad, three phones; two of the three are men, near the share in the caption -->
+			{@const crowd: [Person, Wear, number, number][] = [
+				[{ hair: 'crop', gaze: 'down' }, { cut: 'hoodie', colour: spot }, 32, 6],
+				[
+					{ hair: 'bob', face: 'soft', nose: 'sharp', gaze: 'down' },
+					{ cut: 'tee', print: 'stripe' },
+					88,
+					5
+				],
+				[
+					{ hair: 'receding', face: 'square', nose: 'round', gaze: 'down', beard: 'full' },
+					{ cut: 'tee', colour: ink },
+					144,
+					4
+				]
+			]}
+			{#each crowd as [person, wear, x, tilt] (x)}
+				<g transform="translate({x - 18} 3) scale(.86) rotate({tilt - 6} 24 16)">
+					{@render card('ad')}
 				</g>
-				<path d="M9 99 L162 99 L177 114 H3Z" fill={paper} />
-				{#if kind === 'reviewer'}
-					<path d="M67 28 Q64 1 84 1 Q109 2 103 27" fill="none" stroke-width="3" stroke={ink} />
-					<rect x="63" y="17" width="7" height="15" rx="3" fill={spot} />
-					<rect x="101" y="17" width="7" height="15" rx="3" fill={spot} />
-				{/if}
-				<g transform="translate(23 66) scale(.86)">
-					{@render laptop(kind === 'reviewer' ? 'video' : 'search')}
+				<circle cx={x + 1} cy="39" r="2" fill={paper} stroke-width="1.1" />
+				<g transform="translate({x} 65) scale(.84)">
+					{@render sitter(person, wear, tilt)}
+					{@render arms(wear, 'phone')}
 				</g>
-				<g transform="translate(124 76) scale(.39)">
-					{@render phone(kind === 'reviewer' ? 'video' : 'chat', 14)}
+			{/each}
+			<path d="M4 124 H176 V130 H4Z" fill={ink} />
+		{:else if kind === 'workshop'}
+			<!-- a board of notes, and three people working through a prompt at one table -->
+			<path d="M12 8 H168 V66 H12Z" fill={paper} stroke-width="1.3" />
+			{#each [[56, 15, 1], [68, 14, 0], [57, 28, 0], [112, 14, 0], [124, 16, 1], [113, 29, 1], [18, 13, 0], [153, 13, 1]] as [x, y, on] (`${x} ${y}`)}
+				<path d="M{x} {y} h9.6 l.6 9.4 h-9.8Z" fill={on ? spot : paper} stroke-width="1" />
+				<path
+					d="M{x + 2} {y + 3.4} h5.6 M{x + 2} {y + 6} h4"
+					stroke={on ? paper : ink}
+					stroke-width=".8"
+				/>
+			{/each}
+			{@const team: [Person, Wear, 'write' | 'read' | 'fold', number, number, boolean][] = [
+				[
+					{ hair: 'bun', face: 'soft', glasses: 'round', earring: true },
+					{ cut: 'saree', colour: spot },
+					'fold',
+					35,
+					2,
+					false
+				],
+				[
+					{ hair: 'curly', gaze: 'down', nose: 'round' },
+					{ cut: 'shirt', print: 'check' },
+					'write',
+					91,
+					7,
+					false
+				],
+				[
+					{ hair: 'swept', beard: 'full', glasses: 'square' },
+					{ cut: 'kurta', colour: ink },
+					'read',
+					146,
+					0,
+					true
+				]
+			]}
+			{#each team as [person, wear, , x, tilt, flip] (x)}
+				<g transform="translate({x} 41) scale({flip ? -0.84 : 0.84} .84)">
+					{@render sitter(person, wear, tilt)}
 				</g>
-				<g transform="translate(153 86) scale(.65)">{@render cup()}</g>
-				<path d="M118 104 l18 5 M119 107 l11 4" class="fine" />
-			{/if}
-			<path d="M4 114 H176 V119 H4Z" fill={ink} />
-			<path d="M11 119 v10 h6 v-10 M157 119 v10 h6 v-10" fill={ink} />
+			{/each}
+			<path d="M14 90 H166 L177 112 H3Z" fill={paper} />
+			<path d="M78 98 L103 96.4 L106 109 L80 110.6Z" fill={paper} stroke-width="1.2" />
+			<path d="M82 107 h14" class="fine" />
+			{#each team as [, wear, pose, x, , flip] (x)}
+				<g transform="translate({x} 41) scale({flip ? -0.84 : 0.84} .84)">
+					{@render arms(wear, pose)}
+				</g>
+			{/each}
+			<path
+				d="M40 105 l11 -1.4 1.4 6 -11.4 1Z M56 103 l10 1.6 -1.6 6 -10 -1.8Z"
+				fill={spot}
+				stroke-width="1"
+			/>
+			<path d="M3 112 H177 V118 H3Z M12 118 H18 V130 H12Z M162 118 H168 V130 H162Z" fill={ink} />
+		{:else if kind === 'research-desk'}
+			<!-- one person between a chatbot and a search engine -->
+			{@const wear: Wear = { cut: 'kurta', colour: spot }}
+			<g transform="translate(3 14) rotate(-5 24 16)">{@render card('chat')}</g>
+			<g transform="translate(130 13) rotate(5 24 16)">{@render card('search')}</g>
+			<circle cx="55" cy="49" r="2.4" fill={paper} stroke-width="1.2" />
+			<circle cx="124" cy="48" r="2.4" fill={paper} stroke-width="1.2" />
+			<g transform="translate(89 41) scale(1.14)">
+				{@render sitter({ hair: 'bob', face: 'soft', nose: 'round', gaze: 'down' }, wear, 5)}
+			</g>
+			<path d="M20 98 H160 L174 114 H6Z" fill={paper} />
+			<g transform="translate(60 76)">{@render lid()}</g>
+			<g transform="translate(140 88) scale(.8)">{@render cup()}</g>
+			<path d="M6 114 H174 V120 H6Z M14 120 H20 V131 H14Z M160 120 H166 V131 H160Z" fill={ink} />
+		{:else if kind === 'reviewer'}
+			<!-- a fact-checker playing a clip again, headphones on, taking notes -->
+			{@const wear: Wear = { cut: 'shirt', print: 'check' }}
+			<g transform="translate(122 10) rotate(5 24 16)">{@render card('video')}</g>
+			<circle cx="117" cy="42" r="2.4" fill={paper} stroke-width="1.2" />
+			<g transform="translate(84 41)">
+				{@render sitter({ hair: 'crop', nose: 'round', glasses: 'round' }, wear, 0)}
+				<path d="M-16.4 -8 C-19 -35 19 -36.4 16.6 -10" fill="none" stroke-width="5.8" />
+				<path
+					d="M-16.4 -8 C-19 -35 19 -36.4 16.6 -10"
+					fill="none"
+					stroke={spot}
+					stroke-width="2.6"
+				/>
+				<rect x="13" y="-10" width="5.4" height="14" rx="2.4" fill={spot} stroke-width="1.6" />
+				<rect x="-21.4" y="-10" width="9.8" height="19" rx="4.4" fill={spot} stroke-width="1.8" />
+				<path d="M-14.4 -6.6 V5.6" class="fine" />
+			</g>
+			<path d="M20 100 H160 L174 116 H6Z" fill={paper} />
+			<path d="M72 106 L117 103.4 L120 113.4 L75 115.2Z" fill={paper} stroke-width="1.2" />
+			<path d="M109 108 h7 M109 111 h8" class="fine" />
+			<g transform="translate(84 41)">
+				{@render arms(wear, 'listen')}
+			</g>
+			<g transform="translate(14 80) scale(.8)">{@render lid()}</g>
+			<g transform="translate(142 90) scale(.8)">{@render cup()}</g>
+			<path d="M6 116 H174 V121 H6Z M14 121 H20 V131 H14Z M160 121 H166 V131 H160Z" fill={ink} />
 		{:else if kind === 'cluster'}
 			{@render shadow('M12 100 L156 96 L173 119 L20 126Z')}
 			<g transform="translate(35 22) scale(1.42)">{@render laptop('cluster')}</g>

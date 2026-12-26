@@ -2,7 +2,7 @@
 	How people use a chatbot and a search engine together, as the paper's close reading describes it:
 	a situation goes to the chatbot, a plan comes back, its pieces go to search. Shares on each card are
 	within-person medians from the routing analysis.
-	Central figure drawn in pen and ink after Votes in a Name (InkDefs.svelte).
+	Central figure drawn in pen and ink by EditorialSketch.svelte.
 -->
 <script lang="ts">
 	import EditorialSketch from '#lib/components/EditorialSketch.svelte';

@@ -12,13 +12,29 @@ PAPER = "#fffdf8"
 SPOT = "#c1121f"
 
 
+# The person in the video: one head from the site's face builder (src/lib/components/InkPeople.svelte),
+# with its brow-and-eye strokes and nose line already turned into outlines by src/lib/pen.ts.
+FACE = """<g transform="translate(24 38.4) scale(.53)" stroke-width="2">
+      <path d="M-22 36.6 C-22 24 -18 17.4 -9 14.6 L10 13.6 C18 16.4 22 24 22 36.6Z" fill="SPOT"/>
+      <path d="M-9 10 C-8 23 -2 28 3 28 C7.4 27.4 10 21 10 9Z" fill="PAPER"/>
+      <path d="M-12.4 -3 C-13.4 -14 -10.6 -21.6 .5 -21.6 C10.4 -21.6 13 -16 13 -7 L13.4 9.6 C13.4 15.4 11 17.6 5 18 C-3 18.4 -9 13.6 -11.6 5Z" fill="PAPER"/>
+      <path d="M-11.8 -3.4 C-14 -7 -18.6 -5.6 -18.2 0 C-17.8 5.2 -14.4 7.6 -11.4 4.4" fill="PAPER"/>
+      <path d="M-12.8 -1.6 C-15.4 -8 -16.4 -16.6 -11.6 -21.4 C-10 -23 -8.4 -23.6 -7 -23.8 C-3 -28.4 7.6 -28.6 12.4 -23.6 C15.6 -20 15.4 -12.6 13.8 -7 C13 -10 12.6 -12.6 11.2 -14.4 C5.6 -13.6 -.6 -15.4 -3.8 -19 C-4.4 -13 -6.4 -7.6 -7.8 -2.8 C-8.8 -.4 -11.6 .4 -12.8 -1.6Z" fill="INK" stroke-width="1"/>
+      <g fill="INK" stroke="none">
+        <path d="M-6.13 .2Q-4.45 -1.61 -3.64 -1.85Q-2.83 -2.1 -2.17 -1.94Q-1.51 -1.78 -.92 -.99L-.32 -.21A.94 .94 0 0 0 1.12 -1.39Q-.54 -3.28 -1.78 -3.54Q-3.02 -3.8 -4.15 -3.19Q-5.27 -2.58 -5.97 -1.39L-6.67 -.2A.34 .34 0 0 0 -6.13 .2Z"/>
+        <path d="M11.28 -1.31Q9.77 -3.25 8.58 -3.58Q7.39 -3.9 6.26 -3.38Q5.14 -2.85 4.5 -1.62Q3.87 -.39 3.91 .91Q3.94 2.21 4.27 3.3Q4.59 4.4 4.89 5.34Q5.2 6.28 5.31 7.08Q5.41 7.88 5.21 8.37Q5.02 8.86 4.66 9.11Q4.29 9.36 3.77 9.41Q3.24 9.46 2.64 9.15L2.03 8.85A.43 .43 0 0 0 1.57 9.55Q2.86 10.59 3.75 10.71Q4.63 10.84 5.47 10.41Q6.32 9.99 6.75 9.05Q7.19 8.12 7.1 6.99Q7.01 5.87 6.64 4.86Q6.26 3.85 5.94 2.89Q5.62 1.93 5.57 .96Q5.53 -.01 5.94 -.84Q6.36 -1.67 6.95 -1.94Q7.53 -2.2 8.15 -2.04Q8.77 -1.87 9.35 -1.08L9.92 -.29A.85 .85 0 0 0 11.28 -1.31Z"/>
+        <ellipse cx=".3" cy=".3" rx="1.6" ry="1.9"/><ellipse cx="10.5" cy=".3" rx="1.5" ry="1.9"/>
+      </g>
+    </g>"""
+
+
 def phone(content: str, x: int, y: int, angle: int = 0) -> str:
     """A slightly tilted telephone, with a generic ad, feed, review or video."""
     inside = {
         "ad": '<path d="M7 24 H43 V58 H7Z" fill="SPOT"/><path d="M8 54 L18 43 26 47 40 29" fill="none" stroke="PAPER" stroke-width="2"/><path d="M31 31 L40 29 38 38" fill="none" stroke="PAPER" stroke-width="2"/>',
         "feed": '<path d="M7 24 H24 V39 H7Z M26 41 H43 V56 H26Z" fill="SPOT"/><path d="M26 24 H43 V39 H26Z M7 41 H24 V56 H7Z" fill="url(#HATCH)"/><path d="M11 34 l5 -6 4 6 M28 51 l4 -6 7 7" stroke="PAPER" fill="none"/>',
         "review": '<path d="M12 28 l2 4 4 .6 -3 3 .7 4 -3.7 -2 -3.7 2 .7 -4 -3 -3 4 -.6Z" fill="SPOT" stroke="none"/><path d="M21 34 H40 M9 44 H40 M9 50 H33 M9 56 H37" fill="none" stroke-width="1.25"/>',
-        "video": '<path d="M7 24 H43 V58 H7Z" fill="url(#HATCH)"/><circle cx="25" cy="37" r="9" fill="PAPER"/><path d="M20 35 Q15 26 25 27 Q33 26 34 35 Q26 29 20 35Z" fill="INK"/><path d="M11 58 Q12 47 25 47 Q38 47 39 58Z" fill="SPOT"/><path d="M23 37 h1 M29 37 h1 M25 38 l1 3 M23 43 q3 2 5 0" fill="none" stroke-width="1"/>',
+        "video": f'<path d="M7 24 H43 V58 H7Z" fill="url(#HATCH)"/>{FACE}',
         "chat": '<path d="M17 24 H42 V38 H20 l-3 3Z" fill="SPOT"/><path d="M22 29 h15 M22 34 h10" stroke="PAPER"/><path d="M8 43 H34 V54 H11 l-3 3Z" fill="PAPER"/><path d="M12 47 h17 M12 51 h12" stroke-width="1"/>',
     }[content]
     return f'''<g transform="translate({x} {y}) rotate({angle} 25 46)">
